@@ -37,7 +37,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
 - A Boost can set Dark, Sepia or Grayscale colors.
 
-We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work. We also sent drags: a drag moved an Easel card, a drag of its corner changed its size, and a drag in the Capture layer saved that part of the page. We could not open the native menus (the plus menu and the space menu) in a test.
+We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work. We also sent drags: a drag moved an Easel card, a drag of its corner changed its size, and a drag in the Capture layer saved that part of the page. With the `appMenu` test mode we read the menus that the app made: the plus menu had its eight items and New Note made a note, Turn This Space into a Folder moved the tabs into a folder in the other space, Adjust Tab Volume set a video to 25 percent, and a click on the space name opened the profiles menu.
 
 To install the build as an app of its own, run `extras/arc-mode/install.sh`. The script makes `Ardia Arc.app` with its own data folder, so the data of an official Ardia stays as it is. We did a test of the script in a temporary folder: the app started and used its own data folder.
 
@@ -147,7 +147,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Manage Spaces (Space Manager: all spaces side by side) | bin: "Opens the Space Manager, where you can rearrange your Spaces, folders, tabs, and more." | Partial: the Spaces section of the Library lists each space with its tabs. A button moves a tab to a different space. You can go to a space or make a new one. | The spaces are in a list, not side by side. You cannot move a tab with a drag there. |
 | Move a tab to a different space | bin: "Move to Today in ", " and switch there" | Has | Move Tab to Profile. The page loads again if the data is not shared. |
 | Drag a tab to a different space | from memory | Has | parity §2, 2026-11-19. |
-| Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Partial: Turn This Space into a Folder in the bar moves the tabs of the space into a folder in a different space. | The command does not delete the empty space. We did a test of the move and the folder, not of the menu. |
+| Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Partial: Turn This Space into a Folder in the bar moves the tabs of the space into a folder in a different space. | The command does not delete the empty space. |
 | Share a space as a link | bin: "Title for the 'Share' menuItem in the Space Context Menu." | Missing | Needs The Browser Company's servers. |
 | Profiles: separate cookies, logins, history, extensions | bundle: `ARC_ProfilesUI`; bin: "Profiles make your Spaces truly separate " | Has | parity §5. |
 | Assign a profile to a space | bin: "Which Spaces should use this Profile?", "Edit Space profile" | Partial: Ardia sets shared data when it makes a profile. | We did not find a way to change the data owner of a profile that exists. Not verified. |
