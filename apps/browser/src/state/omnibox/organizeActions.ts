@@ -26,6 +26,9 @@ export function splitCandidates({ s, windowId, tab, split }: OrganizeContext): T
     .filter((t) => t.id !== tab.id && !!t.url && !splitTabIdsOf(split)?.includes(t.id));
 }
 
+export const windowGroups = ({ s, windowId, tab }: OrganizeContext) =>
+  Object.values(s.groups).filter((g) => g.windowId === windowId && g.profileId === tab.profileId);
+
 const organizeDefs = <const Id extends string>(defs: OrganizeDef<Id>[]) => defs;
 
 const DEFS = organizeDefs([
@@ -91,6 +94,27 @@ const DEFS = organizeDefs([
     icon: "rectangle.split.3x1",
     keywords: ["split view", "separate all tabs", "unsplit", "close split view", "end split"],
     shows: (c) => !!c.split,
+  },
+  {
+    id: "folders:expandAll",
+    title: "Expand All Folders",
+    icon: "folder",
+    keywords: ["expand folders", "open all folders", "reveal all folders", "expand groups", "open all groups"],
+    shows: (c) => windowGroups(c).some((g) => g.collapsed),
+  },
+  {
+    id: "folders:collapseAll",
+    title: "Collapse All Folders",
+    icon: "folder.fill",
+    keywords: ["collapse folders", "close all folders", "clean up folders", "collapse groups", "close all groups"],
+    shows: (c) => windowGroups(c).some((g) => !g.collapsed),
+  },
+  {
+    id: "site:clearCookies",
+    title: "Clear Cookies and Refresh",
+    icon: "trash",
+    keywords: ["clear cookies", "clear site data", "sign out of site", "reset site"],
+    shows: (c) => /^https?:\/\//i.test(c.tab.url),
   },
   {
     id: "profile:moveTab",

@@ -10,7 +10,8 @@ import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
 import { openSettings } from "../settings/settingsWindows";
-import { isOrganizeId, shownOrganizeContext, sideBySide, splitCandidates, type OrganizeContext, type OrganizeId } from "./organizeActions";
+import { isOrganizeId, shownOrganizeContext, sideBySide, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
+import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
 import { renameProfile } from "../profiles/profileMenu";
 import { isPluginAction, runPluginAction } from "../plugins/commands";
 import { consentToken } from "../telemetry/client";
@@ -37,6 +38,10 @@ async function pickProfileForTab({ s, tab }: OrganizeContext) {
   if (choice) await moveTabToProfile(tab.id, choice);
 }
 
+function setFoldersCollapsed(c: OrganizeContext, collapsed: boolean) {
+  for (const g of windowGroups(c)) if (g.collapsed !== collapsed) store().updateGroup(g.id, { collapsed });
+}
+
 async function renameWindowProfile({ windowId }: OrganizeContext) {
   const profileId = store().windows[windowId]?.profileId;
   if (profileId) await renameProfile(profileId, windowId);
@@ -52,6 +57,9 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:convert": ({ split }) => (split ? store().toggleSplitOrientation(split.id) : undefined),
   "split:remove": ({ tab }) => store().removeTabFromSplit(tab.id),
   "split:exit": ({ split }) => (split ? store().separateSplit(split.id) : undefined),
+  "folders:expandAll": (c) => setFoldersCollapsed(c, false),
+  "folders:collapseAll": (c) => setFoldersCollapsed(c, true),
+  "site:clearCookies": ({ tab }) => void clearSiteDataAfterConfirm(tab, new URL(tab.url).origin),
   "profile:moveTab": pickProfileForTab,
   "profile:rename": renameWindowProfile,
   "profile:edit": ({ s, windowId }) => openSettings("profiles", s.windows[windowId]?.profileId),
