@@ -2,7 +2,8 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { Animated, Pressable, TextInput, View, type GestureResponderEvent, type Insets, type TextStyle } from "react-native";
 import { toggleMute } from "../../state/browser/actions";
 import { hex, layout, useTheme } from "../ui/theme";
-import { useIsActiveTab, usePageProfileId, useTab, useWindow, useWindowId } from "../../state/browser/hooks";
+import { useIsActiveTab, usePageProfileId, useSettings, useTab, useWindow, useWindowId } from "../../state/browser/hooks";
+import { tidyTitle } from "../../state/sidebar/tidyTitle";
 import { returnToPinnedUrl } from "../../state/pins/actions";
 import { useSplitRowPanes, useTabBadged } from "../../state/sidebar/hooks";
 import { muteTitle } from "../../state/tabs/mute";
@@ -88,6 +89,7 @@ export const TabRow = memo(function TabRow({
   const { backToPinHint, quiet, plainTooltip } = useSidebarRowLook();
   const press = useRef<TabPress | null>(null);
   const unread = useTabUnread(tabId);
+  const tidyPinned = useSettings((st) => st.tidyPinnedTitles);
   const badged = useTabBadged(tabId);
   const [unreadDrawn, setUnreadDrawn] = useState(false);
   const showsUnread = !!unread || unreadDrawn;
@@ -147,7 +149,8 @@ export const TabRow = memo(function TabRow({
     );
   }, [tab, iconMarks, quiet, resettable, resetting, textOnly, backToPinHint, resetInk, backToPin.hoverProps]);
   if (!tab) return null;
-  const title = resetting ? "Back to Pinned URL" : tab.customTitle ? tabTitle(tab) : titleWithoutUnread(tabTitle(tab), unread);
+  const shownTitle = tidyPinned && tab.pin ? tidyTitle(tabTitle(tab), tab.url) : tabTitle(tab);
+  const title = resetting ? "Back to Pinned URL" : tab.customTitle ? tabTitle(tab) : titleWithoutUnread(shownTitle, unread);
   const away = resettable && !resetting ? rowAwayTitle(tab) : null;
   const hoverFill = quiet ? tokens.quietHover : theme.tabHover;
   const titleColor = quiet ? hex(withAlpha(theme.textTab, active ? tokens.quietActiveText : tokens.quietText)) : active ? theme.rowSelectedText : theme.textTab;

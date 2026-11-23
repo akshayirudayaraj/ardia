@@ -51,6 +51,12 @@ export const profileRows = {
           description: "The command bar opens the first result in a new tab. The result comes from DuckDuckGo.",
           keywords: ["instant links", "first result", "lucky", "arc max"],
         },
+        tidyPinnedTitles: {
+          title: "Tidy the titles of tabs that you pin",
+          explained: true,
+          description: "A tab that you pin shows its title without the name of the site. A name that you gave stays.",
+          keywords: ["tidy tab titles", "short titles", "short names", "arc max"],
+        },
         soundEffects: {
           title: "Play sound effects",
           explained: true,

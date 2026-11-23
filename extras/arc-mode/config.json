@@ -13,6 +13,7 @@
     "closedPeeksCanReopen": true,
     "hoverCardPreview": true,
     "instantLinks": true,
+    "tidyPinnedTitles": true,
     "playingNowAcrossProfiles": true,
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,

@@ -35,6 +35,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - An `arc://` address opens the `ardia://` page of the same name.
 - ⇧Return in the command bar opens the first result of a search (`instantLinks`). ⌥⇧Return opens a result in a little window.
 - The bar has Manage Spaces, Edit Theme Color, Replace Pin with Current Page, Join Next Video Conference, Capture in Portrait Mode, Manage Passwords, Air Traffic Control and Copy Current URL as Quote.
+- A pinned tab can show its title without the name of the site (`tidyPinnedTitles`).
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -394,7 +395,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 |---|---|---|---|
 | Ask on Page (⌘F answers a question about the page) | bin: "Press Command + F on any page to ask a question and let Max answer it for you in seconds." | Missing | AI. Needs a model provider. |
 | 5-Second Previews (hover a link for a summary) | bin: "5-Second Previews" | Missing | AI. |
-| Tidy Tab Titles (short names for pinned tabs) | bin: "Have your tabs automatically renamed with tidier, shorter titles when you Pin them." | Missing | AI. |
+| Tidy Tab Titles (short names for pinned tabs) | bin: "Have your tabs automatically renamed with tidier, shorter titles when you Pin them." | Partial: the setting `tidyPinnedTitles` removes the name of the site from the title of a pinned tab. It uses rules, not AI. | The Arc layout sets this. |
 | Tidy Downloads (rename downloads) | bin: "Download renamed!", "Revert to original name" | Missing | AI. |
 | Tidy Tabs (AI groups for Today tabs) | bin: "Organize Today Tabs", `tidyTabsDescription` | Partial: Ardia makes groups by site, with rules. | `tidyTabs`. |
 | ChatGPT in the Command Bar (⌥⌘G) | bin: "Compose a ChatGPT message in the Command Bar." | Has | ⌥⌘G opens the command bar in the ChatGPT scope. Enter opens the question on chatgpt.com. |
