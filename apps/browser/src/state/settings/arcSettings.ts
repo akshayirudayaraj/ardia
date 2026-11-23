@@ -42,4 +42,6 @@ const closedPeeksCanReopen: Spec<boolean> = { default: false, valid: (v) => type
 
 const soundEffects: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
 
-export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, soundEffects, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const hoverCardPreview: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+
+export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, hoverCardPreview, soundEffects, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

@@ -202,7 +202,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Back at the start of history closes a tab that a link opened | from memory | Has | parity §8. |
 | Tab badges for unread items | bin: `HomeBadging`, "WhatsAppBadgeRed" | Has behind a setting: `showUnreadCounts` | Off by default. |
 | Hover card on a tab (title and URL) | bin: "Arc.HoverHint" | Has | `showTabHoverMenu`. |
-| Hover previews for Gmail, Calendar, Notion, Figma, Linear, GitHub, Outlook | bin: "Previews Settings", "Recent pages on Linear, Notion, and Figma", "Sign in to your Email to see messages at a glance." | Partial: Ardia has the calendar preview and live folders. It has no mail, Notion, Figma or Linear preview on a pinned tab. | parity §11. |
+| Hover previews for Gmail, Calendar, Notion, Figma, Linear, GitHub, Outlook | bin: "Previews Settings", "Recent pages on Linear, Notion, and Figma", "Sign in to your Email to see messages at a glance." | Partial: the setting `hoverCardPreview` shows the last picture of the page in the hover card of a tab. Ardia also has the calendar preview and live folders. It has no list of mail, Notion, Figma or Linear items. | Arc got those lists through its connections to each service. |
 | Sign-in code from Gmail is copied automatically | bin: "Auth code for %@ copied to clipboard" | Partial: a plugin can offer a verification code in a prompt on the page. Ardia does not read Gmail. | Arc got the code through its Gmail connection. |
 | Next-meeting countdown and Join button on the calendar tab | bin: "Show Time to Next Meeting", "Open meeting link for your next event." | Has | parity §11. |
 | Haptic feedback on reorder | bin: "Haptic feedback when reordering tabs" | Has | `tabReorderHaptics`. |

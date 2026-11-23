@@ -1,4 +1,6 @@
 import { useLayoutEffect, useMemo, useState } from "react";
+import { PagePreview } from "./PagePreview";
+import { useSettings } from "../../state/browser/hooks";
 import { Animated, Pressable, StyleSheet, View } from "react-native";
 import { displayUrl } from "@ardia/core";
 import { useTheme } from "../ui/theme";
@@ -86,11 +88,13 @@ function TabCard({ tabId, windowId, anchor }: { tabId: string; windowId: string;
   const showBookmarks = useBookmarksShown();
   const video = useMedia((m) => !!m.sessions[tabId]?.hasVideo || !!m.pipOpen[tabId]);
   const [pip, togglePip] = usePictureInPicture(tabId);
+  const previews = useSettings((s) => s.hoverCardPreview);
   if (!tab) return null;
   const away = awayTitle(tab);
   return (
     <Card anchor={anchor}>
       <TabCardSummary tab={tab} />
+      {previews && !isActive ? <PagePreview tabId={tabId} /> : null}
       {away && tab.pinnedUrl ? (
         <Text lines={1} size="caption" tone="textTertiary" style={PINNED_LINE}>
           Pinned: {displayUrl(tab.pinnedUrl)}

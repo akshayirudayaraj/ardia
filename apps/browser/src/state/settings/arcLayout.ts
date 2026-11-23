@@ -12,6 +12,7 @@ export const ARC_LAYOUT = {
   cleanUpInactiveTabsAfterMinutes: 720,
   archiveLittleWindowsAfterMinutes: 720,
   closedPeeksCanReopen: true,
+  hoverCardPreview: true,
   playingNowAcrossProfiles: true,
   sidebarFooterButtons: true,
   sidebarSpaceHeader: true,
