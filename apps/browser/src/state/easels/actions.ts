@@ -31,6 +31,11 @@ export function addEaselText(easelId: string) {
   if (easel) save(withItem(easel, placedItem(easel, { id: id("item"), kind: "text", width: 240, height: 120, text: "", path: "" }), Date.now()));
 }
 
+export function addEaselBox(easelId: string) {
+  const easel = find(easelId);
+  if (easel) save(withItem(easel, placedItem(easel, { id: id("item"), kind: "box", width: 200, height: 140, text: "", path: "" }), Date.now()));
+}
+
 export function addEaselImage(easelId: string, path: string) {
   const easel = find(easelId);
   if (easel) save(withItem(easel, placedItem(easel, { id: id("item"), kind: "image", width: 360, height: 240, text: "", path }), Date.now()));

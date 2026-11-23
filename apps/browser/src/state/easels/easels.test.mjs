@@ -31,11 +31,12 @@ test("easels are whole easels with whole items and distinct ids", () => {
   assert.equal(isEasels([easel, easel]), false);
   assert.equal(isEasels([{ ...easel, items: [item("a", { width: 0 })] }]), false);
   assert.equal(isEasels([{ ...easel, items: [item("a", { kind: "video" })] }]), false);
+  assert.equal(isEasels([{ ...easel, items: [item("a", { kind: "box" })] }]), true);
   assert.equal(isEasels({}), false);
 });
 
 test("an easel as Markdown has its title, then its cards from top to bottom, captures as pictures", () => {
-  const md = easelMarkdown({ id: "e", title: "Trip", updatedAt: 1, items: [item("b", { y: 300, text: "Second" }), item("a", { y: 10, text: " First " }), item("c", { y: 500, kind: "image", text: "", path: "/tmp/my shot.png" })] });
+  const md = easelMarkdown({ id: "e", title: "Trip", updatedAt: 1, items: [item("b", { y: 300, text: "Second" }), item("a", { y: 10, text: " First " }), item("c", { y: 500, kind: "image", text: "", path: "/tmp/my shot.png" }), item("d", { y: 5, kind: "box", text: "" })] });
   assert.equal(md, "# Trip\n\nFirst\n\nSecond\n\n![Capture](file:///tmp/my%20shot.png)\n");
 });
 

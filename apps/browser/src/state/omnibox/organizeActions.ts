@@ -134,6 +134,13 @@ const DEFS = organizeDefs([
     shows: (c) => !!c.split && splitTabIds(c.split).length >= 4 && splitTabIds(c.split)[3] !== c.tab.id,
   },
   {
+    id: "sidebar:spaceHeader",
+    title: ({ s }) => (s.settings.sidebarSpaceHeader ? "Hide Space Header" : "Show Space Header"),
+    icon: "textformat",
+    keywords: ["space header", "space name", "profile name in sidebar", "show space header", "hide space header"],
+    shows: () => true,
+  },
+  {
     id: "sidebar:reveal",
     title: "Reveal Current Tab in Sidebar",
     icon: "sidebar.left",

@@ -99,6 +99,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:focus2": (c) => focusPane(c, 1),
   "split:focus3": (c) => focusPane(c, 2),
   "split:focus4": (c) => focusPane(c, 3),
+  "sidebar:spaceHeader": ({ s }) => store().updateSettings({ sidebarSpaceHeader: !s.settings.sidebarSpaceHeader }),
   "sidebar:reveal": ({ windowId, tab }) => revealTab(windowId, tab.id),
   "pins:separate": ({ windowId, tab }) => {
     store().newTab(windowId, { url: tab.url, openerId: tab.id, profileId: tab.profileId });

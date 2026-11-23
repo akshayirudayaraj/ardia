@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Animated, Image, PanResponder, ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
-import { addEaselImage, addEaselText, copyEasel, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
+import { addEaselBox, addEaselImage, addEaselText, copyEasel, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
 import { easelExtent, easelTitle, movedItem, resizedItem, type Easel, type EaselItem } from "../../state/easels/easels";
 import { showMenu } from "../../state/app/system";
 import { openInternalPage } from "../../state/pages/urls";
@@ -64,6 +64,7 @@ function Board({ easel, onDone }: { easel: Easel; onDone: () => void }) {
       <Box row gap="m" style={BAR}>
         <TextField value={easel.title} onChangeText={(title) => renameEasel(easel.id, title)} placeholder="Untitled Easel" width={TITLE_WIDTH} />
         <Button title="Add Text" onPress={() => addEaselText(easel.id)} />
+        <Button title="Add Box" onPress={() => addEaselBox(easel.id)} />
         {captures.length ? <Button title="Add Capture…" onPress={() => void addCapture()} /> : null}
         <View style={FILL} />
         <Button title="Copy as Markdown" onPress={() => copyEasel(easel)} />
@@ -141,11 +142,13 @@ function Card({ easelId, item }: { easelId: string; item: EaselItem }) {
     >
       <View {...pan.panHandlers} style={[GRIP, { backgroundColor: theme.rowHover }]}>
         <Text size="small" tone="textTertiary">
-          {item.kind === "image" ? "Capture" : "Text"}
+          {item.kind === "image" ? "Capture" : item.kind === "box" ? "Box" : "Text"}
         </Text>
         <Button variant="icon" icon="xmark" size="s" onPress={() => removeEaselItem(easelId, item.id)} tooltip="Remove" />
       </View>
-      {item.kind === "image" ? (
+      {item.kind === "box" ? (
+        <View style={{ width: shown.width, height: shown.height, backgroundColor: theme.selection }} />
+      ) : item.kind === "image" ? (
         <Image source={{ uri: `file://${item.path}` }} style={{ width: shown.width, height: shown.height }} resizeMode="cover" />
       ) : (
         <TextField value={item.text} onChangeText={(text) => saveEaselItem(easelId, { ...latest.current, text })} placeholder="Write here" multiline height={shown.height} width="100%" />
