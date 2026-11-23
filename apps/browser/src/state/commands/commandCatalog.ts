@@ -158,6 +158,7 @@ export const COMMANDS = {
   newNote: { title: "New Note", symbol: "square.and.pencil", ...appWide },
   newEasel: { title: "New Easel", symbol: "rectangle.on.rectangle.angled", ...appWide },
   captureFullPage: { title: "Capture Full Page", symbol: "arrow.up.and.down.text.horizontal", ...appWide },
+  closeSplitPane: { title: "Close Split View Pane", symbol: "rectangle.split.2x1.slash", keys: ["⌃⇧-", "⌃_"], ...appWide },
   focusPane1: { title: "Focus Split View Pane 1", symbol: "1.square", keys: ["⌃⇧1"], ...appWide },
   focusPane2: { title: "Focus Split View Pane 2", symbol: "2.square", keys: ["⌃⇧2"], ...appWide },
   focusPane3: { title: "Focus Split View Pane 3", symbol: "3.square", keys: ["⌃⇧3"], ...appWide },

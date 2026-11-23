@@ -105,6 +105,7 @@ export const COMMAND_INTERACTION: Readonly<Record<BrowserCommand, CommandInterac
   newNote: "quiet",
   newEasel: "quiet",
   captureFullPage: "quiet",
+  closeSplitPane: "quiet",
   focusPane1: "quiet",
   focusPane2: "quiet",
   focusPane3: "quiet",

@@ -32,6 +32,7 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   newNote: (windowId) => openInternalPage("notes", windowId, { query: newNote().id }),
   newEasel: (windowId) => openInternalPage("easels", windowId, { query: newEasel().id }),
   captureFullPage: (windowId) => void captureFullPage(windowId),
+  closeSplitPane: (windowId) => closeSplitPane(windowId),
   focusPane1: (windowId) => focusPaneAt(windowId, 0),
   focusPane2: (windowId) => focusPaneAt(windowId, 1),
   focusPane3: (windowId) => focusPaneAt(windowId, 2),
@@ -52,6 +53,13 @@ function askChatGPT(windowId: string | null) {
   if (!id || !engine) return;
   setPendingBarScope({ kind: "engine", name: engine.name, host: engineHost(engine), url: engine.url, engineId: engine.id });
   s.openPanel(id, "", undefined, "centred");
+}
+
+function closeSplitPane(windowId: string | null) {
+  const s = useBrowser.getState();
+  const id = resolveWindowId(s, windowId);
+  const tab = id ? activeTab(s, id) : undefined;
+  if (tab && splitOf(s, tab.id)) s.closeTab(tab.id);
 }
 
 function focusPaneAt(windowId: string | null, index: number) {

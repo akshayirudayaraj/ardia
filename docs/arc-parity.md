@@ -537,7 +537,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Go to sidebar item 1–8, last item | ⌘1–⌘8, ⌘9 | ⌘1–⌘8, ⌘9 | Has |
 | Reset pinned tab | ⌘↩ ? | ⌘↩ | Has |
 | Add Split View | ⌃⇧= | ⌃⇧= | Has |
-| Close Split View pane | ⌃⇧- ? | ⌘W | Partial: no separate key. |
+| Close Split View pane | ⌃⇧- ? | ⌃⇧- | Has: Close Split View Pane closes the pane that has the focus. |
 | Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | ⌃⇧1–⌃⇧4 | Has |
 | Focus next / previous pane | not recovered | ⌃⇧] / ⌃⇧[ | Has |
 | Capture | ⇧⌘2 | ⇧⌘2 | Has |

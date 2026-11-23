@@ -101,6 +101,7 @@ export type BrowserCommand =
   | "newNote"
   | "newEasel"
   | "captureFullPage"
+  | "closeSplitPane"
   | "focusPane1"
   | "focusPane2"
   | "focusPane3"

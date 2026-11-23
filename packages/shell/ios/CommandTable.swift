@@ -104,6 +104,7 @@ enum CommandTable {
     case newNote
     case newEasel
     case captureFullPage
+    case closeSplitPane
     case focusPane1
     case focusPane2
     case focusPane3
@@ -241,6 +242,7 @@ enum CommandTable {
     "newNote": "New Note",
     "newEasel": "New Easel",
     "captureFullPage": "Capture Full Page",
+    "closeSplitPane": "Close Split View Pane",
     "focusPane1": "Focus Split View Pane 1",
     "focusPane2": "Focus Split View Pane 2",
     "focusPane3": "Focus Split View Pane 3",
@@ -339,6 +341,7 @@ enum CommandTable {
     "reportProblem": [("i", [.option, .shift, .command])],
     "capturePage": [("2", [.shift, .command])],
     "askChatGPT": [("g", [.option, .command])],
+    "closeSplitPane": [("-", [.control, .shift]), ("_", [.control])],
     "focusPane1": [("1", [.control, .shift])],
     "focusPane2": [("2", [.control, .shift])],
     "focusPane3": [("3", [.control, .shift])],

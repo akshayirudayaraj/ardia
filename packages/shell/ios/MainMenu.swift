@@ -222,6 +222,7 @@ enum MainMenu {
         cmd(.openSplitPane),
         cmd(.focusNextPane),
         cmd(.focusPreviousPane),
+        cmd(.closeSplitPane),
         cmd(.focusPane1),
         cmd(.focusPane2),
         cmd(.focusPane3),

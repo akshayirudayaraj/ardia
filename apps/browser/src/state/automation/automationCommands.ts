@@ -107,6 +107,7 @@ export const AUTOMATION: Readonly<Record<BrowserCommand, AutomationDecision>> = 
   newNote: "run",
   newEasel: "run",
   captureFullPage: "run",
+  closeSplitPane: "run",
   focusPane1: "run",
   focusPane2: "run",
   focusPane3: "run",
