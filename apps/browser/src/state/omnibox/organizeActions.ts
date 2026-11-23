@@ -28,6 +28,9 @@ export function splitCandidates({ s, windowId, tab, split }: OrganizeContext): T
     .filter((t) => t.id !== tab.id && !!t.url && !splitTabIdsOf(split)?.includes(t.id));
 }
 
+export const spaceTabIds = ({ s, windowId, tab }: OrganizeContext): string[] =>
+  viewTabIds(s, windowId).filter((id) => s.tabs[id]?.profileId === tab.profileId && !!s.tabs[id]?.url);
+
 export const movedPins = ({ s, windowId, tab }: OrganizeContext): Tab[] =>
   viewTabIds(s, windowId)
     .map((id) => s.tabs[id]!)
@@ -276,6 +279,13 @@ const DEFS = organizeDefs([
     icon: "trash",
     keywords: ["clear cookies", "clear site data", "sign out of site", "reset site"],
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
+  },
+  {
+    id: "profile:toFolder",
+    title: "Turn This Space into a Folder…",
+    icon: "folder.badge.person.crop",
+    keywords: ["turn space into folder", "merge space", "space to folder", "move all tabs to profile"],
+    shows: (c) => inProfiles(c) && c.s.profileOrder.length > 1 && spaceTabIds(c).length > 0,
   },
   {
     id: "profile:moveTab",

@@ -24,6 +24,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Use Arc Layout in the command bar sets the Arc settings and the ⌘D shortcut in one step. Settings › Profiles has switches for the space header and the footer buttons.
 - Capture Full Page takes the full length of a page.
 - The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
+- Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
@@ -141,7 +142,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Manage Spaces (Space Manager: all spaces side by side) | bin: "Opens the Space Manager, where you can rearrange your Spaces, folders, tabs, and more." | Partial: the Spaces section of the Library lists the spaces with their tab counts. You can go to a space or make a new one. | You cannot move tabs or folders between spaces there. |
 | Move a tab to a different space | bin: "Move to Today in ", " and switch there" | Has | Move Tab to Profile. The page loads again if the data is not shared. |
 | Drag a tab to a different space | from memory | Has | parity §2, 2026-11-19. |
-| Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Missing | |
+| Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Partial: Turn This Space into a Folder in the bar moves the tabs of the space into a folder in a different space. | The command does not delete the empty space. We did a test of the move and the folder, not of the menu. |
 | Share a space as a link | bin: "Title for the 'Share' menuItem in the Space Context Menu." | Missing | Needs The Browser Company's servers. |
 | Profiles: separate cookies, logins, history, extensions | bundle: `ARC_ProfilesUI`; bin: "Profiles make your Spaces truly separate " | Has | parity §5. |
 | Assign a profile to a space | bin: "Which Spaces should use this Profile?", "Edit Space profile" | Partial: Ardia sets shared data when it makes a profile. | We did not find a way to change the data owner of a profile that exists. Not verified. |

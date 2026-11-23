@@ -2,7 +2,7 @@ import { tabTitle } from "../browser/model";
 import type { Suggestion } from "@ardia/core";
 import { showMenu, type MenuItem } from "../../platform/menus";
 import type { BrowserCommand } from "../../platform/commands";
-import { moveTabToProfile } from "../browser/actions";
+import { moveTabToProfile, moveTabsToProfile } from "../browser/actions";
 import { runCommand } from "../commands/commands";
 import { useBrowser } from "../browser/store";
 import { splitOf, splitTabIds, type SplitSide } from "../splits/splits";
@@ -21,7 +21,7 @@ import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
 import { openSettings } from "../settings/settingsWindows";
-import { isOrganizeId, shownOrganizeContext, sideBySide, movedPins, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
+import { isOrganizeId, shownOrganizeContext, sideBySide, movedPins, spaceTabIds, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
 import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
 import { openInternalPage } from "../pages/urls";
 import { boostFor, boostHost } from "../site/boosts";
@@ -64,6 +64,19 @@ function focusPane({ split }: OrganizeContext, index: number) {
 
 function setFoldersCollapsed(c: OrganizeContext, collapsed: boolean) {
   for (const g of windowGroups(c)) if (g.collapsed !== collapsed) store().updateGroup(g.id, { collapsed });
+}
+
+async function spaceToFolder(c: OrganizeContext) {
+  const from = c.tab.profileId;
+  const name = c.s.profiles[from]?.name ?? "Space";
+  const choice = await showMenu(c.s.profileOrder.filter((id) => id !== from).map((id) => ({ id, title: `Into ${c.s.profiles[id]?.name ?? ""}` })));
+  if (!choice) return;
+  const ids = spaceTabIds({ ...c, s: store() });
+  await moveTabsToProfile(ids, choice);
+  const moved = ids.filter((id) => store().tabs[id]?.profileId === choice);
+  if (!moved.length) return;
+  store().createGroup(moved, { name });
+  showToast(c.windowId, `${name} Is Now a Folder`, `Its ${moved.length === 1 ? "tab is" : `${moved.length} tabs are`} in ${store().profiles[choice]?.name ?? "the other space"}. You can delete the empty space in Settings.`, { icon: "folder" });
 }
 
 async function renameWindowProfile({ windowId }: OrganizeContext) {
@@ -118,6 +131,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),
   "site:clearCookies": ({ tab }) => void clearSiteDataAfterConfirm(tab, new URL(tab.url).origin),
+  "profile:toFolder": spaceToFolder,
   "profile:moveTab": pickProfileForTab,
   "profile:rename": renameWindowProfile,
   "profile:edit": ({ s, windowId }) => openSettings("profiles", s.windows[windowId]?.profileId),
