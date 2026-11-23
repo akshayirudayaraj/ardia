@@ -12,7 +12,8 @@ import { FileIcon } from "../downloads/Downloads";
 import { useDownloadView } from "../downloads/useDownloadView";
 import { downloadMenu } from "../../state/downloads/downloadMenu";
 import { downloadStatus } from "../../state/downloads/status";
-import { Box, Button, EmptyState, MouseArea, opacity, ProgressTrack, space, Text, useHover } from "../ui";
+import { Box, Button, EmptyState, MouseArea, opacity, PopUp, ProgressTrack, space, Text, useHover, type Option } from "../ui";
+import { ofDownloadKind, type DownloadKind } from "../../state/downloads/kinds";
 import { hostLabel, matchesQuery, PAGE_WIDTH, PageHeader } from "./PageLayout";
 import { downloadCard, pageList, pageType } from "./tokens";
 import { PLATFORM_TERMS } from "../../lib/platformTerms";
@@ -21,7 +22,8 @@ export function DownloadsPage({ tabId }: { tabId: string }) {
   const windowId = useTab(tabId, (t) => t?.windowId ?? "");
   const downloads = useDownloads(windowId, useShallow((list) => list));
   const [query, setQuery] = useState("");
-  const shown = downloads.filter((d) => matchesQuery(query, d.filename, d.url));
+  const [kind, setKind] = useState<DownloadKind>("all");
+  const shown = downloads.filter((d) => matchesQuery(query, d.filename, d.url) && ofDownloadKind(d.filename, kind));
 
   return (
     <View style={{ flex: 1 }}>
@@ -29,12 +31,17 @@ export function DownloadsPage({ tabId }: { tabId: string }) {
         title="Downloads"
         query={query}
         onQuery={setQuery}
-        actions={downloads.some((d) => d.state !== "downloading") ? <Button title="Clear All" onPress={() => clearDownloads(windowId)} /> : null}
+        actions={
+          <>
+            <PopUp value={kind} options={KINDS} onChange={setKind} minWidth={KIND_WIDTH} />
+            {downloads.some((d) => d.state !== "downloading") ? <Button title="Clear All" onPress={() => clearDownloads(windowId)} /> : null}
+          </>
+        }
       />
       {shown.length === 0 ? (
         <EmptyState
           symbol="arrow.down.circle"
-          title={query ? "No search results found" : "Files you download appear here"}
+          title={query || kind !== "all" ? "No search results found" : "Files you download appear here"}
         />
       ) : (
         <FlatList
@@ -48,6 +55,16 @@ export function DownloadsPage({ tabId }: { tabId: string }) {
   );
 }
 
+const KIND_WIDTH = 130;
+const KINDS: Option<DownloadKind>[] = [
+  { value: "all", title: "All Files" },
+  { value: "image", title: "Images" },
+  { value: "video", title: "Videos" },
+  { value: "audio", title: "Audio" },
+  { value: "document", title: "Documents" },
+  { value: "archive", title: "Archives" },
+  { value: "other", title: "Other" },
+];
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad, gap: space.m } as const;
 const CARD_WIDTH = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%" } as const;
 const CARD = { alignItems: "center" } as const;

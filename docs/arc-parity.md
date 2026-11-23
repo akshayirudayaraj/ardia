@@ -278,7 +278,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
 | Clear Archive | bin: "Are you sure you'd like to Clear Archive?" | Has | Clear Recently Closed. |
 | Archive is synced | bin: "Error fetching synced archive value: " | Missing | Ardia sync does not carry Recently Closed. |
-| Downloads list with filters | bin: "Filter Downloads", "Download list filter - profiles section" | Partial: Ardia has a Downloads panel and `ardia://downloads`. It has no filter by type. | Not verified in detail. |
+| Downloads list with filters | bin: "Filter Downloads", "Download list filter - profiles section" | Partial: the Downloads page has a filter by kind of file. It has no filter by profile. | |
 | Recent downloads in the sidebar, drag a file out | bin: "Sidebar download cell file type copy for a video.", `animateDownload(source:destination:)` | Has | Downloads button, the "magnet" motion, drag out. |
 | Lock the downloads pane open | bin: "MenuItem title to lock close the downloads pane" | Unknown | |
 | Download location, ask each time | bin: "Download location", `arc.promptForDownload` | Has | Per profile. |
