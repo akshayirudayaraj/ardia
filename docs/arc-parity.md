@@ -116,7 +116,7 @@ These settings give Arc's layout. Use Arc Layout in the command bar sets them to
 | Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Has behind a setting: `sidebarFooterButtons` | The menu has New Tab, New Folder, New Split View, New Little Window, New Note, New Easel, New Boost and New Space. |
 | Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
 | Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Has behind a setting: `sidebarFooterButtons` | The button opens `ardia://library`. |
-| Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Has behind a setting: `sidebarSpaceHeader` | The header shows the name below the Top Apps. It has no icon and no show or hide command. |
+| Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Has behind a setting: `sidebarSpaceHeader` | The header shows the icon and the name below the Top Apps. Settings › Profiles has the switch. There is no command that shows or hides it. |
 | Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Has | Reveal Current Tab in Sidebar is a command in the bar. It has no key. |
 | Sidebar banners (update is ready, sign in again) | bundle: `ARC_SidebarBanner` | Partial: Ardia has notice cards for clean-up and updates. | Not compared one by one. |
 | Website color in the window chrome | from memory | Has | `extendWebsiteColor`. |
