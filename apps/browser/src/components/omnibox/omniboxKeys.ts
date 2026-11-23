@@ -18,6 +18,7 @@ const BASE_KEYS = [
   { key: "Enter", metaKey: true },
   { key: "Enter", altKey: true },
   { key: "Enter", shiftKey: true },
+  { key: "Enter", altKey: true, shiftKey: true },
   { key: "Enter", ctrlKey: true },
   { key: "Enter", ctrlKey: true, shiftKey: true },
 ];

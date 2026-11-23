@@ -11,6 +11,7 @@ const S = () => useBrowser.getState();
 
 test("⌥↩ is split, ⌘↩ is a new tab, ⇧↩ is a new window", () => {
   assert.equal(dispositionFor({ altKey: true }), "split");
+  assert.equal(dispositionFor({ altKey: true, shiftKey: true }), "little");
   assert.equal(dispositionFor({ metaKey: true }), "newTab");
   assert.equal(dispositionFor({ shiftKey: true }), "newWindow");
   assert.equal(dispositionFor({ metaKey: true, altKey: true }), "split");

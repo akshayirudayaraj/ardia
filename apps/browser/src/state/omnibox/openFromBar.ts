@@ -2,6 +2,7 @@ import { openWindow, switchToTab } from "../browser/actions";
 import { useBrowser } from "../browser/store";
 import { activeTabId, viewTabIds } from "../browser/model";
 import type { Tab } from "../browser/types";
+import { openLittleArdia } from "../littleArdia/actions";
 import { openSplitPane } from "../splits/actions";
 import { splitViewAvailable } from "../splits/splits";
 import { gateOpening, settleOpening } from "../tabs/openingGate";
@@ -10,9 +11,10 @@ import { noteBarLoad } from "../telemetry/barLoadFocus";
 import { originalProfile } from "../windows/small";
 import { navigateTyped, noteTypedOpen } from "../plugins/typedAddresses";
 
-export type Disposition = "current" | "newTab" | "newWindow" | "split";
+export type Disposition = "current" | "newTab" | "newWindow" | "split" | "little";
 
 export function dispositionFor(mods: { metaKey?: boolean; altKey?: boolean; shiftKey?: boolean }): Disposition {
+  if (mods.altKey && mods.shiftKey) return "little";
   if (mods.altKey) return "split";
   if (mods.metaKey) return "newTab";
   if (mods.shiftKey) return "newWindow";
@@ -37,6 +39,7 @@ export function openFromBar(url: string, tabId: string, disposition: Disposition
     return;
   }
   s.closePanel(tab.windowId);
+  if (disposition === "little") return void openLittleArdia(url, tab.profileId);
   if (disposition === "newTab") return void noteTypedOpen(s.newTab(tab.windowId, { url, profileId: tab.profileId, openerId: tab.url ? tabId : undefined }), url);
   openWindow(w?.kind === "private" ? { kind: "private", url, profileId: originalProfile(s, w) } : { profileId: tab.profileId, url });
 }
