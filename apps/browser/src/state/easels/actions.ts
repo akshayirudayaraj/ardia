@@ -1,6 +1,6 @@
 import { copyText } from "../../platform/clipboard";
 import { useBrowser } from "../browser/store";
-import { easelMarkdown, placedItem, withEasel, withItem, withoutEasel, withoutItem, type Easel, type EaselItem } from "./easels";
+import { easelMarkdown, lastStrokeId, placedItem, strokeItem, withEasel, withItem, withoutEasel, withoutItem, type Easel, type EaselItem } from "./easels";
 
 let seq = 0;
 const id = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(seq++).toString(36)}`;
@@ -34,6 +34,18 @@ export function addEaselText(easelId: string) {
 export function addEaselBox(easelId: string) {
   const easel = find(easelId);
   if (easel) save(withItem(easel, placedItem(easel, { id: id("item"), kind: "box", width: 200, height: 140, text: "", path: "" }), Date.now()));
+}
+
+export function addEaselStroke(easelId: string, points: readonly number[]) {
+  const easel = find(easelId);
+  const stroke = strokeItem(id("item"), points);
+  if (easel && stroke) save(withItem(easel, stroke, Date.now()));
+}
+
+export function undoEaselStroke(easelId: string) {
+  const easel = find(easelId);
+  const last = easel ? lastStrokeId(easel) : null;
+  if (easel && last) save(withoutItem(easel, last, Date.now()));
 }
 
 export function addEaselImage(easelId: string, path: string) {

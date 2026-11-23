@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const { easelExtent, easelMarkdown, resizedItem, easelTitle, isEasels, movedItem, placedItem, withItem, withoutItem } = await import("./easels.ts");
+const { easelExtent, easelMarkdown, lastStrokeId, resizedItem, strokeDots, strokeItem, easelTitle, isEasels, movedItem, placedItem, withItem, withoutItem } = await import("./easels.ts");
 
 const item = (id, extra = {}) => ({ id, kind: "text", x: 10, y: 20, width: 200, height: 100, text: "hi", path: "", ...extra });
 const easel = { id: "e1", title: " ", items: [item("a")], updatedAt: 1 };
@@ -43,4 +43,20 @@ test("an easel as Markdown has its title, then its cards from top to bottom, cap
 test("a card grows and shrinks by a drag of its corner, down to a smallest size", () => {
   assert.deepEqual([resizedItem(item("a"), 60.6, 40).width, resizedItem(item("a"), 60.6, 40).height], [261, 140]);
   assert.deepEqual([resizedItem(item("a"), -900, -900).width, resizedItem(item("a"), -900, -900).height], [140, 60]);
+});
+
+test("a drawn line becomes an item at its own corner, with its points measured from there", () => {
+  const stroke = strokeItem("s1", [110, 220, 150, 260, 130, 300]);
+  assert.deepEqual([stroke.x, stroke.y, stroke.width, stroke.height], [110, 220, 40, 80]);
+  assert.deepEqual(stroke.points, [0, 0, 40, 40, 20, 80]);
+  assert.equal(isEasels([{ ...easel, items: [stroke] }]), true);
+  assert.equal(isEasels([{ ...easel, items: [{ ...stroke, points: [1] }] }]), false);
+  assert.equal(strokeItem("s2", [5]), null);
+  assert.equal(lastStrokeId({ items: [item("a"), stroke, item("b")] }), "s1");
+  assert.equal(lastStrokeId({ items: [item("a")] }), null);
+});
+
+test("the dots of a line fill the gaps between its points", () => {
+  assert.deepEqual(strokeDots([0, 0, 6, 0], 2), [0, 0, 2, 0, 4, 0, 6, 0]);
+  assert.deepEqual(strokeDots([3, 4]), [3, 4]);
 });

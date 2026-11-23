@@ -28,6 +28,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
 - A notice shows when a second ad blocker is on. The setting `soundEffects` plays a sound when a Capture is saved.
 - ⌥⌘G opens the command bar in the ChatGPT scope. Show Space Header and Hide Space Header are commands. Easels have boxes.
+- The hover card of a tab can show a picture of its page. The Read view of a note shows bold, italic, code and links. You can draw lines on an Easel.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -316,7 +317,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
 | Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Has | Manage Boosts in the bar. Each Boost has an on and off switch. |
 | Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Has behind a setting: `pageThemeColors` | Pages get the `--arc-palette` and `--arc-background` variables. The colors come from the profile color, not from the full Arc theme. |
-| Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Partial: `ardia://easels` has boards with text cards, captures and boxes. A drag moves a card, and a drag of its corner changes its size. There is no drawing and there are no other shapes. | New Easel and View Easels are in the bar. The plus menu has New Easel. |
+| Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Partial: `ardia://easels` has boards with text cards, captures, boxes and lines that you draw. A drag moves a card, and a drag of its corner changes its size. Lines have one color and one width, and you cannot move a line. | New Easel and View Easels are in the bar. The plus menu has New Easel. |
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Partial: Copy as Markdown on an Easel puts its text and its captures on the clipboard. | There is no export of all Easels as files. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has notes with a search field. You write text with marks, and the Read view shows headings, bullets, to-do boxes, bold, italic, code and links. New Note Beside This Page opens a note in a split. You cannot format the text while you write, and a note has no pictures. | New Note and View Notes are in the bar. The plus menu has New Note. |

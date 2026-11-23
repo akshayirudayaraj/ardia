@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from "react";
-import { Animated, Image, PanResponder, ScrollView, View } from "react-native";
+import { Animated, Image, PanResponder, ScrollView, StyleSheet, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
-import { addEaselBox, addEaselImage, addEaselText, copyEasel, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
-import { easelExtent, easelTitle, movedItem, resizedItem, type Easel, type EaselItem } from "../../state/easels/easels";
+import { addEaselBox, addEaselImage, addEaselStroke, addEaselText, copyEasel, undoEaselStroke, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
+import { easelExtent, easelTitle, lastStrokeId, movedItem, resizedItem, strokeDots, type Easel, type EaselItem } from "../../state/easels/easels";
 import { showMenu } from "../../state/app/system";
 import { openInternalPage } from "../../state/pages/urls";
-import { Box, Button, EmptyState, Group, radius, Row, space, Text, TextField, useTheme } from "../ui";
+import { Box, Button, Checkbox, EmptyState, Group, radius, Row, space, Text, TextField, useTheme } from "../ui";
 import { matchesQuery, PAGE_WIDTH, PageHeader } from "./PageLayout";
 import { pageList } from "./tokens";
 
@@ -55,6 +55,31 @@ function Board({ easel, onDone }: { easel: Easel; onDone: () => void }) {
   const theme = useTheme();
   const captures = useSettings((s) => s.captures);
   const extent = easelExtent(easel);
+  const [drawing, setDrawing] = useState(false);
+  const [live, setLive] = useState<number[]>([]);
+  const line = useRef<number[]>([]);
+  const pen = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onPanResponderGrant: (e) => {
+          line.current = [e.nativeEvent.locationX, e.nativeEvent.locationY];
+          setLive(line.current);
+        },
+        onPanResponderMove: (_, g) => {
+          const [x0, y0] = line.current;
+          line.current = [...line.current, x0! + g.dx, y0! + g.dy];
+          setLive(line.current);
+        },
+        onPanResponderRelease: () => {
+          addEaselStroke(easel.id, line.current);
+          line.current = [];
+          setLive([]);
+        },
+        onPanResponderTerminate: () => setLive([]),
+      }),
+    [easel.id],
+  );
   const addCapture = async () => {
     const choice = await showMenu(captures.map((c) => ({ id: c.path, title: c.title || c.path.split("/").pop() || c.path })));
     if (choice) addEaselImage(easel.id, choice);
@@ -65,6 +90,8 @@ function Board({ easel, onDone }: { easel: Easel; onDone: () => void }) {
         <TextField value={easel.title} onChangeText={(title) => renameEasel(easel.id, title)} placeholder="Untitled Easel" width={TITLE_WIDTH} />
         <Button title="Add Text" onPress={() => addEaselText(easel.id)} />
         <Button title="Add Box" onPress={() => addEaselBox(easel.id)} />
+        <Checkbox value={drawing} onChange={setDrawing} label="Draw" />
+        {lastStrokeId(easel) ? <Button title="Undo Line" onPress={() => undoEaselStroke(easel.id)} /> : null}
         {captures.length ? <Button title="Add Capture…" onPress={() => void addCapture()} /> : null}
         <View style={FILL} />
         <Button title="Copy as Markdown" onPress={() => copyEasel(easel)} />
@@ -84,10 +111,22 @@ function Board({ easel, onDone }: { easel: Easel; onDone: () => void }) {
             <Text tone="textTertiary">Add text or a capture, then drag it where you want it.</Text>
           </View>
         ) : null}
-        {easel.items.map((item) => (
-          <Card key={item.id} easelId={easel.id} item={item} />
-        ))}
+        {easel.items.map((item) => (item.kind === "stroke" ? <Stroke key={item.id} x={item.x} y={item.y} points={item.points ?? []} /> : <Card key={item.id} easelId={easel.id} item={item} />))}
+        {live.length ? <Stroke x={0} y={0} points={live} /> : null}
+        {drawing ? <View {...pen.panHandlers} style={[StyleSheet.absoluteFill, { minWidth: extent.width + BOARD_ROOM, minHeight: extent.height + BOARD_ROOM }]} /> : null}
       </ScrollView>
+    </View>
+  );
+}
+
+function Stroke({ x, y, points }: { x: number; y: number; points: readonly number[] }) {
+  const theme = useTheme();
+  const dots = useMemo(() => strokeDots(points), [points]);
+  const marks = [];
+  for (let i = 0; i + 1 < dots.length; i += 2) marks.push(<View key={i} style={[DOT, { left: dots[i]! - PEN / 2, top: dots[i + 1]! - PEN / 2, backgroundColor: theme.textPrimary }]} />);
+  return (
+    <View pointerEvents="none" style={{ position: "absolute", left: x, top: y }}>
+      {marks}
     </View>
   );
 }
@@ -164,6 +203,8 @@ const BOARD_ROOM = 400;
 const BAR = { alignItems: "center", paddingHorizontal: space.xl, paddingBottom: space.m } as const;
 const GRIP = { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.m, paddingVertical: space.xs } as const;
 const CORNER = { position: "absolute", right: 0, bottom: 0, width: space.l, height: space.l, borderTopLeftRadius: radius.control } as const;
+const PEN = space.xs;
+const DOT = { position: "absolute", width: PEN, height: PEN, borderRadius: PEN / 2 } as const;
 const HINT = { padding: space.xl } as const;
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad } as const;
 const COLUMN = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%", gap: space.l } as const;
