@@ -64,3 +64,5 @@ export function removeEaselItem(easelId: string, itemId: string) {
 }
 
 export const copyEasel = (easel: Easel) => copyText(easelMarkdown(easel));
+
+export const copyAllEasels = () => copyText(useBrowser.getState().settings.easels.map(easelMarkdown).join("\n"));

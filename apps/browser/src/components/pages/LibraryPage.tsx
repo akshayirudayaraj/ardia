@@ -2,7 +2,7 @@ import { ScrollView, View } from "react-native";
 import { useTab, useWindowProfile } from "../../state/browser/hooks";
 import { plural } from "../../state/browser/model";
 import { runCommand } from "../../state/commands/commands";
-import { moveTabToProfile } from "../../state/browser/actions";
+import { moveTabsWithNotice } from "../../state/profiles/movedNotice";
 import { openInternalPage } from "../../state/pages/urls";
 import { useSpaceSummaries } from "../../state/profiles/hooks";
 import { openSettings } from "../../state/settings/settingsWindows";
@@ -73,7 +73,7 @@ function Spaces({ windowId }: { windowId: string }) {
                     .filter((other) => other.id !== s.id)
                     .slice(0, MAX_MOVE_TARGETS)
                     .map((other) => (
-                      <Button key={other.id} title={`Move to ${other.name}`} onPress={() => void moveTabToProfile(page.id, other.id)} />
+                      <Button key={other.id} title={`Move to ${other.name}`} onPress={() => void moveTabsWithNotice(windowId, [page.id], other.id)} />
                     ))}
                 </Box>
               </Row>

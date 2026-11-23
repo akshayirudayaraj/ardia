@@ -3,7 +3,7 @@ import type { ClosedTab } from "../browser/types";
 import { cleanedTabsFor } from "./closedTabs";
 
 export type ArchiveSource = "closed" | "cleaned";
-export type ArchiveFilter = "all" | ArchiveSource;
+export type ArchiveFilter = "all" | ArchiveSource | "little";
 export type ArchiveEntry = { id: string; source: ArchiveSource; url: string; title: string; favicon: string | null; closedAt: number; small: boolean; folder?: number };
 
 type ArchiveState = Pick<BrowserState, "windows" | "closedTabs" | "cleanedTabs" | "privateCleanedTabs"> & Partial<Pick<BrowserState, "closedGroups">>;
@@ -29,4 +29,4 @@ export function archiveEntries(s: ArchiveState, windowId: string, profileId: str
 }
 
 export const archiveShown = (entries: readonly ArchiveEntry[], filter: ArchiveFilter): ArchiveEntry[] =>
-  filter === "all" ? [...entries] : entries.filter((e) => e.source === filter);
+  filter === "all" ? [...entries] : filter === "little" ? entries.filter((e) => e.small) : entries.filter((e) => e.source === filter);

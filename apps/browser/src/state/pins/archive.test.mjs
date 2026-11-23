@@ -36,4 +36,5 @@ test("the filter keeps one source, or all", () => {
   assert.deepEqual(archiveShown(list, "closed").map((e) => e.id), ["a"]);
   assert.deepEqual(archiveShown(list, "cleaned").map((e) => e.id), ["b", "little"]);
   assert.equal(archiveShown(list, "all").length, 3);
+  assert.deepEqual(archiveShown(list, "little").map((e) => e.id), ["little"]);
 });

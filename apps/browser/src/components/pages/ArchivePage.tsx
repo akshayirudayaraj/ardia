@@ -15,6 +15,7 @@ const FILTERS: Option<ArchiveFilter>[] = [
   { value: "all", title: "All Tabs" },
   { value: "closed", title: "Manually Closed" },
   { value: "cleaned", title: "Auto-Archived" },
+  { value: "little", title: "Little Windows" },
 ];
 
 export function ArchivePage({ tabId, profileId }: { tabId: string; profileId: string }) {

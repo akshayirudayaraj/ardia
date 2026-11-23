@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Animated, Image, PanResponder, ScrollView, StyleSheet, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
-import { addEaselBox, addEaselImage, addEaselStroke, addEaselText, copyEasel, undoEaselStroke, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
+import { addEaselBox, addEaselImage, addEaselStroke, addEaselText, copyAllEasels, copyEasel, undoEaselStroke, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
 import { easelExtent, easelTitle, lastStrokeId, movedItem, resizedItem, strokeDots, type Easel, type EaselItem } from "../../state/easels/easels";
 import { showMenu } from "../../state/app/system";
 import { openInternalPage } from "../../state/pages/urls";
@@ -25,7 +25,7 @@ export function EaselsPage({ tabId, easelId }: { tabId: string; easelId: string 
         onQuery={setQuery}
         actions={
           <>
-            {editing ? <Button title="All Easels" onPress={() => open(null)} /> : null}
+            {editing ? <Button title="All Easels" onPress={() => open(null)} /> : easels.length ? <Button title="Copy All as Markdown" onPress={copyAllEasels} /> : null}
             <Button title="New Easel" onPress={() => open(newEasel().id)} />
           </>
         }
