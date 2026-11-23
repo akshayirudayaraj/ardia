@@ -331,7 +331,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
 | Site Control Center panel from the address field | bundle: `ARC_SiteControlCenter` | Has | Ardia name: Site Controls. |
-| Tiles: Share, Copy Link, Capture, extensions | bin: "Extensions button", "Capture the full page" | Partial: Ardia has no Capture tile. | |
+| Tiles: Share, Copy Link, Capture, extensions | bin: "Extensions button", "Capture the full page" | Has | Site Controls has a Capture tile. |
 | Extensions grid with pin, and a picker for pinned extensions | bin: "Open pinned extensions picker." | Partial: Ardia has the grid. It has no key that opens a picker. | |
 | Site settings: permissions, View Site Settings, All Site Settings | bin: "View Site Settings", "All Site Settings" | Has | |
 | Ad blocker switch for the site | bundle: `ARC_AdBlocking`; bin: "Block Ads & Trackers" | Has | uBlock Origin. |
@@ -376,7 +376,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Import from other browsers | bundle: `ARC_ImportFeature`, `ARC_ImportMenuFeature` | Has | Ardia also imports from Arc. |
 | Onboarding | bundle: `ARC_WelcomeToArcFeature` | Has | With an Arc preset. |
 | Shortcut lessons ("Learn the Essential Shortcuts") | bin: "Essential Keyboard Shortcuts" | Partial: Ardia has a Tool Tour and a Keyboard Shortcuts page. | |
-| Help & Resources, Contact the Team | bin: "Help & Resources", "Contact the Team" | Partial: Ardia has Report a Problem, which opens a GitHub issue. | |
+| Help & Resources, Contact the Team | bin: "Help & Resources", "Contact the Team" | Has | Help & Resources in the bar opens ardia.dev. Report a Problem opens a GitHub issue. |
 | AppleScript: windows, tabs, spaces, `execute`, `focus`, `select` | sdef | Partial: Ardia has `profile` where Arc has `space`. It has `focus`. It has no `select` and no `stop` command, and no tab `location` property (pinned, unpinned, topApp). | `Ardia.sdef`. Arc scripts need a change of `space` to `profile`. |
 | Raycast extension | from memory | Has | `extras/raycast-ardia`. |
 

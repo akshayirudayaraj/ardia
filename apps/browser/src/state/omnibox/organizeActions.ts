@@ -218,6 +218,13 @@ const DEFS = organizeDefs([
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
   },
   {
+    id: "help:open",
+    title: "Help & Resources",
+    icon: "questionmark.circle",
+    keywords: ["help", "resources", "documentation", "guide", "support"],
+    shows: () => true,
+  },
+  {
     id: "arc:layout",
     title: "Use Arc Layout",
     icon: "sidebar.left",

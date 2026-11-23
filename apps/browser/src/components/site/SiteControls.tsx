@@ -3,6 +3,7 @@ import {
   type SiteSettingValue,
   type SiteSettings,
 } from "../../state/site/siteSettings";
+import { startCapture } from "../../state/pages/capture";
 import { displayHost } from "@ardia/core";
 import { showMenu } from "../../state/app/system";
 import { useEffect, useRef, useState } from "react";
@@ -177,6 +178,17 @@ export function SiteControlsPanel({
         onPress={() => {
           close();
           openFind(tabId, { replace: false });
+        }}
+      />
+    ) : null,
+    findable ? (
+      <ActionTile
+        key="capture"
+        icon="camera.viewfinder"
+        label="Capture"
+        onPress={() => {
+          close();
+          startCapture(tab?.windowId);
         }}
       />
     ) : null,

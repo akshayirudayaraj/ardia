@@ -32,6 +32,7 @@ import { isPluginAction, runPluginAction } from "../plugins/commands";
 import { consentToken } from "../telemetry/client";
 
 const store = () => useBrowser.getState();
+const HELP_URL = "https://ardia.dev";
 
 const newPane = ({ windowId, tab }: OrganizeContext, side: SplitSide) => void openSplitPane(windowId, { anchorTabId: tab.id, side });
 
@@ -120,6 +121,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "little:show": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => focus(w.id)),
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "tab:volume": pickTabVolume,
+  "help:open": ({ windowId }) => void store().newTab(windowId, { url: HELP_URL }),
   "arc:layout": ({ s, windowId }) => {
     store().updateSettings(arcLayoutPatch(s.settings));
     showToast(windowId, "Arc Layout Is On", "The command bar opens in the center, the address is in the sidebar, and ⌘D pins a tab.", { icon: "sidebar.left" });
