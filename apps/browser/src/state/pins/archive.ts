@@ -4,9 +4,9 @@ import { cleanedTabsFor } from "./closedTabs";
 
 export type ArchiveSource = "closed" | "cleaned";
 export type ArchiveFilter = "all" | ArchiveSource;
-export type ArchiveEntry = { id: string; source: ArchiveSource; url: string; title: string; favicon: string | null; closedAt: number; small: boolean };
+export type ArchiveEntry = { id: string; source: ArchiveSource; url: string; title: string; favicon: string | null; closedAt: number; small: boolean; folder?: number };
 
-type ArchiveState = Pick<BrowserState, "windows" | "closedTabs" | "cleanedTabs" | "privateCleanedTabs">;
+type ArchiveState = Pick<BrowserState, "windows" | "closedTabs" | "cleanedTabs" | "privateCleanedTabs"> & Partial<Pick<BrowserState, "closedGroups">>;
 
 const entryOf = (c: ClosedTab, source: ArchiveSource): ArchiveEntry => ({
   id: c.id,
@@ -22,7 +22,10 @@ export function archiveEntries(s: ArchiveState, windowId: string, profileId: str
   const mine = (c: ClosedTab) => (profileId === null || c.tab.profileId === profileId) && !!c.tab.url;
   const closed = s.closedTabs.filter(mine).map((c) => entryOf(c, "closed"));
   const cleaned = cleanedTabsFor(s, windowId).filter(mine).map((c) => entryOf(c, "cleaned"));
-  return [...closed, ...cleaned].sort((a, b) => b.closedAt - a.closedAt);
+  const folders = (s.closedGroups ?? [])
+    .filter((g) => g.tabs.length > 0 && (profileId === null || g.tabs[0]!.profileId === profileId))
+    .map((g): ArchiveEntry => ({ id: g.id, source: "closed", url: g.tabs[0]!.url, title: g.group.name || "Folder", favicon: null, closedAt: g.closedAt, small: false, folder: g.tabs.length }));
+  return [...closed, ...cleaned, ...folders].sort((a, b) => b.closedAt - a.closedAt);
 }
 
 export const archiveShown = (entries: readonly ArchiveEntry[], filter: ArchiveFilter): ArchiveEntry[] =>

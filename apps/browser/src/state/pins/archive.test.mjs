@@ -24,6 +24,13 @@ test("with no space named, the archive lists every space's tabs", () => {
   assert.deepEqual(archiveEntries(state, "w1", null).map((e) => e.id), ["other", "b", "little", "a"]);
 });
 
+test("a closed folder is one entry with its name and its number of tabs", () => {
+  const withFolder = { ...state, closedGroups: [{ kind: "group", id: "g", group: { id: "g1", name: "Research", icon: null, color: null, pinned: false }, tabs: [{ url: "https://r.example/", title: "R", profileId: "p1" }, { url: "https://s.example/", title: "S", profileId: "p1" }], windowId: "w1", index: 0, closedAt: now }] };
+  const first = archiveEntries(withFolder, "w1", "p1")[0];
+  assert.deepEqual([first.id, first.title, first.folder, first.source], ["g", "Research", 2, "closed"]);
+  assert.equal(archiveEntries(withFolder, "w1", "p2").some((e) => e.id === "g"), false);
+});
+
 test("the filter keeps one source, or all", () => {
   const list = archiveEntries(state, "w1", "p1");
   assert.deepEqual(archiveShown(list, "closed").map((e) => e.id), ["a"]);

@@ -34,5 +34,9 @@ export function useArchive(windowId: string, profileId: string | null): ArchiveE
   const cleanedTabs = useBrowser((s) => s.cleanedTabs);
   const privateCleanedTabs = useBrowser((s) => s.privateCleanedTabs);
   const windows = useBrowser((s) => s.windows);
-  return useMemo(() => archiveEntries({ windows, closedTabs, cleanedTabs, privateCleanedTabs }, windowId, profileId), [windows, closedTabs, cleanedTabs, privateCleanedTabs, windowId, profileId]);
+  const closedGroups = useBrowser((s) => s.closedGroups);
+  return useMemo(
+    () => archiveEntries({ windows, closedTabs, cleanedTabs, privateCleanedTabs, closedGroups }, windowId, profileId),
+    [windows, closedTabs, cleanedTabs, privateCleanedTabs, closedGroups, windowId, profileId],
+  );
 }
