@@ -23,6 +23,7 @@ import type { NewTabTarget } from "../../state/browser/types";
 import { showFieldMenu } from "../../state/omnibox/paste";
 import { SuggestionIcon, SuggestionList, isRemovable, type RowActions } from "./SuggestionRow";
 import { keywordScope } from "../../state/omnibox/scopes";
+import { useRowWindow } from "./useRowWindow";
 import { setPopover } from "../../state/tabs/pageState";
 import { AddChip } from "./AddChip";
 import { INCOGNITO_ICON } from "../ntp/IncognitoHeading";
@@ -166,6 +167,7 @@ export function Omnibox({
       }
     }
     if (!s) {
+      if (scope?.kind === "commands") return;
       if (scope) return void waitForProvider(disposition);
       const text = edited ? value : initialText || value;
       return go(resolveInput(text, engine.url), disposition);
@@ -202,7 +204,7 @@ export function Omnibox({
 
   const forceSearch = () => {
     const text = (previewing ? value : typed).trim();
-    if (!text) return;
+    if (!text || scope?.kind === "commands") return;
     go(scope ? scopedSearchUrl(scope, text, engine) : searchUrl(engine, text));
   };
 
@@ -329,10 +331,11 @@ export function Omnibox({
     },
   }));
   const [rowActions] = useState<RowActions>(() => ({ choose: (s) => latest.current.choose(s), remove: (url) => (latest.current.releaseRows(), removeHistory(latest.current.profileId, [url])) }));
+  const rowWindow = useRowWindow(scope, items, selectedIndex);
   const suggestionList = (
     <SuggestionList
-      items={items}
-      selectedIndex={selectedIndex}
+      items={rowWindow.shown}
+      selectedIndex={rowWindow.selected}
       trailing={tabScope ? `Search ${tabScope.name}  ⇥` : null}
       dropdown={dropdown}
       actions={rowActions}

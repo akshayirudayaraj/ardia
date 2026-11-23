@@ -30,13 +30,15 @@ const POPULAR_SITE_SEARCHES: readonly SiteSearch[] = [
 ];
 
 export type SearchScope = {
-  kind: "engine" | "site" | "history" | "provider";
+  kind: "engine" | "site" | "history" | "provider" | "commands";
   name: string;
   host: string;
   url: string;
   engineId?: string;
   providerId?: string;
 };
+
+export const COMMANDS_SCOPE: SearchScope = { kind: "commands", name: "Commands", host: "", url: "" };
 
 export type KeywordProvider = { id: string; title: string; keyword: string; host?: string; url?: string };
 

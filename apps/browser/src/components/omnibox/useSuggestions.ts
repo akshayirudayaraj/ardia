@@ -122,7 +122,7 @@ export function useSuggestions({
   const bangs = useBangs(active && !scope && query.includes("!"));
   const bang = useMemo(() => (bangs ? findBang(query, bangs) : null), [bangs, query]);
   const asked = query.replace(/^\?/, "").trim();
-  const remoteQuery = active && suggestionsOn && remoteAllowed && asked && !bang && !/^[a-z][a-z0-9+.-]*:\/\//i.test(asked) && scope?.kind !== "history" && scope?.kind !== "provider" && suggestRequestUrl(fromEngine, asked) ? asked : null;
+  const remoteQuery = active && suggestionsOn && remoteAllowed && asked && !bang && !/^[a-z][a-z0-9+.-]*:\/\//i.test(asked) && scope?.kind !== "history" && scope?.kind !== "provider" && scope?.kind !== "commands" && suggestRequestUrl(fromEngine, asked) ? asked : null;
   const sitesShown = !scope;
   const asking = remoteQuery === null ? "" : `${suggestProfile}\n${sitesShown}\n${fromEngine.id}\n${query}`;
   if (attempts.current.asking !== asking) attempts.current = { asking, count: attempts.current.count + 1 };
@@ -156,7 +156,7 @@ export function useSuggestions({
   const remoteSites = useMemo(() => remoteSitesFor(remote, query, fromEngine.id), [remote, query, fromEngine.id]);
 
   const result = useMemo(() => {
-    if (!active || (!query && scope?.kind !== "provider")) return EMPTY;
+    if (!active || (!query && scope?.kind !== "provider" && scope?.kind !== "commands")) return EMPTY;
     const started = performance.now();
     const built = during("omniboxSuggest", () => buildSuggestions(text, source, {
       engine,

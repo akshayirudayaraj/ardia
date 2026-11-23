@@ -10,7 +10,7 @@ import { hostLowerOfPage, hostOfPage, hostPart, originOfPage, pageKey, type Page
 import { globalProviderRows, providerUrl, safeProviderRows, type ProviderSection, type ProviderSuggestion } from "./providerRows.ts";
 import { matchQuickCreate } from "./quickCreate.ts";
 import { scopedSearchUrl, type SearchScope } from "./siteSearch.ts";
-import type { SuggestionResult, SuggestionSource, SuggestOptions, Suggestion, SuggestionVia } from "./suggestion.ts";
+import type { CommandAction, SuggestionResult, SuggestionSource, SuggestOptions, Suggestion, SuggestionVia } from "./suggestion.ts";
 import { actionRow, createRow, dedupeSuggestions, Output, pageSuggestion, suggestionKey, type PageRow } from "./suggestionRows.ts";
 
 export type { CommandAction, Suggestion, SuggestionResult, SuggestionSource, SuggestionVia, SuggestOptions } from "./suggestion.ts";
@@ -26,6 +26,7 @@ export function buildSuggestions(raw: string, source: SuggestionSource, options:
   const { limit = 8, now = Date.now(), engine = BUILT_IN_ENGINES[0]!, preference = "website", remote = [], actions = [], scope, preventInline = false } = options;
   const query = raw.trim();
   if (scope?.kind === "provider") return providerScopeSuggestions(query, scope, options.providers ?? [], limit);
+  if (scope?.kind === "commands") return { items: commandScopeActions(query, actions).map(actionRow), completion: "" };
   if (!query) return { items: [], completion: "" };
   const bare = query[0] === "h" || query[0] === "H" ? query.replace(/^https?:\/\/(?=\S)/i, "") : query;
   const q = bare.toLowerCase();
@@ -205,6 +206,23 @@ export function buildSuggestions(raw: string, source: SuggestionSource, options:
   if (guessRow && out.items.includes(guessRow)) tag(guessRow, "spaced_address");
   const shownVia = via.size ? viaOf(items, via) : undefined;
   return shownVia ? { items, completion, via: shownVia } : { items, completion };
+}
+
+export const COMMAND_SCOPE_ROWS = 12;
+
+export function commandScopeActions<T extends CommandAction>(query: string, actions: readonly T[]): T[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [...actions];
+  if (q.length >= 2) return matchActions(q, actions, actions.length).map((m) => m.action);
+  return actions.filter((a) => a.title.toLowerCase().split(/[^a-z0-9]+/).some((w) => w.startsWith(q)));
+}
+
+export function rowWindowStart(previous: number, selected: number, total: number, rows = COMMAND_SCOPE_ROWS): number {
+  const last = Math.max(0, total - rows);
+  const start = Math.min(Math.max(previous, 0), last);
+  if (selected < start) return Math.max(0, selected);
+  if (selected >= start + rows) return Math.min(last, selected - rows + 1);
+  return start;
 }
 
 function providerScopeSuggestions(query: string, scope: SearchScope, sections: readonly ProviderSection[], limit: number): SuggestionResult {

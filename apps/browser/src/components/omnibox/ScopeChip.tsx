@@ -24,7 +24,7 @@ export function ScopeChip({ scope, large }: { scope: SearchScope; large: boolean
       {scope.host ? (
         <SiteFavicon host={scope.host} profileId={profileId} size={SCOPE_CHIP.favicon} />
       ) : (
-        <Symbol name="text.magnifyingglass" size={SCOPE_CHIP.favicon} color={theme.textSecondary} style={{ width: SCOPE_CHIP.favicon, height: SCOPE_CHIP.favicon }} />
+        <Symbol name={scope.kind === "commands" ? "command" : "text.magnifyingglass"} size={SCOPE_CHIP.favicon} color={theme.textSecondary} style={{ width: SCOPE_CHIP.favicon, height: SCOPE_CHIP.favicon }} />
       )}
       <Text lines={1} weight="medium" style={[large ? BAR_TYPE.heroScope : BAR_TYPE.scope, { maxWidth: SCOPE_CHIP.maxWidth }]}>
         {scope.name}

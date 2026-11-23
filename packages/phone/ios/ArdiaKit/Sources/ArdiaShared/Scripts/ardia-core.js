@@ -2834,6 +2834,7 @@ function withoutSecrets   (value   , where              , seen = new WeakSet    
 
 });
 __define("packages/core/src/siteSearch.ts", function (exports, __require) {
+  __export(exports, "COMMANDS_SCOPE", () => COMMANDS_SCOPE);
   __export(exports, "providerScope", () => providerScope);
   __export(exports, "findScope", () => findScope);
   __export(exports, "scopedSearchUrl", () => scopedSearchUrl);
@@ -2873,13 +2874,15 @@ const POPULAR_SITE_SEARCHES                        = [
 ];
 
                            
-                                                   
+                                                                
                
                
               
                     
                       
   
+
+const COMMANDS_SCOPE              = { kind: "commands", name: "Commands", host: "", url: "" };
 
                                                                                                           
 
@@ -2988,6 +2991,9 @@ function siteSearchKey(key        , modifiers                        , state    
 });
 __define("packages/core/src/suggest.ts", function (exports, __require) {
   __export(exports, "buildSuggestions", () => buildSuggestions);
+  __export(exports, "COMMAND_SCOPE_ROWS", () => COMMAND_SCOPE_ROWS);
+  __export(exports, "commandScopeActions", () => commandScopeActions);
+  __export(exports, "rowWindowStart", () => rowWindowStart);
   __export(exports, "displayUrl", () => __require("packages/core/src/pageText.ts")["displayUrl"]);
   __export(exports, "prepareSuggestions", () => __require("packages/core/src/candidatePool.ts")["prepareSuggestions"]);
   __export(exports, "dedupeSuggestions", () => __require("packages/core/src/suggestionRows.ts")["dedupeSuggestions"]);
@@ -3004,7 +3010,7 @@ const { hostLowerOfPage, hostOfPage, hostPart, originOfPage, pageKey, withRootSl
 const { globalProviderRows, providerUrl, safeProviderRows } = __require("packages/core/src/providerRows.ts");
 const { matchQuickCreate } = __require("packages/core/src/quickCreate.ts");
 const { scopedSearchUrl } = __require("packages/core/src/siteSearch.ts");
-                                                                                                                     
+                                                                                                                                    
 const { actionRow, createRow, dedupeSuggestions, Output, pageSuggestion, suggestionKey } = __require("packages/core/src/suggestionRows.ts");
 
                                                                                                                                     
@@ -3020,6 +3026,7 @@ function buildSuggestions(raw        , source                  , options        
   const { limit = 8, now = Date.now(), engine = BUILT_IN_ENGINES[0] , preference = "website", remote = [], actions = [], scope, preventInline = false } = options;
   const query = raw.trim();
   if (scope?.kind === "provider") return providerScopeSuggestions(query, scope, options.providers ?? [], limit);
+  if (scope?.kind === "commands") return { items: commandScopeActions(query, actions).map(actionRow), completion: "" };
   if (!query) return { items: [], completion: "" };
   const bare = query[0] === "h" || query[0] === "H" ? query.replace(/^https?:\/\/(?=\S)/i, "") : query;
   const q = bare.toLowerCase();
@@ -3199,6 +3206,23 @@ function buildSuggestions(raw        , source                  , options        
   if (guessRow && out.items.includes(guessRow)) tag(guessRow, "spaced_address");
   const shownVia = via.size ? viaOf(items, via) : undefined;
   return shownVia ? { items, completion, via: shownVia } : { items, completion };
+}
+
+const COMMAND_SCOPE_ROWS = 12;
+
+function commandScopeActions                         (query        , actions              )      {
+  const q = query.trim().toLowerCase();
+  if (!q) return [...actions];
+  if (q.length >= 2) return matchActions(q, actions, actions.length).map((m) => m.action);
+  return actions.filter((a) => a.title.toLowerCase().split(/[^a-z0-9]+/).some((w) => w.startsWith(q)));
+}
+
+function rowWindowStart(previous        , selected        , total        , rows = COMMAND_SCOPE_ROWS)         {
+  const last = Math.max(0, total - rows);
+  const start = Math.min(Math.max(previous, 0), last);
+  if (selected < start) return Math.max(0, selected);
+  if (selected >= start + rows) return Math.min(last, selected - rows + 1);
+  return start;
 }
 
 function providerScopeSuggestions(query        , scope             , sections                            , limit        )                   {

@@ -1,4 +1,4 @@
-import { siteSearchKey, type Suggestion } from "@ardia/core";
+import { COMMANDS_SCOPE, siteSearchKey, type Suggestion } from "@ardia/core";
 import type { BarDismissal } from "../../state/omnibox/barState";
 import { dispositionFor, type Disposition } from "../../state/omnibox/openFromBar";
 import type { offeredScope } from "../../state/omnibox/scopes";
@@ -79,6 +79,7 @@ export function barKeyDown(e: BarKeyEvent, k: BarKeyContext) {
     if (action?.kind === "enter") return bar.dispatch({ kind: "enteredScope", scope: action.scope, from: action.from });
     if (action?.kind === "leave") return bar.dispatch({ kind: "leftScope", restore: action.text });
     if (action?.kind === "accept") return bar.dispatch({ kind: "tabAccepted", text: action.text });
+    if (key === "Tab" && !shiftKey && !altKey && !metaKey && !scope && !typed.trim() && !k.shownCompletion) return bar.dispatch({ kind: "enteredScope", scope: COMMANDS_SCOPE, from: "" });
     if (key === "Tab") return move(shiftKey ? -1 : 1);
   }
   if (key === "Enter") {
