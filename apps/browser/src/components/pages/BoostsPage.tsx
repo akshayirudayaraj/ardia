@@ -3,7 +3,7 @@ import { ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
 import { openInternalPage } from "../../state/pages/urls";
 import { boostOrNew, boostSummary, removeBoost, saveBoost, toggleBoost } from "../../state/site/boostApply";
-import { BOOST_TEXT_SIZES, boostHost, type Boost, type BoostColors, type BoostFont } from "../../state/site/boosts";
+import { BOOST_TEXT_SIZES, boostHost, isBoostColor, type Boost, type BoostColors, type BoostFont } from "../../state/site/boosts";
 import { Box, Button, Checkbox, EmptyState, Group, PopUp, Row, space, Text, TextField, type Option } from "../ui";
 import { matchesQuery, PAGE_WIDTH, PageHeader } from "./PageLayout";
 import { pageList } from "./tokens";
@@ -58,6 +58,25 @@ export function BoostsPage({ tabId, site }: { tabId: string; site: string }) {
   );
 }
 
+function ColorField({ value, onChange }: { value: string; onChange: (color: string) => void }) {
+  const [text, setText] = useState(value);
+  useEffect(() => setText(value), [value]);
+  return (
+    <TextField
+      value={text}
+      onChangeText={(next) => {
+        setText(next);
+        const color = next.trim();
+        if (isBoostColor(color)) onChange(color);
+      }}
+      placeholder="Page color"
+      invalid={!isBoostColor(text.trim())}
+      mono
+      width={POPUP_WIDTH}
+    />
+  );
+}
+
 function BoostEditor({ host, boost, saved, onDone }: { host: string; boost: Boost; saved: boolean; onDone: () => void }) {
   const [draft, setDraft] = useState(boost);
   useEffect(() => setDraft(boost), [boost]);
@@ -80,6 +99,12 @@ function BoostEditor({ host, boost, saved, onDone }: { host: string; boost: Boos
         </Row>
         <Row title="Colors">
           <PopUp value={draft.colors ?? "page"} options={COLORS} onChange={(colors) => change({ colors })} minWidth={POPUP_WIDTH} />
+        </Row>
+        <Row title="Background color" description="A hex color: # and six digits. Empty keeps the page's own.">
+          <ColorField value={draft.background ?? ""} onChange={(background) => change({ background })} />
+        </Row>
+        <Row title="Text color" description="Links keep their own color.">
+          <ColorField value={draft.ink ?? ""} onChange={(ink) => change({ ink })} />
         </Row>
         <Row title="Font">
           <PopUp value={draft.font} options={FONTS} onChange={(font) => change({ font })} minWidth={POPUP_WIDTH} />

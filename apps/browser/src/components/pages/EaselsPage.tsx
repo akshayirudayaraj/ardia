@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Animated, Image, PanResponder, ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
-import { addEaselImage, addEaselText, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
+import { addEaselImage, addEaselText, copyEasel, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
 import { easelExtent, easelTitle, movedItem, type Easel, type EaselItem } from "../../state/easels/easels";
 import { showMenu } from "../../state/app/system";
 import { openInternalPage } from "../../state/pages/urls";
@@ -66,6 +66,7 @@ function Board({ easel, onDone }: { easel: Easel; onDone: () => void }) {
         <Button title="Add Text" onPress={() => addEaselText(easel.id)} />
         {captures.length ? <Button title="Add Capture…" onPress={() => void addCapture()} /> : null}
         <View style={FILL} />
+        <Button title="Copy as Markdown" onPress={() => copyEasel(easel)} />
         <Button title="Done" onPress={onDone} />
         <Button
           title="Delete Easel"

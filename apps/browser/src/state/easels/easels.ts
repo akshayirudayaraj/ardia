@@ -48,3 +48,9 @@ export const easelExtent = (e: Pick<Easel, "items">) => ({
   width: Math.max(0, ...e.items.map((i) => i.x + i.width)),
   height: Math.max(0, ...e.items.map((i) => i.y + i.height)),
 });
+
+export function easelMarkdown(e: Easel): string {
+  const items = [...e.items].sort((a, b) => a.y - b.y || a.x - b.x);
+  const body = items.map((i) => (i.kind === "image" ? `![Capture](${encodeURI(`file://${i.path}`)})` : i.text.trim())).filter(Boolean);
+  return [`# ${easelTitle(e)}`, ...body].join("\n\n") + "\n";
+}

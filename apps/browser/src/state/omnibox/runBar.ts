@@ -126,6 +126,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "easels:new": ({ windowId }) => openInternalPage("easels", windowId, { query: newEasel().id }),
   "easels:view": ({ windowId }) => openInternalPage("easels", windowId),
   "notes:new": ({ windowId }) => openInternalPage("notes", windowId, { query: newNote().id }),
+  "notes:beside": ({ windowId, tab }) => void openSplitPane(windowId, { url: `ardia://notes?q=${newNote().id}`, anchorTabId: tab.id, side: "right" }),
   "notes:view": ({ windowId }) => openInternalPage("notes", windowId),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),

@@ -1,5 +1,6 @@
+import { copyText } from "../../platform/clipboard";
 import { useBrowser } from "../browser/store";
-import { placedItem, withEasel, withItem, withoutEasel, withoutItem, type Easel, type EaselItem } from "./easels";
+import { easelMarkdown, placedItem, withEasel, withItem, withoutEasel, withoutItem, type Easel, type EaselItem } from "./easels";
 
 let seq = 0;
 const id = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(seq++).toString(36)}`;
@@ -44,3 +45,5 @@ export function removeEaselItem(easelId: string, itemId: string) {
   const easel = find(easelId);
   if (easel) save(withoutItem(easel, itemId, Date.now()));
 }
+
+export const copyEasel = (easel: Easel) => copyText(easelMarkdown(easel));

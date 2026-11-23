@@ -246,6 +246,13 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "notes:beside",
+    title: "New Note Beside This Page",
+    icon: "rectangle.split.2x1",
+    keywords: ["note beside page", "note in split", "side note", "new note split"],
+    shows: (c) => !!c.tab.url && hasRoom(c.split),
+  },
+  {
     id: "notes:view",
     title: "View Notes",
     icon: "note.text",

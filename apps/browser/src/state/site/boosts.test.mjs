@@ -68,6 +68,16 @@ test("colors add a filter rule, a boost saved before colors existed is still a b
   assert.equal(isBoost({ ...NEW_BOOST, colors: "neon" }), false);
 });
 
+test("a background color and a text color are plain hex colors, and each adds one rule", () => {
+  const css = boostCss({ ...NEW_BOOST, background: "#101820", ink: "#F0E6D2" });
+  assert.match(css, /background-color: #101820 !important/);
+  assert.match(css, /color: #F0E6D2 !important/);
+  assert.equal(isBoost({ ...NEW_BOOST, background: "#101820", ink: "" }), true);
+  assert.equal(isBoost({ ...NEW_BOOST, background: "red; } * { display: none" }), false);
+  assert.equal(boostCss({ ...NEW_BOOST, background: "", ink: "" }), "");
+  assert.equal(boostIsEmpty({ ...NEW_BOOST, ink: "#000000" }), false);
+});
+
 test("only a whole, sane boost is a boost", () => {
   assert.equal(isBoost(NEW_BOOST), true);
   assert.equal(isBoost({ ...NEW_BOOST, font: "comic" }), false);
