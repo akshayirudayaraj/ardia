@@ -221,7 +221,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | A mode that shows only commands | bin: `scopedSearchType` | Has | Tab in the empty bar. The list shows 12 rows and moves with the selection. |
 | ⌥↩ opens the result in a split | from memory | Has | parity §7. |
 | ⇧↩ opens the result in a new window | bin: "Open %@ in a new window" | Has | |
-| Result opens in Little Arc | bin: "Open %@ in Little Arc" | Unknown | We did not find a key for this in Ardia's bar. |
+| Result opens in Little Arc | bin: "Open %@ in Little Arc" | Partial: Open This Page in a Little Window in the bar opens the current page in a little window. A bar result has no key that opens it there. | |
 | New document commands (Google Docs, Sheets, Notion and others) | bin: "New Document Created", "Default Document App" | Partial: Ardia has 17 `*.new` shortcuts. It has no "Default Document App" setting. | |
 | Extensions in the bar | bin: `webContentExtension:` | Has | The parity row is 🧪. |
 | ChatGPT in the bar (type "ChatGPT", then Tab) | bin: "ChatGPT in the Command Bar" | Partial: ChatGPT is a search engine with Tab-to-search. | It opens the ChatGPT site. |

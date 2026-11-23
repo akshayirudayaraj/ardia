@@ -183,6 +183,13 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "little:openPage",
+    title: "Open This Page in a Little Window",
+    icon: "macwindow.badge.plus",
+    keywords: ["open in little arc", "little arc", "little window", "pop out page"],
+    shows: (c) => /^https?:\/\//i.test(c.tab.url),
+  },
+  {
     id: "little:show",
     title: "Show Little Windows",
     icon: "macwindow.on.rectangle",

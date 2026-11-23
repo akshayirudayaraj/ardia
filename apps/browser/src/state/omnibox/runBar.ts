@@ -12,6 +12,7 @@ import { showToast } from "../app/toasts";
 import { spacesMarkdown } from "../profiles/exportMarkdown";
 import { newNote } from "../notes/actions";
 import { newEasel } from "../easels/actions";
+import { openLittleArdia } from "../littleArdia/actions";
 import { importArcCaptureFiles } from "../pages/capture";
 import { captureFullPage } from "../pages/captureFull";
 import { arcLayoutPatch } from "../settings/arcLayout";
@@ -114,6 +115,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     copyText(spacesMarkdown(s));
     showToast(windowId, "Copied Spaces and Tabs", "Paste the Markdown where you want to keep it.", { icon: "doc.on.clipboard" });
   },
+  "little:openPage": ({ tab }) => void openLittleArdia(tab.url, tab.profileId),
   "little:show": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => focus(w.id)),
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "tab:volume": pickTabVolume,
