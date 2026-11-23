@@ -10,6 +10,7 @@ export const ARC_LAYOUT = {
   undoReopensClosedTab: true,
   balancedTopApps: true,
   cleanUpInactiveTabsAfterMinutes: 720,
+  archiveLittleWindowsAfterMinutes: 720,
   playingNowAcrossProfiles: true,
   sidebarFooterButtons: true,
   sidebarSpaceHeader: true,

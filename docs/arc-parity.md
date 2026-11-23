@@ -257,7 +257,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Move to main window | bin: "Move to main window" | Has | ⌘O keeps the live page. |
 | Little Arc shortcut from other apps | bin: "Open Little Arc when I press " | Has behind a setting: `littleArdiaShortcutFromAnyApp` | |
 | Open Little Arc when you click a link with a modifier | bin: "Open Little Arc when clicking on links with " | Partial: Ardia sends new-tab links to Little Ardia with `newTabLinksOpenIn: "littleArdia"`. It has no modifier key for this. | |
-| Archive Little Arcs after a time | bin: "Archive Little Arcs after:" | Missing | A closed Little Ardia page stays in History only. |
+| Archive Little Arcs after a time | bin: "Archive Little Arcs after:" | Has behind a setting: `archiveLittleWindowsAfterMinutes` | A little window that you did not touch for the set time closes. Its page goes to the Archive. Use Arc Layout sets 12 hours. There is no row in Settings. |
 | Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Has | Show Little Windows and Close Little Windows are commands in the bar. They are not in the Dock menu. |
 | Air Traffic Control: rules that send links to a space | bin: "Air Traffic Control", "Choose where links open inside Arc." | Has | Settings › Air Traffic Control. Not synced. |
 | Peek: a link from a pinned tab or a Favorite to a different site opens in a card | bin: "Open a Peek window when clicking on links to other sites" | Has | `peekLinksToOtherSites`. |

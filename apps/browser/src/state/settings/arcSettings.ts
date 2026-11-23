@@ -29,4 +29,11 @@ const easels: Spec<Easel[]> = {
 
 const pageThemeColors: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
 
-export const ARC_SETTING_SPECS = { boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const archiveLittleWindowsAfterMinutes: Spec<number | null> = {
+  default: null,
+  valid: (v) => v === null || (typeof v === "number" && Number.isFinite(v) && v > 0),
+  synced: true,
+  schema: { type: ["number", "null"], exclusiveMinimum: 0 },
+};
+
+export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

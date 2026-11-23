@@ -24,6 +24,7 @@ import { notePinch, noteSwipeClose } from "../../state/telemetry/usage";
 import { SwipeCloseContext } from "../window/swipeClose";
 import { useCardFrame } from "../window/cardFrame";
 import { startLittleArdiaNewTabLinks } from "../../state/littleArdia/newTabLinks";
+import { startLittleArdiaAutoArchive } from "../../state/littleArdia/autoArchive";
 import { PageLabel, SMALL_BAR_BUTTON, SmallBar } from "./SmallChrome";
 import { SMALL_LIGHTS_CENTER } from "../../state/windows/small";
 import { littleArdiaBarLayout, type LittleArdiaBarLayout } from "./barLayout";
@@ -64,6 +65,7 @@ export function LittleArdiaWindow() {
     [pinch.scale, size.width, size.height, frame, cardRadius, windowRadius],
   );
   useEffect(startLittleArdiaNewTabLinks, []);
+  useEffect(startLittleArdiaAutoArchive, []);
   return (
     <View
       style={{ flex: 1 }}
