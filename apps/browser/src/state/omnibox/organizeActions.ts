@@ -179,6 +179,13 @@ const DEFS = organizeDefs([
     shows: (c) => Object.values(c.s.windows).some((w) => w.kind === "small"),
   },
   {
+    id: "tab:volume",
+    title: "Adjust Tab Volume…",
+    icon: "speaker.wave.2",
+    keywords: ["volume", "tab volume", "quieter", "louder", "turn down"],
+    shows: (c) => /^https?:\/\//i.test(c.tab.url),
+  },
+  {
     id: "notes:new",
     title: "New Note",
     icon: "square.and.pencil",

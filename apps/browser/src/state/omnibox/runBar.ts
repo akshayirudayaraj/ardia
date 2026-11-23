@@ -11,6 +11,8 @@ import { copyText } from "../../platform/clipboard";
 import { showToast } from "../app/toasts";
 import { spacesMarkdown } from "../profiles/exportMarkdown";
 import { newNote } from "../notes/actions";
+import { TAB_VOLUMES, tabVolumeScript } from "../media/tabVolume";
+import { webviews } from "../../platform/webviews";
 import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
@@ -44,6 +46,11 @@ async function pickProfileForTab({ s, tab }: OrganizeContext) {
   const items: MenuItem[] = s.profileOrder.map((id) => ({ id, title: s.profiles[id]?.name ?? "", checked: id === tab.profileId, enabled: id !== tab.profileId }));
   const choice = await showMenu(items);
   if (choice) await moveTabToProfile(tab.id, choice);
+}
+
+async function pickTabVolume({ tab }: OrganizeContext) {
+  const choice = await showMenu(TAB_VOLUMES.map((v) => ({ id: String(v), title: `${v}%` })));
+  if (choice) void webviews.get(tab.id)?.executeJavaScript(tabVolumeScript(Number(choice))).catch(() => {});
 }
 
 function focusPane({ split }: OrganizeContext, index: number) {
@@ -87,6 +94,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     showToast(windowId, "Copied Spaces and Tabs", "Paste the Markdown where you want to keep it.", { icon: "doc.on.clipboard" });
   },
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
+  "tab:volume": pickTabVolume,
   "notes:new": ({ windowId }) => openInternalPage("notes", windowId, { query: newNote().id }),
   "notes:view": ({ windowId }) => openInternalPage("notes", windowId),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),

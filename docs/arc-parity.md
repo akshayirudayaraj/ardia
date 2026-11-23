@@ -226,7 +226,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Horizontal and vertical layout, convert between them | bin: "Convert to Horizontal Split View", "Add Bottom Split" | Has | |
 | Close a pane | bin: "Closes the Split View page that" | Has | |
 | Separate a page from the split, Separate All Tabs | bin: "Separate Page from Split View.", "Separate All Tabs" | Has | |
-| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Missing | Ardia has only next and previous pane. |
+| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Partial: Focus Split View Pane 1 to 4 are commands in the bar. They have no keys. | |
 | Focus next and previous pane | bin: "Jumps to the next Split View page in your current window." | Has | ⌃⇧] and ⌃⇧[. |
 | Open a link in a split (context menu, modifier click) | bin: "Open in Split View" | Has | ⌥⇧-click. |
 | One sidebar row for one split | bin: "Split View Context Menu" | Has | |
@@ -246,7 +246,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Little Arc shortcut from other apps | bin: "Open Little Arc when I press " | Has behind a setting: `littleArdiaShortcutFromAnyApp` | |
 | Open Little Arc when you click a link with a modifier | bin: "Open Little Arc when clicking on links with " | Partial: Ardia sends new-tab links to Little Ardia with `newTabLinksOpenIn: "littleArdia"`. It has no modifier key for this. | |
 | Archive Little Arcs after a time | bin: "Archive Little Arcs after:" | Missing | A closed Little Ardia page stays in History only. |
-| Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Missing | No command found. |
+| Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Partial: Close Little Windows is a command in the bar. There is no Show command. | |
 | Air Traffic Control: rules that send links to a space | bin: "Air Traffic Control", "Choose where links open inside Arc." | Has | Settings › Air Traffic Control. Not synced. |
 | Peek: a link from a pinned tab or a Favorite to a different site opens in a card | bin: "Open a Peek window when clicking on links to other sites" | Has | `peekLinksToOtherSites`. |
 | Peek with ⇧-click | bin: "Open a Peek window when clicking on links with Shift held" | Has | `peekModifier`. |
@@ -262,7 +262,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 |---|---|---|---|
 | Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Spaces and Boosts. It is a page, not a panel. It has no Media, Easels or Notes. | View Library in the bar opens it. |
 | Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
-| Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Missing | |
+| Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Partial: the Archive has a filter for manually closed tabs and for auto-archived tabs. It shows only the current space. | |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
 | Clear Archive | bin: "Are you sure you'd like to Clear Archive?" | Has | Clear Recently Closed. |
 | Archive is synced | bin: "Error fetching synced archive value: " | Missing | Ardia sync does not carry Recently Closed. |
@@ -284,7 +284,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | PiP for a video call, with microphone button | bin: "Toggle Microphone" | Partial: Ardia opens Document PiP for a call. It adds no microphone button of its own. | |
 | Mini player in the sidebar for a tab that plays media | bundle: `ARC_MediaControlsFeature`; bin: "Close Mini Player" | Has | `sidebarMediaControls`. |
 | Mini player stays when you change space | from memory | Has behind a setting: `playingNowAcrossProfiles` | |
-| Adjust the volume of a tab | bin: "Adjust Tab Volume" | Missing | Ardia has mute only. |
+| Adjust the volume of a tab | bin: "Adjust Tab Volume" | Has | Adjust Tab Volume in the bar sets 100, 75, 50, 25 or 10 percent for the page. A page load sets the volume back to 100 percent. |
 | YouTube player integration | bundle: `YouTubePlayerKit_YouTubePlayerKit` | Unknown | We do not know what Arc uses this for. |
 | Cast | bin: "Casts your current tab to an external screen." | Has | The parity row is 🧪 (needs a Cast device). |
 | "Share this tab instead" during a screen share | bin: "Share this tab instead" | Has | |
