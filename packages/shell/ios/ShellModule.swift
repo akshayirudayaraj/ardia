@@ -1,4 +1,5 @@
 import AppKit
+import CryptoKit
 import ArdiaCore
 import ExpoModulesCore
 
@@ -93,6 +94,27 @@ public class ShellModule: Module {
       }
     }
     AsyncFunction("readText") { () -> String in NSPasteboard.general.string(forType: .string) ?? "" }.runOnQueue(.main)
+    AsyncFunction("importArcCaptures") { (arcFolder: String, destination: String) -> [[String: Any]] in
+      let fm = FileManager.default
+      let source = URL(fileURLWithPath: (arcFolder as NSString).expandingTildeInPath)
+      let target = URL(fileURLWithPath: (destination as NSString).expandingTildeInPath)
+      guard let data = try? Data(contentsOf: source.appendingPathComponent("StorableCaptures.json")),
+        let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+        let items = root["items"] as? [Any]
+      else { return [] }
+      try? fm.createDirectory(at: target, withIntermediateDirectories: true)
+      var out: [[String: Any]] = []
+      for case let item as [String: Any] in items {
+        guard let id = item["id"] as? String, let created = item["createdDate"] as? Double else { continue }
+        let name = Insecure.MD5.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined() + ".png"
+        let from = source.appendingPathComponent("Captures").appendingPathComponent(name)
+        guard fm.fileExists(atPath: from.path) else { continue }
+        let to = target.appendingPathComponent(name)
+        if !fm.fileExists(atPath: to.path) { guard (try? fm.copyItem(at: from, to: to)) != nil else { continue } }
+        out.append(["path": to.path, "title": item["text"] as? String ?? "", "url": item["url"] as? String ?? "", "at": (created + 978_307_200) * 1000])
+      }
+      return out
+    }
     AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool, crop: [Double]) -> String? in
       let encoded = dataURL.hasPrefix("data:") ? dataURL.firstIndex(of: ",").map { String(dataURL[dataURL.index(after: $0)...]) } : dataURL
       guard let encoded, let raw = Data(base64Encoded: encoded), let whole = NSBitmapImageRep(data: raw) else { return nil }

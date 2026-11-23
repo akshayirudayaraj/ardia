@@ -21,6 +21,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
 - The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts, Notes and Easels sections.
 - Easels: `ardia://easels` keeps boards of text cards and captures.
+- Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -405,7 +406,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
 | Import Arc data into Ardia (spaces, pins, folders, themes, splits, Air Traffic Control, archive) | — | Has | parity §20. Import before 2026-12-22 to be safe. |
-| Import Arc Boosts, Easels and Notes | — | Missing | Ardia has no place to put them. |
+| Import Arc Boosts, Easels and Notes | — | Partial: Import Arc Captures in the bar copies the capture pictures of Arc to `~/Pictures/Arc Captures` and lists them in the Media section. | There is no import for Arc Boosts, Easels or Notes. |
 | Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Partial: Ardia has `ardia://` pages for history, bookmarks, downloads and extensions. | |
 | Location and notification permission help | bin: "Arc Needs Location Permission" | Has | |
 | "Tab moved! Click to go there." notice | bin: same string | Unknown | Ardia has notices for many moves. We did not find this one. |

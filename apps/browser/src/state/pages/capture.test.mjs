@@ -8,7 +8,7 @@ registerHooks({
     return next(specifier, context);
   },
   load(url, context, next) {
-    if (url === "stub:empty") return { format: "module", source: "export const saveCapture = 0, revealFile = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0;", shortCircuit: true };
+    if (url === "stub:empty") return { format: "module", source: "export const saveCapture = 0, importArcCaptures = 0, revealFile = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0;", shortCircuit: true };
     return next(url, context);
   },
 });

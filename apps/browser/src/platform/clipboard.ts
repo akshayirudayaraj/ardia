@@ -10,3 +10,4 @@ export const copyUncleanedUrl = (url: string) => Shell.copyText(url);
 export const readText = () => Shell.readText();
 export const saveCapture = (dataURL: string, name: string, copy: boolean, crop: readonly number[] | null = null): Promise<string | null> =>
   Shell.saveCapture?.(dataURL, name, copy, crop ?? []) ?? Promise.resolve(null);
+export const importArcCaptures = (arcFolder: string, destination: string) => Shell.importArcCaptures?.(arcFolder, destination) ?? Promise.resolve([]);

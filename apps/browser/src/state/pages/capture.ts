@@ -1,10 +1,10 @@
-import { saveCapture } from "../../platform/clipboard";
+import { importArcCaptures, saveCapture } from "../../platform/clipboard";
 import { revealFile } from "../../platform/files";
 import { webviews } from "../../platform/webviews";
 import { showToast } from "../app/toasts";
 import { activeTab, resolveWindowId, tabTitle } from "../browser/model";
 import { useBrowser } from "../browser/store";
-import { withCapture } from "./captures";
+import { isSavedCapture, mergedCaptures, withCapture } from "./captures";
 import { beginCaptureSelect, type Crop } from "./captureSelect";
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -38,4 +38,18 @@ export async function capturePage(windowId?: string | null, crop: Crop | null = 
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
   showToast(id, "Capture Copied", "Saved to Downloads.", { icon: "camera.viewfinder", action: { title: "Show", run: () => void revealFile(path) } });
   return path;
+}
+
+export const ARC_DATA_FOLDER = "~/Library/Application Support/Arc";
+export const ARC_CAPTURES_FOLDER = "~/Pictures/Arc Captures";
+
+export async function importArcCaptureFiles(windowId: string, arcFolder = ARC_DATA_FOLDER, destination = ARC_CAPTURES_FOLDER): Promise<number> {
+  const found = await importArcCaptures(arcFolder, destination).catch(() => []);
+  const s = useBrowser.getState();
+  const before = s.settings.captures;
+  const captures = mergedCaptures(before, found.filter(isSavedCapture));
+  s.updateSettings({ captures });
+  const added = captures.length - before.length;
+  showToast(windowId, found.length ? `Imported ${added} Arc ${added === 1 ? "Capture" : "Captures"}` : "No Arc Captures Found", found.length ? "They are in the Media section of the Library." : undefined, { icon: "photo.on.rectangle" });
+  return added;
 }

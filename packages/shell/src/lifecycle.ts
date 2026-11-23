@@ -61,5 +61,6 @@ export type ShellNative = {
   copyText(text: string): void;
   copyURL?(address: CleanedUrl): void;
   readText(): Promise<string>;
+  importArcCaptures?(arcFolder: string, destination: string): Promise<{ path: string; title: string; url: string; at: number }[]>;
   saveCapture?(dataURL: string, name: string, copy: boolean, crop: readonly number[]): Promise<string | null>;
 };

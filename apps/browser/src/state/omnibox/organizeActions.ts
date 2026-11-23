@@ -193,6 +193,13 @@ const DEFS = organizeDefs([
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
   },
   {
+    id: "arc:importCaptures",
+    title: "Import Arc Captures",
+    icon: "square.and.arrow.down.on.square",
+    keywords: ["import captures", "arc captures", "arc screenshots", "import media"],
+    shows: () => true,
+  },
+  {
     id: "easels:new",
     title: "New Easel",
     icon: "rectangle.on.rectangle.angled",
