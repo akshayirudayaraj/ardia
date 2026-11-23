@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "addressBar": "sidebar",
+    "newTabOpens": "commandBar",
+    "commandBarPlacement": "centred",
+    "newTabPosition": "top",
+    "newTabButtonPosition": "top",
+    "shareTabsAcrossWindows": true,
+    "undoReopensClosedTab": true,
+    "balancedTopApps": true,
+    "cleanUpInactiveTabsAfterMinutes": 720,
+    "playingNowAcrossProfiles": true,
+    "shortcuts": { "togglePinnedRow": "cmd+d" }
+  }
+}

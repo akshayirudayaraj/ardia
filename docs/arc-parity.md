@@ -1,0 +1,529 @@
+# Arc feature parity
+
+Arc = `/Applications/Arc.app`, version 1.174.1. Arc stops on 2026-12-22 (the binary has the string "Arc is sunsetting on December 22, 2026").
+Ardia = the `arc-mode` working tree on 2026-11-22.
+
+This list is a checklist for the work to make Ardia a full Arc clone. It uses Arc's behavior and names as a specification. It does not copy Arc's assets.
+
+## How we made this list
+
+- Arc side: a `strings` dump of the Arc binary, the `ARC_<Feature>.bundle` names in `Contents/Resources`, and `Arc.sdef`. Swift stores short strings (15 bytes or less) inline, so short menu titles are not in the dump. For those items the evidence is "from memory".
+- Ardia side: `docs/dia-feature-parity.md` (cited as "parity §N"), `settings.ts`, `commandCatalog.ts`, `barActions.ts`, `organizeActions.ts`, and a `grep` of `apps/browser/src`.
+- We did not build or start an app. We did not do a test of a feature in a window.
+
+Evidence column:
+
+- **bin** = a string in the Arc binary. The quoted text is the string.
+- **bundle** = a resource bundle in Arc.app.
+- **sdef** = Arc's AppleScript dictionary.
+- **from memory** = known from use of Arc, not found in the binary.
+
+Status column:
+
+- **Has** = Ardia does this by default.
+- **Has behind a setting: `name`** = Ardia does this when you change the setting.
+- **Partial** = Ardia does a part. The cell tells you the difference.
+- **Missing** = no code found in Ardia.
+- **Unknown** = we did not make sure of Ardia's side.
+
+A status of "Has" comes from the parity document or from the source, not from a test in a window.
+
+## The Arc setup for Ardia
+
+These settings give Arc's layout today. An "Arc mode" preset can set them together.
+
+| Setting | Arc value | Default |
+|---|---|---|
+| `addressBar` | `sidebar` | `toolbar` |
+| `newTabOpens` | `commandBar` | `page` |
+| `commandBarPlacement` | `centred` | `field` |
+| `newTabPosition` | `top` or `bottom` (Arc has no "next to current") | `bottom` |
+| `shareTabsAcrossWindows` | `true` | `false` |
+| `undoReopensClosedTab` | `true` | `false` |
+| `balancedTopApps` | `true` | `false` |
+| `cleanUpInactiveTabsAfterMinutes` | `720` (Arc's default is 12 hours) | `null` |
+| `playingNowAcrossProfiles` | `true` | `false` |
+| `peekModifier` | `shift` | `shift` |
+| `peekLinksToOtherSites` | `true` | `true` |
+| `openLinksInLittleArdia` | `true` | `true` |
+| `tidyTabs` | `true` (Arc Max only) | `false` |
+| Shortcut: Move to Pinned | `⌘D` | `⌥⇧⌘D` |
+| Shortcut: Tab Switcher | `⌃Tab` (Settings › Appearance › Switching tabs) | Next Tab |
+
+## 1. Window & sidebar
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Vertical sidebar with the tabs | bin: `Arc/SidebarViewController.swift` | Has | parity §4. |
+| Address bar in the sidebar, no toolbar above the page | bin: "Search or Enter URL" | Has behind a setting: `addressBar: "sidebar"` | parity §4. |
+| Show or hide the toolbar (⇧⌘D) | bin: "Shows or hides the toolbar at the top of your window." | Partial: Ardia has `addressBar` and `compactToolbar`, and View › Show Address Bar in Sidebar. It has no default key. | `toggleAddressBar` has no key in `commandCatalog.ts`. |
+| Show or hide the sidebar (⌘S) | bin: "Shows or hides your Sidebar from the left edge of your window." | Has | `toggleSidebar`. A page that uses ⌘S gets the first press. |
+| Hidden sidebar shows when the pointer is at the window edge | from memory | Has | parity §4, "Peek sidebar on hover". |
+| Sidebar on the right | from memory (Arc setting "Sidebar position") | Has behind a setting: `sidebarSide: "right"` | parity §4. |
+| Change the sidebar width, double-click to reset | from memory | Has | parity §4. |
+| Window buttons are in the sidebar | from memory | Has | parity §1. |
+| Move the window from the empty sidebar and the page margins | bin: "Allow window dragging from the top of webpages" | Partial: Ardia moves the window from the sidebar, the margins and the top strip. It has no switch for a drag from the top of a web page. | parity §1. |
+| Back, forward and reload buttons in the sidebar header | from memory | Has | With `addressBar: "sidebar"`. |
+| Reload button menu: Force refresh, Clear Cookies and Refresh | bin: "Force refresh page", "Clear Cookies and Refresh" | Partial: Ardia has Force Refresh. It has no "Clear Cookies and Refresh" command. | Site Controls can clear the cookies of a site. |
+| Favorites grid at the top (Top Apps) | bundle: `ARC_AppTray`; bin: "Drag to add Favorites" | Has | Ardia name: Top Apps. |
+| Favorites rows become larger tiles when the sidebar is wide | from memory | Has behind a setting: `balancedTopApps` | parity §2. |
+| Favorites stay the same in all spaces of one profile | from memory | Has behind a setting: Share Top Apps (per profile) | parity §5. The profiles must share data. |
+| Pinned section for each space | bin: "Move to Pinned in " | Has | Pinned rows, parity §4. |
+| Fold the pinned section | bin: "Collapse Pinned Tabs", "Expand Pinned Tabs" | Has | parity §4. |
+| Today section (unpinned tabs) below a line | bin: "Move to Today in ", "Clear Today tabs" | Has | Ardia has no "Today" label. |
+| Clear button on the line | bin: "Clear unselected Today tabs", "MenuItem title to clear unpinned tabs" | Has | `showClearButton`, ⇧⌘K. |
+| New Tab row in the sidebar | bundle: `ARC_SidebarPlusButton` | Has | `newTabButtonPosition`. |
+| Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Partial: Ardia has a New Tab menu and New Group. It has no one plus menu with these items. | Easels and Notes are missing. |
+| Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
+| Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Missing | See section 7. |
+| Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Partial: Ardia shows the profile name in the sidebar header for two or more profiles. It has no header row above the pinned tabs and no show or hide command. | The owner removed a header row on 2026-11-17 (parity §4). |
+| Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Partial: Ardia shows a pill that scrolls to the selected tab. It has no command. | parity §2. |
+| Sidebar banners (update is ready, sign in again) | bundle: `ARC_SidebarBanner` | Partial: Ardia has notice cards for clean-up and updates. | Not compared one by one. |
+| Website color in the window chrome | from memory | Has | `extendWebsiteColor`. |
+| Full screen like Arc (no window buttons at rest) | from memory | Has | parity §1. |
+| Keep Window on Top | bin: "Keep Window on Top" | Has | Window menu. |
+| Merge All Windows | from memory | Has | parity §1. |
+| The last window comes back from the Dock | from memory | Has | parity §1. |
+| Battery Saver notices | bin: "Battery Saver Mode Activated" | Has | parity §1. |
+| Sad tab page and reload | bundle: `ARC_SadTab` | Has | parity §1. |
+| Sound effects | bundle: `ARC_SoundEffects`; bin: "Play Arc sound effects" | Missing | No sound code in `apps/browser/src`. |
+| Loading indicator with a glow | bundle: `ARC_GlowProgressLoadingIndicator` | Has | Glow in the address field, parity §8. |
+
+## 2. Spaces & profiles
+
+Ardia has no object with the name "space". An Ardia profile is an Arc space. Profiles that share one set of browser data are Arc spaces on one Arc profile.
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Spaces: each has its own pinned tabs and Today tabs | sdef: class `space` | Has | As profiles. |
+| Swipe with two fingers on the sidebar to change space | bin: "Slides to the next Space in your Sidebar." | Has | parity §5. |
+| Next and previous space (⌥⌘→ / ⌥⌘←) | bin: same strings | Has | `nextProfile`, `previousProfile`. |
+| Go to space 1–9 (⌃1–⌃9) | bin: "Jumps over to your %@ Space without needing to swipe." | Has | `switchProfile`. |
+| New Space | bundle: `ARC_SpaceCreation`; bin: "Creates a new Space " | Has | New Profile… |
+| Rename a space, change its icon | bin: "Change Space Icon" | Has | Icon picker, parity §5. |
+| Space theme: 1 to 3 colors, intensity, noise, light or dark | bundle: `ARC_SpaceStyleEditor`, `ARC_WindowThemeUI`; bin: "Edit Theme Color", "Cycle noise texture" | Has | parity §21. The editor is in Settings and on the New Tab page, not in a popover on the sidebar. |
+| Change the order of spaces by a drag in the switcher | bin: "Drag to Reorder Space" | Has | parity §5. |
+| Delete a space | bin: "Menu item to delete a space from the sidebar" | Has | Delete a profile. This also deletes its data if no other profile shares it. |
+| Manage Spaces (Space Manager: all spaces side by side) | bin: "Opens the Space Manager, where you can rearrange your Spaces, folders, tabs, and more." | Missing | Ardia has Settings › Profiles only. |
+| Move a tab to a different space | bin: "Move to Today in ", " and switch there" | Has | Move Tab to Profile. The page loads again if the data is not shared. |
+| Drag a tab to a different space | from memory | Has | parity §2, 2026-11-19. |
+| Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Missing | |
+| Share a space as a link | bin: "Title for the 'Share' menuItem in the Space Context Menu." | Missing | Needs The Browser Company's servers. |
+| Profiles: separate cookies, logins, history, extensions | bundle: `ARC_ProfilesUI`; bin: "Profiles make your Spaces truly separate " | Has | parity §5. |
+| Assign a profile to a space | bin: "Which Spaces should use this Profile?", "Edit Space profile" | Partial: Ardia sets shared data when it makes a profile. | We did not find a way to change the data owner of a profile that exists. Not verified. |
+| Each profile has its own search engine, download folder and archive time | bin: "Manage your default search engine, Auto-Archive, and downloads in Profile Settings." | Partial: the download folder is per profile. The search engine and the clean-up time are global. | `searchEngine`, `cleanUpInactiveTabsAfterMinutes`. |
+| Delete profiles that have no space | bin: "Delete unused Profiles" | Has | Delete a profile. |
+| Incognito window | bin: "New Incognito Window" | Has | ⇧⌘N. |
+| Windows of one space show the same tabs | from memory | Has behind a setting: `shareTabsAcrossWindows` | The parity row is 🧪 (not checked in an instance). |
+| New window opens in the same space | from memory | Has | |
+
+## 3. Tabs, pins & folders
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Pinned tabs keep their URL | bin: "Back to Pinned URL" | Has | parity §2. |
+| A pinned tab away from its URL shows "/" and the new title | from memory | Has | parity §2. |
+| Reset a pinned tab (click the icon, or ⌘↩) | bin: "Reset tab to original URL." | Has | `returnToPinnedUrl`. |
+| Reset all pinned tabs in the space | bin: "Resets all your pinned tabs in the current Space." | Missing | No command found. |
+| Separate from Pinned Tab (⌘-hover the icon) | bin: "Separate From Pinned Tab" | Missing | The parity document says "isn't done". |
+| Replace Pin with Current Page | bin: "Replace Pinned URL with Current" | Has | parity §2. |
+| Edit the pinned URL | bin: "Edit the pinned URL" | Has | Edit Pinned Page… |
+| ⌘W on a pinned tab closes the page and keeps the pin | bin: "Close and Keep Pinned" | Has | parity §2. |
+| Close a pin that is not loaded removes it | bin: "Archive this tab" | Has | With an Undo notice. |
+| Pin or unpin with ⌘D | bin: "Adds or removes the current tab from the pinned section of your Sidebar." | Partial: the Ardia key is ⌥⇧⌘D. ⌘D adds a bookmark. | You can assign ⌘D in Settings › Shortcuts. |
+| Add to and remove from Favorites | bin: "Move to Top Apps", "Remove from Top Apps" | Has | `togglePin`. |
+| Folders in the pinned section, with folders in folders | bin: "Create New Folder", "New Folder with " | Has | Ardia name: pinned groups. |
+| New Folder from Selection | bin: "New Folder from Selection" | Has | New Group with N Tabs (⌃⌘N). |
+| A closed folder shows its open tabs | from memory | Has | parity §3. |
+| Hover a closed folder to see its tabs | from memory | Has | parity §3, "Peek group". |
+| Expand All Folders, Collapse All Folders | bin: "Expand all folders in your current space." | Missing | No command found. |
+| Archive a folder | bin: "Tooltip for the button to archive a folder." | Partial: Ardia has Close Group and Delete Group. Groups go to Recently Closed Groups, not to an Archive. | |
+| Folder icon and name | bin: "Reset Name and Icon" | Has | |
+| Share a folder as a link | bundle: `ARC_SharableObjectsFeature`; bin: "Copied Folder URL", "Default title for a shared folder." | Partial: Ardia shares a folder through iCloud Drive. It makes no web link. | `docs/shared-folders.md`. Arc's links need The Browser Company's servers. |
+| Live Folders (GitHub pull requests and others) | bin: "Live Folder Created", "Automatic Live Folders" | Has | parity §3. You supply a token. |
+| Drag to change the order, into folders and between sections | from memory | Has | parity §2. |
+| Drag a tab onto a tab to make a split | from memory | Has | parity §2. |
+| Select many tabs (⌘-click, ⇧-click) | from memory | Has | |
+| Rename a tab (double-click) | bin: "Double-click to rename" | Has | |
+| Change a tab icon | from memory | Has | |
+| Copy Link, Copy Link as Markdown, Copy All Links as Markdown | bin: "Copy links as Markdown", "Copy All Links as Markdown" | Has | parity §2. |
+| Duplicate a tab | bin: "Duplicates selected tabs." | Has | |
+| Mute a tab, sound indicator | bin: "Context menu action to mute the selected tab" | Has | |
+| Archive Other Tabs, Archive Tabs Above, Archive Tabs Below | bin: "Archive Tabs Below", "Archive Other Tabs" | Has | Close Other Tabs, Above, Below. They go to Recently Closed. |
+| Auto-archive tabs after 12 hours, 24 hours, 7 days or 30 days | bin: "Archive tabs after", "Auto archived %d tabs" | Has behind a setting: `cleanUpInactiveTabsAfterMinutes` | Arc default: 12 hours. Ardia default: off. |
+| Tabs that play media are not archived | from memory | Has | parity §2. |
+| Tab switcher on ⌃Tab (recent tabs, with pictures) | bin: "Opens the tab switcher, where you can cycle through recent tabs " | Has behind a setting: Settings › Appearance › Switching tabs | Default is Next Tab. |
+| Next and previous tab (⌥⌘↓ / ⌥⌘↑) | bin: "Jumps to the next tab in your Sidebar." | Has | |
+| Go to sidebar item 1–9 (⌘1–⌘9) | bin: "Go to Sidebar Item 9" | Has | |
+| Setting: include Favorites in ⌘1–⌘9 | bin: "Include Favorites in ordering." | Partial: Ardia always includes Top Apps. | No setting. |
+| Reopen the last closed tab (⇧⌘T) | bin: "Reopens the most recently closed tab." | Has | |
+| ⌘Z reopens a closed tab | bin: "Copy for Command Z keys in undo shortcut" | Has behind a setting: `undoReopensClosedTab` | |
+| Back at the start of history closes a tab that a link opened | from memory | Has | parity §8. |
+| Tab badges for unread items | bin: `HomeBadging`, "WhatsAppBadgeRed" | Has behind a setting: `showUnreadCounts` | Off by default. |
+| Hover card on a tab (title and URL) | bin: "Arc.HoverHint" | Has | `showTabHoverMenu`. |
+| Hover previews for Gmail, Calendar, Notion, Figma, Linear, GitHub, Outlook | bin: "Previews Settings", "Recent pages on Linear, Notion, and Figma", "Sign in to your Email to see messages at a glance." | Partial: Ardia has the calendar preview and live folders. It has no mail, Notion, Figma or Linear preview on a pinned tab. | parity §11. |
+| Sign-in code from Gmail is copied automatically | bin: "Auth code for %@ copied to clipboard" | Missing | |
+| Next-meeting countdown and Join button on the calendar tab | bin: "Show Time to Next Meeting", "Open meeting link for your next event." | Has | parity §11. |
+| Haptic feedback on reorder | bin: "Haptic feedback when reordering tabs" | Has | `tabReorderHaptics`. |
+| Tidy button for unpinned tabs | bin: "Button Title; Tidy unpinned tabs in this space" | Has behind a setting: `tidyTabs` | Rule-based. Arc uses AI. |
+| Bookmarks | from memory (Arc has no bookmarks UI) | Has | Ardia has more. `showBookmarks: false` hides them. |
+
+## 4. Command bar
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| ⌘T opens a bar in the center of the window, over the page | bundle: `ARC_CommandBar`; bin: "Open the Command Bar to create a new tab" | Has behind a setting: `newTabOpens: "commandBar"` | parity §7. |
+| ⌘L opens the bar with the current URL | bundle: `ARC_URLInputter` | Has behind a setting: `commandBarPlacement: "centred"` | Default opens at the field. |
+| The empty bar shows open tabs, most recent first | bin: "Switch to a Recent Tab" | Has | parity §7. |
+| Suggestions: history, open tabs, search, bookmarks, calculator | bin: "Chromium: History", "Chromium: Search Calculator Answer" | Has | parity §7. |
+| Inline completion of a URL | from memory | Has | |
+| Site Search with Tab or Space | bin: "Hint for using the Tab key to enter Site Search", "Space or Tab" | Has | With a color pulse like Arc. |
+| Change or remove a Site Search | bin: "Change Site Search" | Has | Custom search engines with keywords. |
+| Delete a suggestion | bin: "Delete Suggestion" | Has | "removable rows", parity §7. |
+| Commands in the bar | bin: "title for scoped search of browser actions in Arc" | Has | See "Command-bar commands" below. |
+| A mode that shows only commands | bin: `scopedSearchType` | Partial: the `arc-mode` branch has a Commands mode on Tab in the empty bar. It shows a maximum of 12 rows and does not scroll. | |
+| ⌥↩ opens the result in a split | from memory | Has | parity §7. |
+| ⇧↩ opens the result in a new window | bin: "Open %@ in a new window" | Has | |
+| Result opens in Little Arc | bin: "Open %@ in Little Arc" | Unknown | We did not find a key for this in Ardia's bar. |
+| New document commands (Google Docs, Sheets, Notion and others) | bin: "New Document Created", "Default Document App" | Partial: Ardia has 17 `*.new` shortcuts. It has no "Default Document App" setting. | |
+| Extensions in the bar | bin: `webContentExtension:` | Has | The parity row is 🧪. |
+| ChatGPT in the bar (type "ChatGPT", then Tab) | bin: "ChatGPT in the Command Bar" | Partial: ChatGPT is a search engine with Tab-to-search. | It opens the ChatGPT site. |
+| Ranking uses site engagement and recent tabs | bin: `siteEngagementScore`, `veryRecentTabOrDocumentBoost` | Partial: Ardia uses frecency. | Not compared in detail. |
+| Bangs (`!gh`) | — | Has | An Ardia extra. |
+
+## 5. Split view
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Split view side by side | bin: "View multiple websites side-by-side" | Has | |
+| A maximum of 4 panes | bin: "Jumps to the fourth Split View page in your current window." | Partial: Ardia has a maximum of 3 panes. | An Arc split of 4 imports as 3 plus a row. |
+| Add a pane (⌃⇧=) | bin: "Adds a new page to your current Split View." | Has | `openSplitPane`. |
+| Horizontal and vertical layout, convert between them | bin: "Convert to Horizontal Split View", "Add Bottom Split" | Has | |
+| Close a pane | bin: "Closes the Split View page that" | Has | |
+| Separate a page from the split, Separate All Tabs | bin: "Separate Page from Split View.", "Separate All Tabs" | Has | |
+| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Missing | Ardia has only next and previous pane. |
+| Focus next and previous pane | bin: "Jumps to the next Split View page in your current window." | Has | ⌃⇧] and ⌃⇧[. |
+| Open a link in a split (context menu, modifier click) | bin: "Open in Split View" | Has | ⌥⇧-click. |
+| One sidebar row for one split | bin: "Split View Context Menu" | Has | |
+| Pin a split | from memory | Has | |
+| Drag the divider to change the size | from memory | Has | Double-click makes the panes equal. |
+| Split view title field | bin: "Split view title text field placeholder" | Unknown | We did not find a name field for a split row. |
+| Share a split view as a link | bin: "Share Split View", "Shared Split View" | Missing | Needs The Browser Company's servers. |
+
+## 6. Little Arc & Peek
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Little Arc window (⌥⌘N) | bundle: `ARC_LittleBrowser`; bin: "Open Little Arc window for quick searches." | Has | Ardia name: Little Ardia. |
+| Links from other apps open in Little Arc | bin: "Links from other apps open in Little Arc" | Has | `openLinksInLittleArdia`. |
+| "Open In" menu to select a space (⌘O) | bin: "Presents the Little Arc ", "Opens your current Little Arc tab in the Space of your choosing." | Has | Profile button and ⌘O. |
+| Move to main window | bin: "Move to main window" | Has | ⌘O keeps the live page. |
+| Little Arc shortcut from other apps | bin: "Open Little Arc when I press " | Has behind a setting: `littleArdiaShortcutFromAnyApp` | |
+| Open Little Arc when you click a link with a modifier | bin: "Open Little Arc when clicking on links with " | Partial: Ardia sends new-tab links to Little Ardia with `newTabLinksOpenIn: "littleArdia"`. It has no modifier key for this. | |
+| Archive Little Arcs after a time | bin: "Archive Little Arcs after:" | Missing | A closed Little Ardia page stays in History only. |
+| Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Missing | No command found. |
+| Air Traffic Control: rules that send links to a space | bin: "Air Traffic Control", "Choose where links open inside Arc." | Has | Settings › Air Traffic Control. Not synced. |
+| Peek: a link from a pinned tab or a Favorite to a different site opens in a card | bin: "Open a Peek window when clicking on links to other sites" | Has | `peekLinksToOtherSites`. |
+| Peek with ⇧-click | bin: "Open a Peek window when clicking on links with Shift held" | Has | `peekModifier`. |
+| Peek buttons: close, expand to a tab, split, at the side of the card | bin: `peeked-modal-controls-alternate-order-enabled` | Has | `peekButtons`. |
+| ⌘O in a Peek opens it as a tab | from memory | Has | |
+| Esc closes a Peek | bin: "Exit the current context. Such as closing a Peek window or exiting fullscreen." | Has | |
+| Undo reopens a closed Peek | bin: "Undo prompt for re-opening a closed Peek" | Missing | An Ardia Peek does not go to Recently Closed. |
+| Mark on the tab that has a Peek | from memory | Has | parity §1. |
+
+## 7. Library, Archive & Downloads
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Missing | Ardia has separate pages and menus. |
+| Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Partial: Ardia has Recently Closed, Recently Cleaned (7 days, 100 items) and Search Tabs. It has no Archive page. | |
+| Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Missing | |
+| Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
+| Clear Archive | bin: "Are you sure you'd like to Clear Archive?" | Has | Clear Recently Closed. |
+| Archive is synced | bin: "Error fetching synced archive value: " | Missing | Ardia sync does not carry Recently Closed. |
+| Downloads list with filters | bin: "Filter Downloads", "Download list filter - profiles section" | Partial: Ardia has a Downloads panel and `ardia://downloads`. It has no filter by type. | Not verified in detail. |
+| Recent downloads in the sidebar, drag a file out | bin: "Sidebar download cell file type copy for a video.", `animateDownload(source:destination:)` | Has | Downloads button, the "magnet" motion, drag out. |
+| Lock the downloads pane open | bin: "MenuItem title to lock close the downloads pane" | Unknown | |
+| Download location, ask each time | bin: "Download location", `arc.promptForDownload` | Has | Per profile. |
+| Media section: screenshots and pictures you made | bin: "Show media from:" | Missing | |
+| History page (⌘Y) | bin: "Opens your History in a new Today tab." | Has | `ardia://history`. |
+| Export Arc data (spaces and tabs) as Markdown | bin: "Button label; exports Arc Spaces and tabs as Markdown.", "Arc Data Export.md" | Missing | Ardia exports bookmarks as HTML only. |
+
+## 8. Media
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Picture in Picture opens when you go away from a video tab | bundle: `ARC_PictureInPicture`; bin: "Enable Picture in Picture when you leave a video tab" | Has | `autoPictureInPicture`. |
+| PiP window: Back to Tab, close, play, skip 15 seconds | bin: "Skip back 15 seconds", "Back to Tab tooltip." | Has | Ardia skips 10 seconds in the window. |
+| Push the PiP window off the screen edge to hide it | bin: `stashable`, `swipeToDismissAtEdge` | Has | parity §18. |
+| PiP for a video call, with microphone button | bin: "Toggle Microphone" | Partial: Ardia opens Document PiP for a call. It adds no microphone button of its own. | |
+| Mini player in the sidebar for a tab that plays media | bundle: `ARC_MediaControlsFeature`; bin: "Close Mini Player" | Has | `sidebarMediaControls`. |
+| Mini player stays when you change space | from memory | Has behind a setting: `playingNowAcrossProfiles` | |
+| Adjust the volume of a tab | bin: "Adjust Tab Volume" | Missing | Ardia has mute only. |
+| YouTube player integration | bundle: `YouTubePlayerKit_YouTubePlayerKit` | Unknown | We do not know what Arc uses this for. |
+| Cast | bin: "Casts your current tab to an external screen." | Has | The parity row is 🧪 (needs a Cast device). |
+| "Share this tab instead" during a screen share | bin: "Share this tab instead" | Has | |
+| Protected video (Netflix and others) | from memory (Arc has Widevine) | Partial: Ardia opens these sites in WebKit with FairPlay. Chromium tabs have no Widevine. | parity §18. Google controls the Widevine license. |
+
+## 9. Boosts, Easels, Notes & Capture
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Boosts: change the colors, fonts and text size of a site | bundle: `ARC_BoostsEditor`, `ARC_BoostsDialog`; bin: "Edit the Internet with Boosts", "Advanced color controls", "Change text size" | Missing | |
+| Boosts: Zap (hide elements of a site) | bin: "Zap all related elements", "Copy selector for this" | Partial: Ardia has Hide Element… (⇧⌘H). The rules are uBlock Origin filters. | Chromium tabs only. |
+| Boosts: custom CSS and JavaScript for a site | from memory | Partial: Ardia has `platform/userScripts.ts` (Ardia Scripts). | We did not read how a user adds a script. |
+| Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
+| Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Missing | |
+| Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Missing | Arc gives CSS variables to pages (from memory). |
+| Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Missing | |
+| Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
+| Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |
+| Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Missing | Arc is removing Notes: "You can still view Arc Notes until %@ ". |
+| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Missing | No capture code in `apps/browser/src`. |
+| Capture the full page | bin: "Capture Full Page" | Missing | |
+| Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Missing | |
+| Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |
+
+## 10. Site Control Center & page tools
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Site Control Center panel from the address field | bundle: `ARC_SiteControlCenter` | Has | Ardia name: Site Controls. |
+| Tiles: Share, Copy Link, Capture, extensions | bin: "Extensions button", "Capture the full page" | Partial: Ardia has no Capture tile. | |
+| Extensions grid with pin, and a picker for pinned extensions | bin: "Open pinned extensions picker." | Partial: Ardia has the grid. It has no key that opens a picker. | |
+| Site settings: permissions, View Site Settings, All Site Settings | bin: "View Site Settings", "All Site Settings" | Has | |
+| Ad blocker switch for the site | bundle: `ARC_AdBlocking`; bin: "Block Ads & Trackers" | Has | uBlock Origin. |
+| Block cookie banners | bin: "Block Cookie Banners" | Has | |
+| Notice for more than one ad blocker | bin: "Speed up Arc by choosing one ad blocker" | Missing | Low value. |
+| Developer Mode for a site (a bar with console, network and inspect buttons) | bin: "Turn on Developer Mode for this site", "Toggle Network Panel" | Missing | Off in the app. It will come back as a plugin (parity §23). |
+| Translate a page | bundle: `ARC_Translation`; bin: "Translate this page to %@?", "Never Translate This Site" | Has | On-device, macOS 26. |
+| Find in page | bin: "Text field placeholder for Find in Page" | Has | |
+| Find and Replace | bin: "Finds text on a page with the option to replace it." | Has | |
+| Copy the URL without trackers (⇧⌘C) | bin: "Copies the current URL to your clipboard without any trackers." | Has | |
+| Copy the URL as Markdown (⌥⇧⌘C) | bin: same family | Has | |
+| Share the page | bin: "Share the URL of the current page.", "Send via iMessage" | Has | |
+| Save Page As | bin: "Save the current page" | Has | No default key. |
+| Print | bin: "Prints the current page, or save it as a PDF." | Has | |
+| Zoom | bin: "Increases the magnification of the current website." | Has | |
+| Developer tools, console, inspect, view source | bin: "Opens the element inspector." | Has | |
+| Save password prompt, password list | bin: "Save this password?", "Manage Passwords" | Has | |
+| iCloud Passwords extension | bin: "Add iCloud Passwords Extension" | Has | Needs the release build with Apple's entitlement. |
+| Passkeys | bin: `company.thebrowser.browser.webauthn` | Partial: iCloud Keychain passkeys are 🟡 in the parity document. | |
+| Permission prompts | bin: "Allow %@ to send you notifications?" | Has | |
+| Extensions from the Chrome Web Store | bin: "Add Extension", "Manage Extensions" | Has | |
+| Extension shortcuts | bin: "Extension Shortcuts" | Has | |
+
+## 11. Settings & shortcuts
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Settings window with panes: General, Profiles, Links, Shortcuts, Max, Icon, Account, Advanced | bundle: `ARC_PreferencesFeature`, `Settings_Settings`; bin: "General Preferences", "Link Preferences" | Has | Ardia panes: General, Profiles, Tabs, Appearance, Automations, Shortcuts, Advanced. |
+| Change each shortcut | bin: "Edit the shortcut", "Reset Shortcut to Default" | Has | |
+| Remove a shortcut that conflicts | bin: "Remove Conflicting Shortcuts" | Has | Conflict filter. |
+| Shortcut priority: Arc wins or the website wins | bin: "When shortcuts conflict, Arc wins.", "When shortcuts conflict, the website wins." | Partial: in Ardia the page gets the keys first, but not the reserved keys. There is no switch. | |
+| Restore windows from the last session | bin: "When opening Arc, restore windows from previous session" | Has | `restoreSession`. |
+| Warn before quitting | bin: "Warn before quitting" | Has behind a setting: `warnBeforeQuitting` | Arc default is on. |
+| Default browser, try for one week | bin: "Try Arc as default for one week" | Has | |
+| Show the full URL | bin: "Show full URL when Toolbar is enabled" | Has behind a setting: `showFullUrl` | |
+| Default search engine, search suggestions | bin: "Include search engine suggestions" | Has | |
+| App icon choice | bundle: `ARC_AboutWindow`; bin: "New Arc Icon Unlocked" | Has | 7 icons. No unlock by referral. |
+| Automatic updates | bundle: `ARC_SoftwareUpdaterClient`; bin: "Automatically update my Arc" | Has | Sparkle. |
+| Early Birds channel | bin: "Hey there, Early Bird!" | Has | Nightly channel. |
+| Light, dark or automatic appearance | bin: "Automatic Appearance" | Has | |
+| Clear Browsing Data | bin: "Clear Browsing Data" | Has | |
+| Import from other browsers | bundle: `ARC_ImportFeature`, `ARC_ImportMenuFeature` | Has | Ardia also imports from Arc. |
+| Onboarding | bundle: `ARC_WelcomeToArcFeature` | Has | With an Arc preset. |
+| Shortcut lessons ("Learn the Essential Shortcuts") | bin: "Essential Keyboard Shortcuts" | Partial: Ardia has a Tool Tour and a Keyboard Shortcuts page. | |
+| Help & Resources, Contact the Team | bin: "Help & Resources", "Contact the Team" | Partial: Ardia has Report a Problem, which opens a GitHub issue. | |
+| AppleScript: windows, tabs, spaces, `execute`, `focus`, `select` | sdef | Partial: Ardia has `profile` where Arc has `space`. It has `focus`. It has no `select` and no `stop` command, and no tab `location` property (pinned, unpinned, topApp). | `Ardia.sdef`. Arc scripts need a change of `space` to `profile`. |
+| Raycast extension | from memory | Has | `extras/raycast-ardia`. |
+
+## 12. Arc Max / AI
+
+The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a plugin. These rows stay Missing until the plugin has them.
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Ask on Page (⌘F answers a question about the page) | bin: "Press Command + F on any page to ask a question and let Max answer it for you in seconds." | Missing | AI. Needs a model provider. |
+| 5-Second Previews (hover a link for a summary) | bin: "5-Second Previews" | Missing | AI. |
+| Tidy Tab Titles (short names for pinned tabs) | bin: "Have your tabs automatically renamed with tidier, shorter titles when you Pin them." | Missing | AI. |
+| Tidy Downloads (rename downloads) | bin: "Download renamed!", "Revert to original name" | Missing | AI. |
+| Tidy Tabs (AI groups for Today tabs) | bin: "Organize Today Tabs", `tidyTabsDescription` | Partial: Ardia makes groups by site, with rules. | `tidyTabs`. |
+| ChatGPT in the Command Bar (⌥⌘G) | bin: "Compose a ChatGPT message in the Command Bar." | Partial: ChatGPT is a search engine. There is no ⌥⌘G key. | |
+| Instant Links (⇧↩ opens the top result) | bin: `instantLinksDescription`, "Caption for an Instant Open Command Bar result." | Missing | AI picks the result. |
+| Browse for Me | bundle: `ARC_AskArc`; bin: "Browse for Me" | Missing | The Ardia phone app has Browse for Me. The Mac app does not. |
+| Arc Max settings pane | bin: "Arc Max Preferences" | Missing | |
+
+## 13. Sync & account
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Arc account (sign in, email, password) | bundle: `ARC_AuthFeature`, `Firebase_FirebaseAuth` | Missing | Needs The Browser Company's servers. Ardia has no account by design. |
+| Sidebar sync: spaces, pinned tabs, folders | bundle: `ARC_SidebarSyncCloudKit`, `Firebase_FirebaseFirestore`; bin: "Arc Sync is end-to-end encrypted, only you can see your data. " | Has | Ardia writes encrypted files in a folder you select (iCloud Drive by default). `docs/sync.md`. |
+| Recovery phrase and recovery card | bin: "ARC RECOVERY PHRASE", "Your Recovery Card" | Has | 24 words and a Recovery Kit PDF. |
+| Sync of unpinned (Today) tabs | from memory | Has behind a setting: Sync All Open Tabs (per profile) | parity §20. |
+| Sync of passwords, history, bookmarks | from memory (Arc does not sync these) | Has | An Ardia extra. |
+| Arc for iPhone (Arc Search) with the same sidebar | bin: `hasSeeniOSShareExtensionEdu` | Partial: `apps/phone` joins Ardia sync. We did not compare it with Arc Search. | `docs/phone.md`. |
+| Arc for Windows | bin: "Windows Buddy Day" | Partial: Ardia for Windows is a prerelease (`windows-alpha`). | |
+| Delete account, delete sync data | bundle: `ARC_DeleteAccountFeature`; bin: "DELETE SYNC DATA" | Partial: Ardia has Stop Syncing and Delete Sync Data. It has no account. | |
+| Referral codes, gift Arc, membership card | bundle: `ARC_ReferralCodeFeature`, `ARC_MembershipCard` | Missing | Needs The Browser Company's servers. Not useful for Ardia. |
+| Handoff | from memory | Has | parity §19. |
+
+## 14. Misc
+
+| Arc feature | Evidence | Ardia status | Notes |
+|---|---|---|---|
+| Import Arc data into Ardia (spaces, pins, folders, themes, splits, Air Traffic Control, archive) | — | Has | parity §20. Import before 2026-12-22 to be safe. |
+| Import Arc Boosts, Easels and Notes | — | Missing | Ardia has no place to put them. |
+| Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Partial: Ardia has `ardia://` pages for history, bookmarks, downloads and extensions. | |
+| Location and notification permission help | bin: "Arc Needs Location Permission" | Has | |
+| "Tab moved! Click to go there." notice | bin: same string | Unknown | Ardia has notices for many moves. We did not find this one. |
+| Undo for sidebar changes (move, rename, delete a space, theme) | bin: "Undo moving a space", "Undo updating a space's theme" | Partial: Ardia has Undo notices for close, clear, tidy and remove a pin. It has no general ⌘Z for sidebar changes. | |
+| Memory: sleep tabs that you do not use | bin: "Time Decay: Frozen", "Time Decay: Discarded" | Has | Chrome's Memory Saver plus a tab budget. |
+| Task Manager | from memory | Has | |
+| Web lifecycle and ranking debug tools | bin: "Web Lifecycle Debugger" | Missing | Internal Arc tools. Not necessary. |
+
+## Command-bar commands
+
+The left column is Arc's command list as far as we can recover it. Arc's command titles are often short, so many are not in the dump. The right column is the Ardia bar action (`barActions.ts`, `organizeActions.ts`).
+
+| Arc command | Evidence | Ardia bar action | Status |
+|---|---|---|---|
+| New Tab | from memory | New Tab | Has |
+| New Window | bin: "Creates a new window" | New Window | Has |
+| New Incognito Window | bin: "New Incognito Window" | New Incognito Window | Has |
+| New Little Arc Window | bin: "Open Little Arc window for quick searches." | New Little Ardia Window | Has |
+| New Space | bin: "Creates a new Space " | New Profile | Has |
+| Go to space "name" | bin: "Title for an action that goes to a target space" | Switch to "profile" | Has |
+| Search Spaces | bin: "Search Spaces" | — | Missing |
+| Manage Spaces | bin: "Manage Spaces" | Edit Profiles… | Partial: it opens Settings. |
+| Edit Theme Color | bin: "Edit Theme Color" | — | Missing |
+| Create New Folder | bin: "Create New Folder" | New Group with Tab | Has |
+| Expand All Folders / Collapse All Folders | bin: both strings | — | Missing |
+| Clean up Folders / Close All Folders / Reveal All Folders | bin: all three strings | — | Missing |
+| Pin Tab / Unpin Tab | bin: "Move to Pinned in " | Move to Pinned in "profile" / Unpin Tab | Has |
+| Move to Top Apps / Remove from Top Apps | bin: both strings | Move to Top Apps / Unpin from Top Apps | Has |
+| Move to Today in "space" | bin: "Move to Today in " | Move Tab to "profile" | Has |
+| Replace Pin with Current Page | bin: same string | — | Missing in the bar. It is in the tab menu. |
+| Reset tab to the pinned URL | bin: "Reset tab to original URL." | — | Missing in the bar. ⌘↩ does it. |
+| Rename Current Tab | bin: same string | Rename Tab | Has |
+| Duplicate Current Tab | bin: same string | Duplicate Tab | Has |
+| Close Tab | from memory | Close Tab | Has |
+| Clear Today tabs / Archive unpinned tabs | bin: "Moves all your unpinned tabs to the Archive." | Close All Tabs (keywords "clear today") | Has |
+| Reopen Closed Tab | bin: "Reopens the most recently closed tab." | Reopen Closed Tab | Has |
+| View Archive | bin: "Opens the Archive, where all your closed tabs live." | Search Tabs | Partial: no Archive page. |
+| Clear Archive | bin: "Clears all tabs in the Archive." | — | Missing in the bar. It is in the History menu. |
+| View History | bin: "Opens your History in a new Today tab." | History | Has |
+| View Downloads | bin: "View Downloads" | Downloads | Has |
+| View Easels & Notes | bin: same string | — | Missing |
+| New Easel | bin: "Creates a new Easel " | — | Missing |
+| New Note | bin: "Action to open new Arc Note" | — | Missing |
+| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | — | Missing |
+| Add Split View / New Vertical Split View | bin: "Add Vertical Split View" | Split View Side by Side, Add Tab to Split View… | Has |
+| Add Bottom Split / New Bottom Split | bin: both strings | Split View Stacked | Has |
+| Convert to Horizontal / Vertical Split View | bin: both strings | split:convert, Flip Split View | Has |
+| Close Split View Pane / Separate from Split View | bin: "Remove Tab from Split View" | Remove from Split View, Exit Split View | Has |
+| Copy URL | bin: "Copied Current URL" | Copy URL | Has |
+| Copy URL as Markdown | bin: "Copy URL as Markdown" | Copy URL as Markdown | Has |
+| Copy Current URL as Quote | bin: same string | — | Missing in the bar. ⇧⌘C with a selection does it. |
+| Share | bin: "Share the URL of the current page." | Share | Has |
+| Refresh / Force Refresh | bin: "Refreshes the page and clears any local caching." | Reload Page / Force Reload Page | Has |
+| Clear Cookies and Refresh | bin: same string | — | Missing |
+| Find in Page | bin: "Opens a search box to find words on the current page." | Find in Page | Has |
+| Print | bin: same family | Print | Has |
+| Save Page As | bin: "Save the current page" | Save Page As | Has |
+| Zoom In / Out / Actual Size | bin: "Zoom to actual page size." | Zoom In / Zoom Out / Actual Size | Has |
+| Developer Tools / JavaScript Console / Inspect Element / View Source | bin: "Opens the JavaScript console." | Developer Tools / JavaScript Console / Inspect Elements / View Source | Has |
+| Toggle Network Panel | bin: same string | — | Missing |
+| Toggle Developer Mode for the site | bin: "Toggles developer mode on or off for the current site." | — | Missing |
+| Cast | bin: "Casts your current tab to an external screen." | Cast | Has |
+| Toggle Sidebar | bin: "Shows or hides your Sidebar…" | Auto-Hide Tabs (keywords "toggle sidebar") | Has |
+| Toggle Toolbar | bin: "Shows or hides the toolbar…" | — | Missing in the bar. `toggleAddressBar` is in the View menu only. |
+| Mute / Unmute Tab | bin: "Context menu action to mute the selected tab" | Mute Tab, Mute Site | Has |
+| Settings | bin: "Opens Arc preferences…" | Settings | Has |
+| Edit Keyboard Shortcuts | bin: "Edit Keyboard Shortcuts", "edit keyboard shortcuts" | Keyboard Shortcuts | Has |
+| Air Traffic Control | bin: "Action to open Air Traffic Control routes." | — | Missing in the bar. It is a Settings pane. |
+| Link Preferences | bin: "link preferences" | — | Missing in the bar. |
+| Manage Passwords | bin: "Action to manage passwords" | — | Missing in the bar. |
+| Manage Extensions / Add Extension | bin: "Opens extensions management website." | Manage Extensions / Add Extension | Has |
+| Manage Boosts | bin: "Manage Boosts" | — | Missing |
+| Arc Max settings | bin: "arc max settings" | — | Missing |
+| Join next video conference | bin: "Join next video conference", `joinNextMeeting:` | — | Missing in the bar. The meeting alert has a Join button. |
+| Import from another browser | bin: "Import from Safari." | Import Browser Data | Has |
+| Clear Browsing Data | bin: same string | Clear Browsing Data | Has |
+| Light / Dark / Automatic Appearance | bin: "Light Appearance" | Light Appearance / Dark Appearance / Use System Appearance | Has |
+| Task Manager | from memory | Task Manager | Has |
+| New Google Doc, Sheet, Notion page and other new-document commands | bin: "New Repl", "Create a new list" | 17 `*.new` shortcuts | Has |
+| Open extension "name" | bin: `webContentExtension:` | Open Extension | Has |
+
+Ardia bar actions that Arc does not have: Bookmark This Page, Toggle Bookmarks Bar, Manage Bookmarks, Export Bookmarks, Tidy Pins, Clean Up Tabs, Show Tabs Across the Top, Show Full URL, Merge All Windows, Move Tab to New Profile, Rename Profile.
+
+## Keyboard shortcuts
+
+The Arc binary has the description of each shortcut but not the default key. The Arc keys below are from memory, and those with "?" are not sure. Do a check of each key in Arc's Settings › Shortcuts before Arc stops. Ardia keys are from `commandCatalog.ts`.
+
+| Action | Arc default (from memory) | Ardia default | Status |
+|---|---|---|---|
+| New Tab (command bar) | ⌘T | ⌘T | Has |
+| Open the command bar on the URL | ⌘L | ⌘L | Has |
+| New Window | ⌘N | ⌘N | Has |
+| New Incognito Window | ⇧⌘N | ⇧⌘N | Has |
+| New Little Arc Window | ⌥⌘N | ⌥⌘N | Has |
+| Open Little Arc page in a space | ⌘O | ⌘O | Has |
+| Close Tab | ⌘W | ⌘W | Has |
+| Close Window | ⇧⌘W | ⇧⌘W | Has |
+| Reopen Closed Tab | ⇧⌘T | ⇧⌘T | Has |
+| Undo close tab | ⌘Z | ⌘Z with `undoReopensClosedTab` | Has behind a setting: `undoReopensClosedTab` |
+| Toggle Sidebar | ⌘S | ⌘S | Has |
+| Toggle Toolbar | ⇧⌘D ? | none | Missing |
+| Pin / Unpin Tab | ⌘D | ⌥⇧⌘D (⌘D is Add Bookmark) | Partial: different key. |
+| Copy URL | ⇧⌘C | ⇧⌘C | Has |
+| Copy URL as Markdown | ⌥⇧⌘C | ⌥⇧⌘C | Has |
+| Clear unpinned tabs (archive) | ⇧⌘K | ⇧⌘K | Has |
+| View Archive | not recovered | none | Missing |
+| Tab switcher (recent tabs) | ⌃Tab / ⌃⇧Tab | Next / Previous Tab | Has behind a setting: Switching tabs |
+| Next / Previous Tab | ⌥⌘↓ / ⌥⌘↑ | ⌥⌘↓ / ⌥⌘↑ (also ⇧⌘] / ⇧⌘[) | Has |
+| Next / Previous Space | ⌥⌘→ / ⌥⌘← | ⌥⌘→ / ⌥⌘← | Has |
+| Go to Space 1–9 | ⌃1–⌃9 | ⌃1–⌃9 | Has |
+| Go to sidebar item 1–8, last item | ⌘1–⌘8, ⌘9 | ⌘1–⌘8, ⌘9 | Has |
+| Reset pinned tab | ⌘↩ ? | ⌘↩ | Has |
+| Add Split View | ⌃⇧= | ⌃⇧= | Has |
+| Close Split View pane | ⌃⇧- ? | ⌘W | Partial: no separate key. |
+| Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | none | Missing |
+| Focus next / previous pane | not recovered | ⌃⇧] / ⌃⇧[ | Has |
+| Capture | ⇧⌘2 | none | Missing |
+| Capture Full Page | not recovered | none | Missing |
+| New Easel / New Note | not recovered | none | Missing |
+| Toggle Developer Mode | not recovered | none | Missing |
+| Developer Tools | ⌥⌘I | ⌥⌘I | Has |
+| Inspect Element | ⌥⌘C | ⌥⌘C | Has |
+| JavaScript Console | ⌥⌘J | ⌥⌘J | Has |
+| View Source | ⌥⌘U | ⌥⌘U | Has |
+| Refresh / Force Refresh | ⌘R / ⇧⌘R | ⌘R / ⇧⌘R | Has |
+| Find / Find Next / Find Previous | ⌘F / ⌘G / ⇧⌘G | same | Has |
+| Use Selection for Find | ⌘E | ⌘E | Has |
+| Zoom In / Out / Actual Size | ⌘+ / ⌘- / ⌘0 | same | Has |
+| Back / Forward | ⌘[ / ⌘] | same | Has |
+| Stop | ⌘. | ⌘. | Has |
+| History | ⌘Y | ⌘Y | Has |
+| Downloads | ⌥⌘L ? | ⇧⌘J and ⌥⌘L | Has |
+| Print | ⌘P | ⌘P | Has |
+| Settings | ⌘, | ⌘, | Has |
+| Full Screen | ⌃⌘F | 🌐F and ⌃⌘F | Has |
+| Minimize / Minimize All | ⌘M / ⌥⌘M | same | Has |
+| Exit the current context (close a Peek, exit full screen) | Esc | Esc | Has |
+| ChatGPT in the command bar | ⌥⌘G | none | Missing |
+| Open the pinned extensions picker | not recovered | none | Missing |
+| Open the next meeting link | not recovered | none | Missing |
+| Expand / Collapse all folders | not recovered | none | Missing |
+
+## What we could not find out
+
+- The default keys of Arc's shortcuts. The binary has only the descriptions.
+- Arc's menu bar items one by one. Short titles are not in the dump.
+- The full list of Arc's command-bar commands. The list above is a minimum.
+- What `YouTubePlayerKit` does in Arc.
+- If Ardia can change the shared data of a profile after it makes the profile.
+- If Ardia's bar can open a result in Little Ardia.
+- How Ardia Scripts (`platform/userScripts.ts`) compare with Boost code injection.
+- All rows with status "Has" that the parity document marks 🧪: a person must do a test in a window.
