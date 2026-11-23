@@ -36,6 +36,8 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 
 We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work.
 
+To install the build as an app of its own, run `extras/arc-mode/install.sh`. The script makes `Ardia Arc.app` with its own data folder, so the data of an official Ardia stays as it is. We did a test of the script in a temporary folder: the app started and used its own data folder.
+
 Known problems:
 
 - We did not do a test of a drag for a Capture selection. We did a test of the crop in the native code.
