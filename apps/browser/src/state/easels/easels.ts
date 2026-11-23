@@ -44,6 +44,12 @@ export function movedItem(item: EaselItem, dx: number, dy: number): EaselItem {
   return { ...item, x: Math.max(0, Math.round(item.x + dx)), y: Math.max(0, Math.round(item.y + dy)) };
 }
 
+export const MIN_ITEM = { width: 140, height: 60 } as const;
+
+export function resizedItem(item: EaselItem, dx: number, dy: number): EaselItem {
+  return { ...item, width: Math.max(MIN_ITEM.width, Math.round(item.width + dx)), height: Math.max(MIN_ITEM.height, Math.round(item.height + dy)) };
+}
+
 export const easelExtent = (e: Pick<Easel, "items">) => ({
   width: Math.max(0, ...e.items.map((i) => i.x + i.width)),
   height: Math.max(0, ...e.items.map((i) => i.y + i.height)),

@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Animated, Image, PanResponder, ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
 import { addEaselImage, addEaselText, copyEasel, deleteEasel, newEasel, removeEaselItem, renameEasel, saveEaselItem } from "../../state/easels/actions";
-import { easelExtent, easelTitle, movedItem, type Easel, type EaselItem } from "../../state/easels/easels";
+import { easelExtent, easelTitle, movedItem, resizedItem, type Easel, type EaselItem } from "../../state/easels/easels";
 import { showMenu } from "../../state/app/system";
 import { openInternalPage } from "../../state/pages/urls";
 import { Box, Button, EmptyState, Group, radius, Row, space, Text, TextField, useTheme } from "../ui";
@@ -109,13 +109,28 @@ function Card({ easelId, item }: { easelId: string; item: EaselItem }) {
       }),
     [easelId],
   );
+  const [grow, setGrow] = useState({ dx: 0, dy: 0 });
+  const size = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onPanResponderMove: (_, g) => setGrow({ dx: g.dx, dy: g.dy }),
+        onPanResponderRelease: (_, g) => {
+          setGrow({ dx: 0, dy: 0 });
+          saveEaselItem(easelId, resizedItem(latest.current, g.dx, g.dy));
+        },
+        onPanResponderTerminate: () => setGrow({ dx: 0, dy: 0 }),
+      }),
+    [easelId],
+  );
+  const shown = resizedItem(item, grow.dx, grow.dy);
   return (
     <Animated.View
       style={{
         position: "absolute",
         left: item.x,
         top: item.y,
-        width: item.width,
+        width: shown.width,
         borderRadius: radius.panel,
         backgroundColor: theme.card,
         borderWidth: 1,
@@ -131,10 +146,11 @@ function Card({ easelId, item }: { easelId: string; item: EaselItem }) {
         <Button variant="icon" icon="xmark" size="s" onPress={() => removeEaselItem(easelId, item.id)} tooltip="Remove" />
       </View>
       {item.kind === "image" ? (
-        <Image source={{ uri: `file://${item.path}` }} style={{ width: item.width, height: item.height }} resizeMode="cover" />
+        <Image source={{ uri: `file://${item.path}` }} style={{ width: shown.width, height: shown.height }} resizeMode="cover" />
       ) : (
-        <TextField value={item.text} onChangeText={(text) => saveEaselItem(easelId, { ...latest.current, text })} placeholder="Write here" multiline height={item.height} width="100%" />
+        <TextField value={item.text} onChangeText={(text) => saveEaselItem(easelId, { ...latest.current, text })} placeholder="Write here" multiline height={shown.height} width="100%" />
       )}
+      <View {...size.panHandlers} style={[CORNER, { backgroundColor: theme.rowHover }]} tooltip="Drag to resize" />
     </Animated.View>
   );
 }
@@ -144,6 +160,7 @@ const TITLE_WIDTH = 260;
 const BOARD_ROOM = 400;
 const BAR = { alignItems: "center", paddingHorizontal: space.xl, paddingBottom: space.m } as const;
 const GRIP = { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.m, paddingVertical: space.xs } as const;
+const CORNER = { position: "absolute", right: 0, bottom: 0, width: space.l, height: space.l, borderTopLeftRadius: radius.control } as const;
 const HINT = { padding: space.xl } as const;
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad } as const;
 const COLUMN = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%", gap: space.l } as const;

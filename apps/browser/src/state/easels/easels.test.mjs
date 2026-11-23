@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const { easelExtent, easelMarkdown, easelTitle, isEasels, movedItem, placedItem, withItem, withoutItem } = await import("./easels.ts");
+const { easelExtent, easelMarkdown, resizedItem, easelTitle, isEasels, movedItem, placedItem, withItem, withoutItem } = await import("./easels.ts");
 
 const item = (id, extra = {}) => ({ id, kind: "text", x: 10, y: 20, width: 200, height: 100, text: "hi", path: "", ...extra });
 const easel = { id: "e1", title: " ", items: [item("a")], updatedAt: 1 };
@@ -37,4 +37,9 @@ test("easels are whole easels with whole items and distinct ids", () => {
 test("an easel as Markdown has its title, then its cards from top to bottom, captures as pictures", () => {
   const md = easelMarkdown({ id: "e", title: "Trip", updatedAt: 1, items: [item("b", { y: 300, text: "Second" }), item("a", { y: 10, text: " First " }), item("c", { y: 500, kind: "image", text: "", path: "/tmp/my shot.png" })] });
   assert.equal(md, "# Trip\n\nFirst\n\nSecond\n\n![Capture](file:///tmp/my%20shot.png)\n");
+});
+
+test("a card grows and shrinks by a drag of its corner, down to a smallest size", () => {
+  assert.deepEqual([resizedItem(item("a"), 60.6, 40).width, resizedItem(item("a"), 60.6, 40).height], [261, 140]);
+  assert.deepEqual([resizedItem(item("a"), -900, -900).width, resizedItem(item("a"), -900, -900).height], [140, 60]);
 });
