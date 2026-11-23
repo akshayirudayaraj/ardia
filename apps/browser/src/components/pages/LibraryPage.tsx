@@ -9,12 +9,13 @@ import { Box, Button, Group, Row, Segmented, space, Text, type SegmentOption } f
 import { ArchivePage } from "./ArchivePage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
+import { EaselsPage } from "./EaselsPage";
 import { NotesPage } from "./NotesPage";
 import { MediaSection } from "./MediaSection";
 import { PAGE_WIDTH, PageToolbar } from "./PageLayout";
 import { pageList } from "./tokens";
 
-export type LibrarySection = "archive" | "downloads" | "media" | "spaces" | "boosts" | "notes";
+export type LibrarySection = "archive" | "downloads" | "media" | "spaces" | "boosts" | "notes" | "easels";
 const SECTIONS: SegmentOption<LibrarySection>[] = [
   { value: "archive", title: "Archive" },
   { value: "downloads", title: "Downloads" },
@@ -22,6 +23,7 @@ const SECTIONS: SegmentOption<LibrarySection>[] = [
   { value: "spaces", title: "Spaces" },
   { value: "boosts", title: "Boosts" },
   { value: "notes", title: "Notes" },
+  { value: "easels", title: "Easels" },
 ];
 const sectionOf = (q: string): LibrarySection => (SECTIONS.some((s) => s.value === q) ? (q as LibrarySection) : "archive");
 
@@ -39,6 +41,7 @@ export function LibraryPage({ tabId, profileId, section }: { tabId: string; prof
         {shown === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
         {shown === "downloads" && <DownloadsPage tabId={tabId} />}
         {shown === "boosts" && <BoostsPage tabId={tabId} site="" />}
+        {shown === "easels" && <EaselsPage tabId={tabId} easelId="" />}
         {shown === "media" && <MediaSection />}
         {shown === "notes" && <NotesPage tabId={tabId} noteId="" />}
         {shown === "spaces" && <Spaces windowId={windowId} />}

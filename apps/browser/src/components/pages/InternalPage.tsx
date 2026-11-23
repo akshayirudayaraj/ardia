@@ -9,6 +9,7 @@ import { ArchivePage } from "./ArchivePage";
 import { BookmarksPage } from "./BookmarksPage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
+import { EaselsPage } from "./EaselsPage";
 import { HistoryPage } from "./HistoryPage";
 import { LibraryPage } from "./LibraryPage";
 import { NotesPage } from "./NotesPage";
@@ -43,6 +44,7 @@ export function InternalPage({ contentAreaOf: tabId }: { contentAreaOf: string }
       {page === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
       {page === "library" && <LibraryPage tabId={tabId} profileId={profileId} section={internalQuery(url)} />}
       {page === "notes" && <NotesPage tabId={tabId} noteId={internalQuery(url)} />}
+      {page === "easels" && <EaselsPage tabId={tabId} easelId={internalQuery(url)} />}
       {page === "boosts" && <BoostsPage tabId={tabId} site={internalQuery(url)} />}
     </View>
   );

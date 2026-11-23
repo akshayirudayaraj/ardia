@@ -19,7 +19,9 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
-- The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts and Notes sections.
+- The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts, Notes and Easels sections.
+- Easels: `ardia://easels` keeps boards of text cards and captures.
+- Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
 - The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
@@ -29,6 +31,8 @@ We did a test of each change in a hidden instance. We also looked at window snap
 
 Known problems:
 
+- We did not do a test of a drag of an Easel card. A hidden instance has no pointer.
+- Capture Full Page is not possible now. The call that reads a value from a page (`evaluate`) did not answer in a test instance.
 - A test instance has its own clipboard. Thus we did not see the picture of a Capture on the system clipboard.
 
 ## How we made this list
@@ -99,7 +103,7 @@ These settings give Arc's layout today. An "Arc mode" preset can set them togeth
 | Today section (unpinned tabs) below a line | bin: "Move to Today in ", "Clear Today tabs" | Has | Ardia has no "Today" label. |
 | Clear button on the line | bin: "Clear unselected Today tabs", "MenuItem title to clear unpinned tabs" | Has | `showClearButton`, ⇧⌘K. |
 | New Tab row in the sidebar | bundle: `ARC_SidebarPlusButton` | Has | `newTabButtonPosition`. |
-| Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Has behind a setting: `sidebarFooterButtons` | The menu has New Tab, New Folder, New Split View, New Little Window, New Boost and New Space. Easels and Notes are missing. |
+| Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Has behind a setting: `sidebarFooterButtons` | The menu has New Tab, New Folder, New Split View, New Little Window, New Note, New Easel, New Boost and New Space. |
 | Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
 | Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Has behind a setting: `sidebarFooterButtons` | The button opens `ardia://library`. |
 | Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Has behind a setting: `sidebarSpaceHeader` | The header shows the name below the Top Apps. It has no icon and no show or hide command. |
@@ -261,7 +265,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
-| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Media, Spaces, Boosts and Notes. It is a page, not a panel. It has no Easels. | View Library in the bar opens it. |
+| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Media, Spaces, Boosts, Notes and Easels. It is a page, not a panel. | View Library in the bar opens it. |
 | Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
 | Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Partial: the Archive has a filter for manually closed tabs and for auto-archived tabs, and an All Spaces switch. | There is no filter for Little Arc. |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
@@ -301,7 +305,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
 | Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Has | Manage Boosts in the bar. Each Boost has an on and off switch. |
 | Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Missing | Arc gives CSS variables to pages (from memory). |
-| Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Missing | |
+| Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Partial: `ardia://easels` has boards with text cards and captures. You move a card with a drag. There are no shapes, no drawing and no resize. | New Easel and View Easels are in the bar. The plus menu has New Easel. |
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has plain text notes with a search field. The notes are not rich text and do not open beside a page. | New Note and View Notes are in the bar. The plus menu has New Note. |

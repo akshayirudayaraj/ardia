@@ -193,6 +193,20 @@ const DEFS = organizeDefs([
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
   },
   {
+    id: "easels:new",
+    title: "New Easel",
+    icon: "rectangle.on.rectangle.angled",
+    keywords: ["easel", "new easel", "board", "canvas", "whiteboard"],
+    shows: () => true,
+  },
+  {
+    id: "easels:view",
+    title: "View Easels",
+    icon: "rectangle.on.rectangle",
+    keywords: ["easels", "all easels", "easels and notes"],
+    shows: () => true,
+  },
+  {
     id: "notes:new",
     title: "New Note",
     icon: "square.and.pencil",

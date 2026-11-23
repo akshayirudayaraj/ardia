@@ -1,5 +1,5 @@
 export const RESERVED_PAGE_NAMES: readonly string[] = [
-  "history", "bookmarks", "downloads", "archive", "boosts", "library", "notes", "newtab", "settings", "about", "accessibility", "app-service-internals", "apps",
+  "history", "bookmarks", "downloads", "archive", "boosts", "library", "notes", "easels", "newtab", "settings", "about", "accessibility", "app-service-internals", "apps",
   "attribution-internals", "autofill-internals", "blob-internals", "bluetooth-internals", "chrome", "chrome-urls",
   "components", "connectors-internals", "crashes", "credits", "device-log", "dino", "discards", "download-internals",
   "extensions", "extensions-internals", "flags", "gcm-internals", "gpu", "help", "histograms", "history-clusters-internals",

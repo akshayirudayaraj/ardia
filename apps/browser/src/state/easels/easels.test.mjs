@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const { easelExtent, easelTitle, isEasels, movedItem, placedItem, withItem, withoutItem } = await import("./easels.ts");
+
+const item = (id, extra = {}) => ({ id, kind: "text", x: 10, y: 20, width: 200, height: 100, text: "hi", path: "", ...extra });
+const easel = { id: "e1", title: " ", items: [item("a")], updatedAt: 1 };
+
+test("a new item steps away from the corner so items don't land on each other", () => {
+  const placed = placedItem(easel, { id: "b", kind: "text", width: 200, height: 100, text: "", path: "" });
+  assert.deepEqual([placed.x, placed.y], [56, 56]);
+});
+
+test("an item moves by a drag but never above or left of the board; a changed item comes to the front", () => {
+  assert.deepEqual([movedItem(item("a"), 30.4, -5).x, movedItem(item("a"), 30.4, -5).y], [40, 15]);
+  assert.deepEqual([movedItem(item("a"), -500, -500).x, movedItem(item("a"), -500, -500).y], [0, 0]);
+  const two = withItem(withItem(easel, item("b"), 2), item("a", { text: "edited" }), 3);
+  assert.deepEqual(two.items.map((i) => i.id), ["b", "a"]);
+  assert.equal(two.updatedAt, 3);
+  assert.deepEqual(withoutItem(two, "b", 4).items.map((i) => i.id), ["a"]);
+});
+
+test("the board is as large as its furthest item, and an easel with no name has one to show", () => {
+  assert.deepEqual(easelExtent({ items: [item("a"), item("b", { x: 400, y: 300 })] }), { width: 600, height: 400 });
+  assert.deepEqual(easelExtent({ items: [] }), { width: 0, height: 0 });
+  assert.equal(easelTitle(easel), "Untitled Easel");
+});
+
+test("easels are whole easels with whole items and distinct ids", () => {
+  assert.equal(isEasels([easel]), true);
+  assert.equal(isEasels([easel, easel]), false);
+  assert.equal(isEasels([{ ...easel, items: [item("a", { width: 0 })] }]), false);
+  assert.equal(isEasels([{ ...easel, items: [item("a", { kind: "video" })] }]), false);
+  assert.equal(isEasels({}), false);
+});
