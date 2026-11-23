@@ -29,7 +29,7 @@ export const useSelectionInGroup = (windowId: string, groupId: string) =>
     return !!selection?.length && !!s.groups[groupId]?.tabIds.some((id) => selection.includes(id));
   });
 
-export function useArchive(windowId: string, profileId: string): ArchiveEntry[] {
+export function useArchive(windowId: string, profileId: string | null): ArchiveEntry[] {
   const closedTabs = useBrowser((s) => s.closedTabs);
   const cleanedTabs = useBrowser((s) => s.cleanedTabs);
   const privateCleanedTabs = useBrowser((s) => s.privateCleanedTabs);

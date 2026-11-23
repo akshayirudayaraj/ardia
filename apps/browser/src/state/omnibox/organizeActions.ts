@@ -137,6 +137,13 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "pins:separate",
+    title: "Separate from Pinned Tab",
+    icon: "arrow.up.right.square",
+    keywords: ["separate from pinned", "detach page", "open as new tab", "keep pinned"],
+    shows: (c) => !!c.tab.pin && !!c.tab.pinnedUrl && !!c.tab.url && c.tab.url !== c.tab.pinnedUrl,
+  },
+  {
     id: "pins:resetAll",
     title: "Reset All Pinned Tabs",
     icon: "arrow.uturn.backward",

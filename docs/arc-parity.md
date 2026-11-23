@@ -151,7 +151,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | A pinned tab away from its URL shows "/" and the new title | from memory | Has | parity §2. |
 | Reset a pinned tab (click the icon, or ⌘↩) | bin: "Reset tab to original URL." | Has | `returnToPinnedUrl`. |
 | Reset all pinned tabs in the space | bin: "Resets all your pinned tabs in the current Space." | Has | Reset All Pinned Tabs is a command in the bar. |
-| Separate from Pinned Tab (⌘-hover the icon) | bin: "Separate From Pinned Tab" | Missing | The parity document says "isn't done". |
+| Separate from Pinned Tab (⌘-hover the icon) | bin: "Separate From Pinned Tab" | Partial: Separate from Pinned Tab is a command in the bar. It opens the page in a new tab and sets the pinned tab back to its URL. | There is no ⌘-hover on the icon. |
 | Replace Pin with Current Page | bin: "Replace Pinned URL with Current" | Has | parity §2. |
 | Edit the pinned URL | bin: "Edit the pinned URL" | Has | Edit Pinned Page… |
 | ⌘W on a pinned tab closes the page and keeps the pin | bin: "Close and Keep Pinned" | Has | parity §2. |
@@ -263,7 +263,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 |---|---|---|---|
 | Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Media, Spaces, Boosts and Notes. It is a page, not a panel. It has no Easels. | View Library in the bar opens it. |
 | Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
-| Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Partial: the Archive has a filter for manually closed tabs and for auto-archived tabs. It shows only the current space. | |
+| Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Partial: the Archive has a filter for manually closed tabs and for auto-archived tabs, and an All Spaces switch. | There is no filter for Little Arc. |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
 | Clear Archive | bin: "Are you sure you'd like to Clear Archive?" | Has | Clear Recently Closed. |
 | Archive is synced | bin: "Error fetching synced archive value: " | Missing | Ardia sync does not carry Recently Closed. |

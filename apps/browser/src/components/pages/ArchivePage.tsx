@@ -7,7 +7,7 @@ import { restoreCleaned } from "../../state/pins/actions";
 import { restoreClosed } from "../../state/windows/actions";
 import { runCommand } from "../../state/commands/commands";
 import { Favicon } from "../favicon/Favicon";
-import { Box, Button, EmptyState, PopUp, space, Text, useHover, type Option } from "../ui";
+import { Box, Button, Checkbox, EmptyState, PopUp, space, Text, useHover, type Option } from "../ui";
 import { dayLabel, dayStart, hostLabel, matchesQuery, PAGE_WIDTH, PageHeader, timeLabel } from "./PageLayout";
 import { pageList } from "./tokens";
 
@@ -21,7 +21,8 @@ export function ArchivePage({ tabId, profileId }: { tabId: string; profileId: st
   const windowId = useTab(tabId, (t) => t?.windowId ?? "");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ArchiveFilter>("all");
-  const entries = useArchive(windowId, profileId);
+  const [everywhere, setEverywhere] = useState(false);
+  const entries = useArchive(windowId, everywhere ? null : profileId);
   const shown = archiveShown(entries, filter).filter((e) => matchesQuery(query, e.title, e.url));
   const restore = (e: ArchiveEntry) => (e.source === "cleaned" ? restoreCleaned(e.id, windowId) : restoreClosed(e.id, windowId));
 
@@ -33,6 +34,7 @@ export function ArchivePage({ tabId, profileId }: { tabId: string; profileId: st
         onQuery={setQuery}
         actions={
           <>
+            <Checkbox value={everywhere} onChange={setEverywhere} label="All Spaces" />
             <PopUp value={filter} options={FILTERS} onChange={setFilter} minWidth={FILTER_WIDTH} />
             {entries.some((e) => e.source === "closed") ? <Button title="Clear" onPress={() => runCommand({ command: "clearRecentlyClosed", arg: null, windowId })} /> : null}
           </>

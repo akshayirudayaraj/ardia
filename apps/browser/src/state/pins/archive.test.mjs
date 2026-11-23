@@ -20,6 +20,10 @@ test("the archive lists a profile's closed and cleaned tabs, newest first, witho
   assert.equal(list[2].title, "T a");
 });
 
+test("with no space named, the archive lists every space's tabs", () => {
+  assert.deepEqual(archiveEntries(state, "w1", null).map((e) => e.id), ["other", "b", "little", "a"]);
+});
+
 test("the filter keeps one source, or all", () => {
   const list = archiveEntries(state, "w1", "p1");
   assert.deepEqual(archiveShown(list, "closed").map((e) => e.id), ["a"]);

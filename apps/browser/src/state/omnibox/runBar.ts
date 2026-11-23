@@ -82,6 +82,10 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:focus3": (c) => focusPane(c, 2),
   "split:focus4": (c) => focusPane(c, 3),
   "sidebar:reveal": ({ windowId, tab }) => revealTab(windowId, tab.id),
+  "pins:separate": ({ windowId, tab }) => {
+    store().newTab(windowId, { url: tab.url, openerId: tab.id, profileId: tab.profileId });
+    store().returnToPinnedUrl(tab.id);
+  },
   "pins:resetAll": (c) => movedPins(c).forEach((t) => store().returnToPinnedUrl(t.id)),
   "boost:edit": ({ s, windowId, tab }) => openInternalPage("boosts", windowId, { query: boostFor(s.settings.boosts, tab.url)?.host ?? boostHost(tab.url) ?? "" }),
   "boost:toggle": ({ s, tab }) => {
