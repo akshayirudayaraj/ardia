@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
 import { openInternalPage } from "../../state/pages/urls";
 import { boostOrNew, boostSummary, removeBoost, saveBoost, toggleBoost } from "../../state/site/boostApply";
 import { BOOST_TEXT_SIZES, boostHost, isBoostColor, type Boost, type BoostColors, type BoostFont } from "../../state/site/boosts";
-import { Box, Button, Checkbox, EmptyState, Group, PopUp, Row, space, Text, TextField, type Option } from "../ui";
+import { Box, Button, Checkbox, EmptyState, Group, PopUp, Row, space, Text, TextField, type Option, useTheme } from "../ui";
 import { matchesQuery, PAGE_WIDTH, PageHeader } from "./PageLayout";
-import { pageList } from "./tokens";
+import { BOOST_BACKGROUNDS, BOOST_INKS, boostSwatch, pageList } from "./tokens";
 
 const SIZES: Option<string>[] = BOOST_TEXT_SIZES.map((size) => ({ value: String(size), title: size === 100 ? "Page size" : `${size}%` }));
 const COLORS: Option<BoostColors>[] = [
@@ -58,10 +58,18 @@ export function BoostsPage({ tabId, site }: { tabId: string; site: string }) {
   );
 }
 
-function ColorField({ value, onChange }: { value: string; onChange: (color: string) => void }) {
+function ColorField({ value, swatches, onChange }: { value: string; swatches: readonly string[]; onChange: (color: string) => void }) {
+  const theme = useTheme();
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);
   return (
+    <Box row style={SWATCH_ROW}>
+      {swatches.map((color) => (
+        <Pressable key={color} onPress={() => onChange(color)}>
+          <View style={[SWATCH, { backgroundColor: color, borderColor: color.toLowerCase() === value.toLowerCase() ? theme.accent : theme.groupBorder }]} />
+        </Pressable>
+      ))}
+      <Button title="Page" onPress={() => onChange("")} />
     <TextField
       value={text}
       onChangeText={(next) => {
@@ -72,8 +80,9 @@ function ColorField({ value, onChange }: { value: string; onChange: (color: stri
       placeholder="Page color"
       invalid={!isBoostColor(text.trim())}
       mono
-      width={POPUP_WIDTH}
+      width={HEX_WIDTH}
     />
+    </Box>
   );
 }
 
@@ -101,10 +110,10 @@ function BoostEditor({ host, boost, saved, onDone }: { host: string; boost: Boos
           <PopUp value={draft.colors ?? "page"} options={COLORS} onChange={(colors) => change({ colors })} minWidth={POPUP_WIDTH} />
         </Row>
         <Row title="Background color" description="A hex color: # and six digits. Empty keeps the page's own.">
-          <ColorField value={draft.background ?? ""} onChange={(background) => change({ background })} />
+          <ColorField value={draft.background ?? ""} swatches={BOOST_BACKGROUNDS} onChange={(background) => change({ background })} />
         </Row>
         <Row title="Text color" description="Links keep their own color.">
-          <ColorField value={draft.ink ?? ""} onChange={(ink) => change({ ink })} />
+          <ColorField value={draft.ink ?? ""} swatches={BOOST_INKS} onChange={(ink) => change({ ink })} />
         </Row>
         <Row title="Font">
           <PopUp value={draft.font} options={FONTS} onChange={(font) => change({ font })} minWidth={POPUP_WIDTH} />
@@ -133,6 +142,9 @@ function BoostEditor({ host, boost, saved, onDone }: { host: string; boost: Boos
 
 const FILL = { flex: 1 } as const;
 const POPUP_WIDTH = 150;
+const HEX_WIDTH = 96;
+const SWATCH_ROW = { alignItems: "center", gap: boostSwatch.gap } as const;
+const SWATCH = { width: boostSwatch.size, height: boostSwatch.size, borderRadius: boostSwatch.size / 2, borderWidth: 2 } as const;
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad } as const;
 const COLUMN = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%", gap: space.l } as const;
 const EDITOR = { gap: space.m } as const;

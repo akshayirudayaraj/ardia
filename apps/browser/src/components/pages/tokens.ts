@@ -38,3 +38,7 @@ export const bookmarkList = { row: 36, treeWidth: 230, treeRow: 28, headerHeight
 export const undoToast = { visibleMs: 8000 } as const;
 
 export const clearDataDialog = { rangeMinWidth: 150 } as const;
+
+export const boostSwatch = { size: 18, gap: 6 } as const;
+export const BOOST_BACKGROUNDS = ["#FFFFFF", "#F4ECD8", "#E8F0FE", "#E9F5EC", "#101820", "#1E1E2E", "#000000"] as const;
+export const BOOST_INKS = ["#000000", "#2B2B2B", "#3B2F2F", "#1A3A5F", "#D8DEE9", "#F0E6D2", "#FFFFFF"] as const;

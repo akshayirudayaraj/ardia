@@ -306,7 +306,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
-| Boosts: change the colors, fonts and text size of a site | bundle: `ARC_BoostsEditor`, `ARC_BoostsDialog`; bin: "Edit the Internet with Boosts", "Advanced color controls", "Change text size" | Partial: a Boost sets the text size, the font, a background color, a text color, and Dark, Sepia or Grayscale colors. You type the colors as hex values. There is no color picker. | |
+| Boosts: change the colors, fonts and text size of a site | bundle: `ARC_BoostsEditor`, `ARC_BoostsDialog`; bin: "Edit the Internet with Boosts", "Advanced color controls", "Change text size" | Partial: a Boost sets the text size, the font, a background color, a text color, and Dark, Sepia or Grayscale colors. You select a color from a set, or type a hex value. There is no free color picker. | |
 | Boosts: Zap (hide elements of a site) | bin: "Zap all related elements", "Copy selector for this" | Partial: Ardia has Hide Element… (⇧⌘H). The rules are uBlock Origin filters. | Chromium tabs only. |
 | Boosts: custom CSS and JavaScript for a site | from memory | Has | `ardia://boosts`. The JavaScript runs one time for each page, after the document loads. |
 | Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
