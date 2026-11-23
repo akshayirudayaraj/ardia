@@ -5,6 +5,19 @@ Ardia = the `arc-mode` working tree on 2026-11-22.
 
 This list is a checklist for the work to make Ardia a full Arc clone. It uses Arc's behavior and names as a specification. It does not copy Arc's assets.
 
+## Changes on the `arc-mode` branch
+
+We made these changes after the first list. The base is upstream `main` of 2026-11-23.
+
+- Commands mode: Tab in the empty command bar shows all the commands. The list moves with the selection.
+- The command bar has 16 more commands that Ardia had only in menus.
+- The command bar has Expand All Folders, Collapse All Folders, Clear Cookies and Refresh, and View Archive.
+- Split view holds a maximum of 4 panes.
+- The Archive page (`ardia://archive`) shows closed tabs and cleaned tabs. It has a search field, a filter, and a restore action.
+- The preset `extras/arc-mode/config.json` sets the Arc layout and makes ⌘D the shortcut for Move to Pinned.
+
+We did a test of each change in a hidden instance. We did not look at the changes in a window.
+
 ## How we made this list
 
 - Arc side: a `strings` dump of the Arc binary, the `ARC_<Feature>.bundle` names in `Contents/Resources`, and `Arc.sdef`. Swift stores short strings (15 bytes or less) inline, so short menu titles are not in the dump. For those items the evidence is "from memory".
@@ -64,7 +77,7 @@ These settings give Arc's layout today. An "Arc mode" preset can set them togeth
 | Window buttons are in the sidebar | from memory | Has | parity §1. |
 | Move the window from the empty sidebar and the page margins | bin: "Allow window dragging from the top of webpages" | Partial: Ardia moves the window from the sidebar, the margins and the top strip. It has no switch for a drag from the top of a web page. | parity §1. |
 | Back, forward and reload buttons in the sidebar header | from memory | Has | With `addressBar: "sidebar"`. |
-| Reload button menu: Force refresh, Clear Cookies and Refresh | bin: "Force refresh page", "Clear Cookies and Refresh" | Partial: Ardia has Force Refresh. It has no "Clear Cookies and Refresh" command. | Site Controls can clear the cookies of a site. |
+| Reload button menu: Force refresh, Clear Cookies and Refresh | bin: "Force refresh page", "Clear Cookies and Refresh" | Partial: Clear Cookies and Refresh is a command in the bar. The reload button menu does not have it. | The command asks before it clears the data. |
 | Favorites grid at the top (Top Apps) | bundle: `ARC_AppTray`; bin: "Drag to add Favorites" | Has | Ardia name: Top Apps. |
 | Favorites rows become larger tiles when the sidebar is wide | from memory | Has behind a setting: `balancedTopApps` | parity §2. |
 | Favorites stay the same in all spaces of one profile | from memory | Has behind a setting: Share Top Apps (per profile) | parity §5. The profiles must share data. |
@@ -136,7 +149,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | New Folder from Selection | bin: "New Folder from Selection" | Has | New Group with N Tabs (⌃⌘N). |
 | A closed folder shows its open tabs | from memory | Has | parity §3. |
 | Hover a closed folder to see its tabs | from memory | Has | parity §3, "Peek group". |
-| Expand All Folders, Collapse All Folders | bin: "Expand all folders in your current space." | Missing | No command found. |
+| Expand All Folders, Collapse All Folders | bin: "Expand all folders in your current space." | Has | Commands in the bar. |
 | Archive a folder | bin: "Tooltip for the button to archive a folder." | Partial: Ardia has Close Group and Delete Group. Groups go to Recently Closed Groups, not to an Archive. | |
 | Folder icon and name | bin: "Reset Name and Icon" | Has | |
 | Share a folder as a link | bundle: `ARC_SharableObjectsFeature`; bin: "Copied Folder URL", "Default title for a shared folder." | Partial: Ardia shares a folder through iCloud Drive. It makes no web link. | `docs/shared-folders.md`. Arc's links need The Browser Company's servers. |
@@ -181,7 +194,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Change or remove a Site Search | bin: "Change Site Search" | Has | Custom search engines with keywords. |
 | Delete a suggestion | bin: "Delete Suggestion" | Has | "removable rows", parity §7. |
 | Commands in the bar | bin: "title for scoped search of browser actions in Arc" | Has | See "Command-bar commands" below. |
-| A mode that shows only commands | bin: `scopedSearchType` | Partial: the `arc-mode` branch has a Commands mode on Tab in the empty bar. It shows a maximum of 12 rows and does not scroll. | |
+| A mode that shows only commands | bin: `scopedSearchType` | Has | Tab in the empty bar. The list shows 12 rows and moves with the selection. |
 | ⌥↩ opens the result in a split | from memory | Has | parity §7. |
 | ⇧↩ opens the result in a new window | bin: "Open %@ in a new window" | Has | |
 | Result opens in Little Arc | bin: "Open %@ in Little Arc" | Unknown | We did not find a key for this in Ardia's bar. |
@@ -196,7 +209,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
 | Split view side by side | bin: "View multiple websites side-by-side" | Has | |
-| A maximum of 4 panes | bin: "Jumps to the fourth Split View page in your current window." | Partial: Ardia has a maximum of 3 panes. | An Arc split of 4 imports as 3 plus a row. |
+| A maximum of 4 panes | bin: "Jumps to the fourth Split View page in your current window." | Has | An Arc split of 4 imports as one split. |
 | Add a pane (⌃⇧=) | bin: "Adds a new page to your current Split View." | Has | `openSplitPane`. |
 | Horizontal and vertical layout, convert between them | bin: "Convert to Horizontal Split View", "Add Bottom Split" | Has | |
 | Close a pane | bin: "Closes the Split View page that" | Has | |
@@ -236,7 +249,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
 | Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Missing | Ardia has separate pages and menus. |
-| Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Partial: Ardia has Recently Closed, Recently Cleaned (7 days, 100 items) and Search Tabs. It has no Archive page. | |
+| Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
 | Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Missing | |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
 | Clear Archive | bin: "Are you sure you'd like to Clear Archive?" | Has | Clear Recently Closed. |
@@ -399,20 +412,20 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Manage Spaces | bin: "Manage Spaces" | Edit Profiles… | Partial: it opens Settings. |
 | Edit Theme Color | bin: "Edit Theme Color" | — | Missing |
 | Create New Folder | bin: "Create New Folder" | New Group with Tab | Has |
-| Expand All Folders / Collapse All Folders | bin: both strings | — | Missing |
+| Expand All Folders / Collapse All Folders | bin: both strings | Expand All Folders, Collapse All Folders | Has |
 | Clean up Folders / Close All Folders / Reveal All Folders | bin: all three strings | — | Missing |
 | Pin Tab / Unpin Tab | bin: "Move to Pinned in " | Move to Pinned in "profile" / Unpin Tab | Has |
 | Move to Top Apps / Remove from Top Apps | bin: both strings | Move to Top Apps / Unpin from Top Apps | Has |
 | Move to Today in "space" | bin: "Move to Today in " | Move Tab to "profile" | Has |
 | Replace Pin with Current Page | bin: same string | — | Missing in the bar. It is in the tab menu. |
-| Reset tab to the pinned URL | bin: "Reset tab to original URL." | — | Missing in the bar. ⌘↩ does it. |
+| Reset tab to the pinned URL | bin: "Reset tab to original URL." | Back to Pinned URL | Has |
 | Rename Current Tab | bin: same string | Rename Tab | Has |
 | Duplicate Current Tab | bin: same string | Duplicate Tab | Has |
 | Close Tab | from memory | Close Tab | Has |
 | Clear Today tabs / Archive unpinned tabs | bin: "Moves all your unpinned tabs to the Archive." | Close All Tabs (keywords "clear today") | Has |
 | Reopen Closed Tab | bin: "Reopens the most recently closed tab." | Reopen Closed Tab | Has |
-| View Archive | bin: "Opens the Archive, where all your closed tabs live." | Search Tabs | Partial: no Archive page. |
-| Clear Archive | bin: "Clears all tabs in the Archive." | — | Missing in the bar. It is in the History menu. |
+| View Archive | bin: "Opens the Archive, where all your closed tabs live." | View Archive | Has |
+| Clear Archive | bin: "Clears all tabs in the Archive." | Clear Recently Closed | Has |
 | View History | bin: "Opens your History in a new Today tab." | History | Has |
 | View Downloads | bin: "View Downloads" | Downloads | Has |
 | View Easels & Notes | bin: same string | — | Missing |
@@ -428,7 +441,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Copy Current URL as Quote | bin: same string | — | Missing in the bar. ⇧⌘C with a selection does it. |
 | Share | bin: "Share the URL of the current page." | Share | Has |
 | Refresh / Force Refresh | bin: "Refreshes the page and clears any local caching." | Reload Page / Force Reload Page | Has |
-| Clear Cookies and Refresh | bin: same string | — | Missing |
+| Clear Cookies and Refresh | bin: same string | Clear Cookies and Refresh | Has |
 | Find in Page | bin: "Opens a search box to find words on the current page." | Find in Page | Has |
 | Print | bin: same family | Print | Has |
 | Save Page As | bin: "Save the current page" | Save Page As | Has |
@@ -438,7 +451,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Toggle Developer Mode for the site | bin: "Toggles developer mode on or off for the current site." | — | Missing |
 | Cast | bin: "Casts your current tab to an external screen." | Cast | Has |
 | Toggle Sidebar | bin: "Shows or hides your Sidebar…" | Auto-Hide Tabs (keywords "toggle sidebar") | Has |
-| Toggle Toolbar | bin: "Shows or hides the toolbar…" | — | Missing in the bar. `toggleAddressBar` is in the View menu only. |
+| Toggle Toolbar | bin: "Shows or hides the toolbar…" | Show Address Bar in Sidebar | Partial: the command moves the address bar. It does not hide the toolbar. |
 | Mute / Unmute Tab | bin: "Context menu action to mute the selected tab" | Mute Tab, Mute Site | Has |
 | Settings | bin: "Opens Arc preferences…" | Settings | Has |
 | Edit Keyboard Shortcuts | bin: "Edit Keyboard Shortcuts", "edit keyboard shortcuts" | Keyboard Shortcuts | Has |
