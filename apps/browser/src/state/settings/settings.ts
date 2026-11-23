@@ -3,7 +3,6 @@ import {
   validateEngine, validSearchTemplate, isProviderEntryList,
   type CustomSearchEngine, type EngineInput, type ExtensionSearchEngine, type SearchEngine, type ProviderEntry,
 } from "@ardia/core";
-import { ARC_SETTING_SPECS } from "./arcSettings";
 import type { StateCreator } from "zustand";
 import { fromLegacyUrl } from "../../lib/legacy";
 import type { BrowserState } from "../browser/store";
@@ -20,7 +19,7 @@ import { PRESS_MOTIONS } from "../../lib/pressMotion";
 import { noteAutoHideTabsChosen } from "../telemetry/autoHideTabsChoices";
 import { READER_FONTS, READER_SIZE_NAMES } from "../reader/tokens";
 import { noteMinimalismToggled } from "../telemetry/minimalismCounts";
-import { checkedSettingsPatch, keptSettingsPatch } from "./settingsPatch";
+import { ARC_SETTING_SPECS, checkedSettingsPatch, keptSettingsPatch } from "./settingsPatch";
 
 export const DEFAULT_PROFILE_ID = "default";
 
@@ -162,8 +161,7 @@ export const SETTING_SPECS = {
   spacesFollowAppearance: flag(true),
   adaptTextToColor: flag(true, SYNCED),
   defaultProfileId: text(DEFAULT_PROFILE_ID),
-  showProfileDots: flag(true, SYNCED),
-  ...ARC_SETTING_SPECS,
+  showProfileDots: flag(true, SYNCED), ...ARC_SETTING_SPECS,
   shortcuts: shaped<Record<string, string[]>>({}, (v) => isRecordOf(v, isStringList), recordOf(STRING_LIST), SYNCED),
   mouseShortcuts: shaped<Record<string, string[]>>({}, (v) => isRecordOf(v, isStringList), recordOf(STRING_LIST), SYNCED),
   openLinksInLittleArdia: flag(true),

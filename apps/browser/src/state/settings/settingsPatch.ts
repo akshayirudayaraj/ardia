@@ -11,3 +11,5 @@ export function checkedSettingsPatch<P extends object>(patch: P, specs: Specs): 
 }
 
 export const keptSettingsPatch = <P extends object>(patch: P, specs: Specs): P => checkedSettingsPatch(patch, specs).patch;
+
+export { ARC_SETTING_SPECS } from "./arcSettings";
