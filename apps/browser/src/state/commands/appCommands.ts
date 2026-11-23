@@ -1,6 +1,12 @@
 import { openTaskManager } from "../../platform/performance";
 import { copyText } from "../../platform/clipboard";
 import { startCapture } from "../pages/capture";
+import { captureFullPage } from "../pages/captureFull";
+import { openInternalPage } from "../pages/urls";
+import { newNote } from "../notes/actions";
+import { newEasel } from "../easels/actions";
+import { activeTab, resolveWindowId } from "../browser/model";
+import { splitOf, splitTabIdsOf } from "../splits/splits";
 import { engineInfo, systemInfo, updaterState } from "../../platform/app";
 import { redoOnboarding } from "../onboarding/onboarding";
 import { openVideoTour, startToolTour } from "../onboarding/tour";
@@ -17,6 +23,15 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   reportProblem: (windowId) => reportProblem(windowId),
   copyDiagnostics: () => void diagnostics().then(copyText),
   capturePage: (windowId) => startCapture(windowId),
+  openLibrary: (windowId) => openInternalPage("library", windowId),
+  viewArchive: (windowId) => openInternalPage("archive", windowId),
+  newNote: (windowId) => openInternalPage("notes", windowId, { query: newNote().id }),
+  newEasel: (windowId) => openInternalPage("easels", windowId, { query: newEasel().id }),
+  captureFullPage: (windowId) => void captureFullPage(windowId),
+  focusPane1: (windowId) => focusPaneAt(windowId, 0),
+  focusPane2: (windowId) => focusPaneAt(windowId, 1),
+  focusPane3: (windowId) => focusPaneAt(windowId, 2),
+  focusPane4: (windowId) => focusPaneAt(windowId, 3),
   copyLastFreeze: () => void copyText(lastFreezeText(localFreezes())),
   showOnboarding: (windowId) => void redoOnboarding(windowId),
   toolTour: (windowId) => void startToolTour(windowId),
@@ -25,6 +40,14 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   taskManager: () => void openTaskManager().catch(() => {}),
   clearRecentlyClosed: (windowId) => useBrowser.getState().clearRecentlyClosed(windowId),
 };
+
+function focusPaneAt(windowId: string | null, index: number) {
+  const s = useBrowser.getState();
+  const id = resolveWindowId(s, windowId);
+  const tab = id ? activeTab(s, id) : undefined;
+  const pane = tab ? splitTabIdsOf(splitOf(s, tab.id))?.[index] : undefined;
+  if (pane) s.activate(pane);
+}
 
 export function reportProblem(windowId?: string | null, source: "menu" | "check_in" = "menu") {
   const s = useBrowser.getState();

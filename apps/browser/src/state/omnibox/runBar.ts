@@ -2,7 +2,7 @@ import { tabTitle } from "../browser/model";
 import type { Suggestion } from "@ardia/core";
 import { showMenu, type MenuItem } from "../../platform/menus";
 import type { BrowserCommand } from "../../platform/commands";
-import { moveTabToProfile, moveTabsToProfile } from "../browser/actions";
+import { focus, moveTabToProfile, moveTabsToProfile } from "../browser/actions";
 import { runCommand } from "../commands/commands";
 import { useBrowser } from "../browser/store";
 import { splitOf, splitTabIds, type SplitSide } from "../splits/splits";
@@ -114,6 +114,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     copyText(spacesMarkdown(s));
     showToast(windowId, "Copied Spaces and Tabs", "Paste the Markdown where you want to keep it.", { icon: "doc.on.clipboard" });
   },
+  "little:show": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => focus(w.id)),
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "tab:volume": pickTabVolume,
   "arc:layout": ({ s, windowId }) => {

@@ -183,6 +183,13 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "little:show",
+    title: "Show Little Windows",
+    icon: "macwindow.on.rectangle",
+    keywords: ["show little arc windows", "little arc", "bring little windows forward"],
+    shows: (c) => Object.values(c.s.windows).some((w) => w.kind === "small"),
+  },
+  {
     id: "little:close",
     title: "Close Little Windows",
     icon: "xmark.rectangle",

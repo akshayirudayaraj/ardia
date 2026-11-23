@@ -26,6 +26,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Portrait switch in the Capture bar puts the picture on a background in the profile color.
 - The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
 - Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
+- Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
@@ -100,7 +101,7 @@ These settings give Arc's layout. Use Arc Layout in the command bar sets them to
 | Window buttons are in the sidebar | from memory | Has | parity §1. |
 | Move the window from the empty sidebar and the page margins | bin: "Allow window dragging from the top of webpages" | Partial: Ardia moves the window from the sidebar, the margins and the top strip. It has no switch for a drag from the top of a web page. | parity §1. |
 | Back, forward and reload buttons in the sidebar header | from memory | Has | With `addressBar: "sidebar"`. |
-| Reload button menu: Force refresh, Clear Cookies and Refresh | bin: "Force refresh page", "Clear Cookies and Refresh" | Partial: Clear Cookies and Refresh is a command in the bar. The reload button menu does not have it. | The command asks before it clears the data. |
+| Reload button menu: Force refresh, Clear Cookies and Refresh | bin: "Force refresh page", "Clear Cookies and Refresh" | Has | The reload button menu has Clear Cookies and Site Data. The bar has Clear Cookies and Refresh. |
 | Favorites grid at the top (Top Apps) | bundle: `ARC_AppTray`; bin: "Drag to add Favorites" | Has | Ardia name: Top Apps. |
 | Favorites rows become larger tiles when the sidebar is wide | from memory | Has behind a setting: `balancedTopApps` | parity §2. |
 | Favorites stay the same in all spaces of one profile | from memory | Has behind a setting: Share Top Apps (per profile) | parity §5. The profiles must share data. |
@@ -166,7 +167,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Edit the pinned URL | bin: "Edit the pinned URL" | Has | Edit Pinned Page… |
 | ⌘W on a pinned tab closes the page and keeps the pin | bin: "Close and Keep Pinned" | Has | parity §2. |
 | Close a pin that is not loaded removes it | bin: "Archive this tab" | Has | With an Undo notice. |
-| Pin or unpin with ⌘D | bin: "Adds or removes the current tab from the pinned section of your Sidebar." | Partial: the Ardia key is ⌥⇧⌘D. ⌘D adds a bookmark. | You can assign ⌘D in Settings › Shortcuts. |
+| Pin or unpin with ⌘D | bin: "Adds or removes the current tab from the pinned section of your Sidebar." | Has behind a setting: Use Arc Layout | Use Arc Layout gives ⌘D to Move to Pinned. |
 | Add to and remove from Favorites | bin: "Move to Top Apps", "Remove from Top Apps" | Has | `togglePin`. |
 | Folders in the pinned section, with folders in folders | bin: "Create New Folder", "New Folder with " | Has | Ardia name: pinned groups. |
 | New Folder from Selection | bin: "New Folder from Selection" | Has | New Group with N Tabs (⌃⌘N). |
@@ -237,7 +238,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Horizontal and vertical layout, convert between them | bin: "Convert to Horizontal Split View", "Add Bottom Split" | Has | |
 | Close a pane | bin: "Closes the Split View page that" | Has | |
 | Separate a page from the split, Separate All Tabs | bin: "Separate Page from Split View.", "Separate All Tabs" | Has | |
-| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Partial: Focus Split View Pane 1 to 4 are commands in the bar. They have no keys. | |
+| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Partial: Focus Split View Pane 1 to 4 are commands. You can give them keys in Settings › Shortcuts. They have no default keys. | |
 | Focus next and previous pane | bin: "Jumps to the next Split View page in your current window." | Has | ⌃⇧] and ⌃⇧[. |
 | Open a link in a split (context menu, modifier click) | bin: "Open in Split View" | Has | ⌥⇧-click. |
 | One sidebar row for one split | bin: "Split View Context Menu" | Has | |
@@ -257,7 +258,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Little Arc shortcut from other apps | bin: "Open Little Arc when I press " | Has behind a setting: `littleArdiaShortcutFromAnyApp` | |
 | Open Little Arc when you click a link with a modifier | bin: "Open Little Arc when clicking on links with " | Partial: Ardia sends new-tab links to Little Ardia with `newTabLinksOpenIn: "littleArdia"`. It has no modifier key for this. | |
 | Archive Little Arcs after a time | bin: "Archive Little Arcs after:" | Missing | A closed Little Ardia page stays in History only. |
-| Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Partial: Close Little Windows is a command in the bar. There is no Show command. | |
+| Show Little Arc Windows, Close Little Arc Windows (Dock menu) | bin: "Makes all Little Arc windows visible", "Closes all open Little Arc windows" | Has | Show Little Windows and Close Little Windows are commands in the bar. They are not in the Dock menu. |
 | Air Traffic Control: rules that send links to a space | bin: "Air Traffic Control", "Choose where links open inside Arc." | Has | Settings › Air Traffic Control. Not synced. |
 | Peek: a link from a pinned tab or a Favorite to a different site opens in a card | bin: "Open a Peek window when clicking on links to other sites" | Has | `peekLinksToOtherSites`. |
 | Peek with ⇧-click | bin: "Open a Peek window when clicking on links with Shift held" | Has | `peekModifier`. |
@@ -411,7 +412,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 |---|---|---|---|
 | Import Arc data into Ardia (spaces, pins, folders, themes, splits, Air Traffic Control, archive) | — | Has | parity §20. Import before 2026-12-22 to be safe. |
 | Import Arc Boosts, Easels and Notes | — | Partial: Import Arc Captures in the bar copies the capture pictures of Arc to `~/Pictures/Arc Captures` and lists them in the Media section. | There is no import for Arc Boosts, Easels or Notes. |
-| Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Partial: Ardia has `ardia://` pages for history, bookmarks, downloads and extensions. | |
+| Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Partial: Ardia has `ardia://` pages for history, bookmarks, downloads, the Library, the Archive, Boosts, Notes and Easels. | There is no `ardia://settings` page. Settings is a window. |
 | Location and notification permission help | bin: "Arc Needs Location Permission" | Has | |
 | "Tab moved! Click to go there." notice | bin: same string | Unknown | Ardia has notices for many moves. We did not find this one. |
 | Undo for sidebar changes (move, rename, delete a space, theme) | bin: "Undo moving a space", "Undo updating a space's theme" | Partial: Ardia has Undo notices for close, clear, tidy and remove a pin. It has no general ⌘Z for sidebar changes. | |

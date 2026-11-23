@@ -98,6 +98,15 @@ enum CommandTable {
     case keyboardShortcuts
     case copyDiagnostics
     case capturePage
+    case openLibrary
+    case viewArchive
+    case newNote
+    case newEasel
+    case captureFullPage
+    case focusPane1
+    case focusPane2
+    case focusPane3
+    case focusPane4
     case copyLastFreeze
     case toolTour
     case videoTour
@@ -225,6 +234,15 @@ enum CommandTable {
     "keyboardShortcuts": "Keyboard Shortcuts",
     "copyDiagnostics": "Copy Diagnostics",
     "capturePage": "Capture",
+    "openLibrary": "Library",
+    "viewArchive": "Archive",
+    "newNote": "New Note",
+    "newEasel": "New Easel",
+    "captureFullPage": "Capture Full Page",
+    "focusPane1": "Focus Split View Pane 1",
+    "focusPane2": "Focus Split View Pane 2",
+    "focusPane3": "Focus Split View Pane 3",
+    "focusPane4": "Focus Split View Pane 4",
     "copyLastFreeze": "Copy Last Freeze",
     "toolTour": "Tool Tour",
     "videoTour": "Video Tour",
