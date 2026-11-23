@@ -134,6 +134,8 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "notes:beside": ({ windowId, tab }) => void openSplitPane(windowId, { url: `ardia://notes?q=${newNote().id}`, anchorTabId: tab.id, side: "right" }),
   "notes:view": ({ windowId }) => openInternalPage("notes", windowId),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),
+  "spaces:manage": ({ windowId }) => openInternalPage("library", windowId, { query: "spaces" }),
+  "spaces:themeColor": ({ tab }) => openSettings("profiles", tab.profileId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),

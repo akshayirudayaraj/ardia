@@ -441,9 +441,9 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | New Little Arc Window | bin: "Open Little Arc window for quick searches." | New Little Ardia Window | Has |
 | New Space | bin: "Creates a new Space " | New Profile | Has |
 | Go to space "name" | bin: "Title for an action that goes to a target space" | Switch to "profile" | Has |
-| Search Spaces | bin: "Search Spaces" | — | Missing |
-| Manage Spaces | bin: "Manage Spaces" | Edit Profiles… | Partial: it opens Settings. |
-| Edit Theme Color | bin: "Edit Theme Color" | — | Missing |
+| Search Spaces | bin: "Search Spaces" | Manage Spaces | Partial: the words "search spaces" find Manage Spaces. The Library has no search field for spaces. |
+| Manage Spaces | bin: "Manage Spaces" | Manage Spaces | Has: it opens the Spaces section of the Library. |
+| Edit Theme Color | bin: "Edit Theme Color" | Edit Theme Color | Has: it opens Settings › Profiles, which has the theme color. |
 | Create New Folder | bin: "Create New Folder" | New Group with Tab | Has |
 | Expand All Folders / Collapse All Folders | bin: both strings | Expand All Folders, Collapse All Folders | Has |
 | Clean up Folders / Close All Folders / Reveal All Folders | bin: all three strings | — | Missing |

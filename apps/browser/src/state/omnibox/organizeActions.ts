@@ -287,6 +287,8 @@ const DEFS = organizeDefs([
     keywords: ["library", "open library", "spaces", "manage spaces", "space manager"],
     shows: () => true,
   },
+  { id: "spaces:manage", title: "Manage Spaces", icon: "square.stack.3d.up", keywords: ["space manager", "search spaces", "rearrange spaces"], shows: () => true },
+  { id: "spaces:themeColor", title: "Edit Theme Color", icon: "paintpalette", keywords: ["theme", "space color", "profile color"], shows: () => true },
   {
     id: "archive:view",
     title: "View Archive",
