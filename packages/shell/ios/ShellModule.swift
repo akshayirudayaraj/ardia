@@ -146,7 +146,7 @@ public class ShellModule: Module {
       }
       return file.path
     }.runOnQueue(.main)
-    AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool, crop: [Double]) -> String? in
+    AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool, crop: [Double], portrait: String) -> String? in
       let encoded = dataURL.hasPrefix("data:") ? dataURL.firstIndex(of: ",").map { String(dataURL[dataURL.index(after: $0)...]) } : dataURL
       guard let encoded, let raw = Data(base64Encoded: encoded), let whole = NSBitmapImageRep(data: raw) else { return nil }
       var bitmap = whole
@@ -154,6 +154,32 @@ public class ShellModule: Module {
         let w = Double(image.width), h = Double(image.height)
         let rect = CGRect(x: crop[0] * w, y: crop[1] * h, width: crop[2] * w, height: crop[3] * h).integral
         if let part = image.cropping(to: rect) { bitmap = NSBitmapImageRep(cgImage: part) }
+      }
+      if !portrait.isEmpty, let shot = bitmap.cgImage {
+        let w = shot.width, h = shot.height
+        let margin = max(48, min(w, h) / 10)
+        let radius = CGFloat(max(12, min(w, h) / 40))
+        let hex = UInt32(portrait.dropFirst(), radix: 16) ?? 0x8855CC
+        let accent = CGColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        let space = CGColorSpaceCreateDeviceRGB()
+        if let context = CGContext(data: nil, width: w + 2 * margin, height: h + 2 * margin, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let soft = accent.copy(alpha: 0.55),
+          let gradient = CGGradient(colorsSpace: space, colors: [accent, soft, CGColor(red: 1, green: 1, blue: 1, alpha: 1)] as CFArray, locations: [0, 0.6, 1])
+        {
+          context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: CGFloat(h + 2 * margin)), end: CGPoint(x: CGFloat(w + 2 * margin), y: 0), options: [])
+          let frame = CGRect(x: margin, y: margin, width: w, height: h)
+          let card = CGPath(roundedRect: frame, cornerWidth: radius, cornerHeight: radius, transform: nil)
+          context.saveGState()
+          context.setShadow(offset: CGSize(width: 0, height: -CGFloat(margin) / 6), blur: CGFloat(margin) / 2, color: CGColor(red: 0, green: 0, blue: 0, alpha: 0.35))
+          context.addPath(card)
+          context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+          context.fillPath()
+          context.restoreGState()
+          context.addPath(card)
+          context.clip()
+          context.draw(shot, in: frame)
+          if let framed = context.makeImage() { bitmap = NSBitmapImageRep(cgImage: framed) }
+        }
       }
       guard let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
         let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first

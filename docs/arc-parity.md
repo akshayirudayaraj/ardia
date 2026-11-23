@@ -23,6 +23,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Easels: `ardia://easels` keeps boards of text cards and captures.
 - Use Arc Layout in the command bar sets the Arc settings and the ⌘D shortcut in one step. Settings › Profiles has switches for the space header and the footer buttons.
 - Capture Full Page takes the full length of a page.
+- The Portrait switch in the Capture bar puts the picture on a background in the profile color.
 - The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
 - Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
@@ -316,7 +317,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has plain text notes with a search field. The notes are not rich text and do not open beside a page. | New Note and View Notes are in the bar. The plus menu has New Note. |
 | Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to Downloads, the clipboard and the Media section. |
 | Capture the full page | bin: "Capture Full Page" | Has | Capture Full Page in the bar, or Full Page in the Capture bar. The app scrolls the page, takes each screen and joins the pictures. The maximum is 40 screens. |
-| Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Missing | |
+| Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Partial: the Portrait switch in the Capture bar puts the picture on a background in the profile color, with round corners and a shadow. | You cannot use the desktop wallpaper as the background. |
 | Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |
 
 ## 10. Site Control Center & page tools
@@ -453,7 +454,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | View Easels & Notes | bin: same string | — | Missing |
 | New Easel | bin: "Creates a new Easel " | — | Missing |
 | New Note | bin: "Action to open new Arc Note" | — | Missing |
-| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | Capture, Capture Full Page | Partial: no Portrait Mode. |
+| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | Capture, Capture Full Page | Partial: Portrait Mode is a switch in the Capture bar, not a command. |
 | Add Split View / New Vertical Split View | bin: "Add Vertical Split View" | Split View Side by Side, Add Tab to Split View… | Has |
 | Add Bottom Split / New Bottom Split | bin: both strings | Split View Stacked | Has |
 | Convert to Horizontal / Vertical Split View | bin: both strings | split:convert, Flip Split View | Has |

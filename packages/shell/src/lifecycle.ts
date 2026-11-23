@@ -63,5 +63,5 @@ export type ShellNative = {
   readText(): Promise<string>;
   importArcCaptures?(arcFolder: string, destination: string): Promise<{ path: string; title: string; url: string; at: number }[]>;
   saveStitchedCapture?(tiles: readonly string[], offsets: readonly number[], name: string, copy: boolean): Promise<string | null>;
-  saveCapture?(dataURL: string, name: string, copy: boolean, crop: readonly number[]): Promise<string | null>;
+  saveCapture?(dataURL: string, name: string, copy: boolean, crop: readonly number[], portrait: string): Promise<string | null>;
 };
