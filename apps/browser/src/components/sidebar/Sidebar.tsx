@@ -1,4 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useSettings } from "../../state/browser/hooks";
+import { FooterButtons } from "./FooterButtons";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { ClipView, ContextMenuArea, space, WindowDragRegion } from "../ui";
 import { useTheme } from "../ui/theme";
@@ -63,7 +65,8 @@ export function Sidebar({ width }: { width: number }) {
   const dotsWanted = useProfileDotsShown();
   const dots = dotsWanted && profileShown;
   const footerDownloads = useDownloadsInSidebarFooter() && hasDownloads;
-  const band = dots || footerDownloads ? PROFILE_DOTS_HEIGHT : 0;
+  const footerButtons = useSettings((s) => s.sidebarFooterButtons) && profileShown;
+  const band = dots || footerDownloads || footerButtons ? PROFILE_DOTS_HEIGHT : 0;
   const fieldBand = field === "bottom" ? bottomFieldBand() : 0;
   const footer = band + fieldBand;
   const pinnedShown = useSidebarPart("pinned");
@@ -132,6 +135,7 @@ export function Sidebar({ width }: { width: number }) {
                   <ContextMenuArea style={StyleSheet.absoluteFill} onContextMenu={() => void openSidebarMenu(windowId)} />
                   {field === "bottom" ? <SidebarAddressRow width={width} top={SIDEBAR_FIELD_BOTTOM.above} /> : null}
                   {dots ? <View style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}><ProfileDots windowId={windowId} width={width} besideDownloads={footerDownloads} /></View> : null}
+                  {footerButtons ? <FooterButtons windowId={windowId} afterDownloads={footerDownloads} /> : null}
                   {footerDownloads ? (
                     <View style={{ position: "absolute", left: SIDEBAR_FOOTER_DOWNLOADS.left, bottom: SIDEBAR_FOOTER_DOWNLOADS.bottom }}>
                       <DownloadsButton windowId={windowId} />
