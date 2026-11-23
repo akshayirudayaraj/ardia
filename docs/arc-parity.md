@@ -26,6 +26,9 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Portrait switch in the Capture bar puts the picture on a background in the profile color.
 - The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
 - Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
+- A notice shows when a second ad blocker is on. The setting `soundEffects` plays a sound when a Capture is saved.
+- Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
+- `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
@@ -201,7 +204,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Tab badges for unread items | bin: `HomeBadging`, "WhatsAppBadgeRed" | Has behind a setting: `showUnreadCounts` | Off by default. |
 | Hover card on a tab (title and URL) | bin: "Arc.HoverHint" | Has | `showTabHoverMenu`. |
 | Hover previews for Gmail, Calendar, Notion, Figma, Linear, GitHub, Outlook | bin: "Previews Settings", "Recent pages on Linear, Notion, and Figma", "Sign in to your Email to see messages at a glance." | Partial: Ardia has the calendar preview and live folders. It has no mail, Notion, Figma or Linear preview on a pinned tab. | parity §11. |
-| Sign-in code from Gmail is copied automatically | bin: "Auth code for %@ copied to clipboard" | Missing | |
+| Sign-in code from Gmail is copied automatically | bin: "Auth code for %@ copied to clipboard" | Partial: a plugin can offer a verification code in a prompt on the page. Ardia does not read Gmail. | Arc got the code through its Gmail connection. |
 | Next-meeting countdown and Join button on the calendar tab | bin: "Show Time to Next Meeting", "Open meeting link for your next event." | Has | parity §11. |
 | Haptic feedback on reorder | bin: "Haptic feedback when reordering tabs" | Has | `tabReorderHaptics`. |
 | Tidy button for unpinned tabs | bin: "Button Title; Tidy unpinned tabs in this space" | Has behind a setting: `tidyTabs` | Rule-based. Arc uses AI. |
