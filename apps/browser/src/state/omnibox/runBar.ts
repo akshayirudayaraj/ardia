@@ -22,7 +22,8 @@ import { webviews } from "../../platform/webviews";
 import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
-import { openSettings } from "../settings/settingsWindows";
+import { openSettings, SETTINGS_DETAIL } from "../settings/settingsWindows";
+import { copyLinkToSelection } from "../site/selection";
 import { isOrganizeId, shownOrganizeContext, sideBySide, movedPins, spaceTabIds, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
 import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
 import { openInternalPage } from "../pages/urls";
@@ -138,6 +139,9 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "pins:replace": ({ tab }) => store().setPinnedUrl(tab.id),
   "meeting:joinNext": ({ windowId }) => joinNextMeeting(windowId),
   "capture:portrait": ({ windowId }) => void capturePage(windowId, null, true),
+  "settings:passwords": ({ tab }) => openSettings("profiles", tab.profileId, SETTINGS_DETAIL.passwords),
+  "settings:airTraffic": () => openSettings("automations"),
+  "page:copyQuote": ({ tab }) => void copyLinkToSelection(tab.id),
   "spaces:manage": ({ windowId }) => openInternalPage("library", windowId, { query: "spaces" }),
   "spaces:themeColor": ({ tab }) => openSettings("profiles", tab.profileId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),

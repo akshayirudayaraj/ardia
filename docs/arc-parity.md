@@ -471,7 +471,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Close Split View Pane / Separate from Split View | bin: "Remove Tab from Split View" | Remove from Split View, Exit Split View | Has |
 | Copy URL | bin: "Copied Current URL" | Copy URL | Has |
 | Copy URL as Markdown | bin: "Copy URL as Markdown" | Copy URL as Markdown | Has |
-| Copy Current URL as Quote | bin: same string | — | Missing in the bar. ⇧⌘C with a selection does it. |
+| Copy Current URL as Quote | bin: same string | Copy Current URL as Quote | Has: it copies a link to the text that you selected. |
 | Share | bin: "Share the URL of the current page." | Share | Has |
 | Refresh / Force Refresh | bin: "Refreshes the page and clears any local caching." | Reload Page / Force Reload Page | Has |
 | Clear Cookies and Refresh | bin: same string | Clear Cookies and Refresh | Has |
@@ -488,9 +488,9 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Mute / Unmute Tab | bin: "Context menu action to mute the selected tab" | Mute Tab, Mute Site | Has |
 | Settings | bin: "Opens Arc preferences…" | Settings | Has |
 | Edit Keyboard Shortcuts | bin: "Edit Keyboard Shortcuts", "edit keyboard shortcuts" | Keyboard Shortcuts | Has |
-| Air Traffic Control | bin: "Action to open Air Traffic Control routes." | — | Missing in the bar. It is a Settings pane. |
-| Link Preferences | bin: "link preferences" | — | Missing in the bar. |
-| Manage Passwords | bin: "Action to manage passwords" | — | Missing in the bar. |
+| Air Traffic Control | bin: "Action to open Air Traffic Control routes." | Air Traffic Control | Has: it opens Settings › Automations. |
+| Link Preferences | bin: "link preferences" | Air Traffic Control | Has: the words "link preferences" find it. |
+| Manage Passwords | bin: "Action to manage passwords" | Manage Passwords | Has: it opens the passwords of the profile in Settings. |
 | Manage Extensions / Add Extension | bin: "Opens extensions management website." | Manage Extensions / Add Extension | Has |
 | Manage Boosts | bin: "Manage Boosts" | Manage Boosts | Has |
 | Arc Max settings | bin: "arc max settings" | — | Missing |
