@@ -22,6 +22,7 @@ final class ScriptTab: NSObject {
   @objc var title: String { info?.title ?? "" }
   @objc var loading: Bool { info?.loading ?? false }
   @objc var isPinned: Bool { info?.pinned ?? false }
+  @objc var location: String { info?.location ?? "unpinned" }
   @objc var isFocused: Bool {
     found?.window.activeTabId == uniqueID
   }
@@ -37,6 +38,14 @@ final class ScriptTab: NSObject {
 
   @objc func handleReloadScriptCommand(_ command: NSScriptCommand) -> Any? {
     ShellScripting.perform(["command": "reload", "tabId": uniqueID])
+  }
+
+  @objc func handleStopScriptCommand(_ command: NSScriptCommand) -> Any? {
+    ShellScripting.perform(["command": "stop", "tabId": uniqueID])
+  }
+
+  @objc func handleSelectScriptCommand(_ command: NSScriptCommand) -> Any? {
+    ShellScripting.perform(["command": "focusTab", "tabId": uniqueID])
   }
 
   @objc func handleGoBackScriptCommand(_ command: NSScriptCommand) -> Any? {

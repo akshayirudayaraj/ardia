@@ -43,7 +43,8 @@ export function scriptState(s: BrowserState): ScriptState {
             title: t.customTitle || t.title,
             url: t.url,
             loading: shownLiveOf(s, tabId).isLoading,
-            pinned: !!t.pin };
+            pinned: !!t.pin,
+            location: t.pin ? (t.pin.as === "tile" ? "topApp" : "pinned") : "unpinned" };
         }) };
     }),
     profiles: s.profileOrder.map((id) => ({ id, name: s.profiles[id]!.name })) };
@@ -164,6 +165,9 @@ async function runScriptCommand(request: Exclude<ScriptCommand, { command: "read
       if (tab.url) s.navigate(tab.id, tab.url);
       return;
     }
+    case "stop":
+      tabOf(request.tabId);
+      return void webviews.get(request.tabId)?.stopLoading();
     case "back":
       tabOf(request.tabId);
       return void (await loaded(request.tabId).goBack());

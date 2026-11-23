@@ -377,7 +377,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Onboarding | bundle: `ARC_WelcomeToArcFeature` | Has | With an Arc preset. |
 | Shortcut lessons ("Learn the Essential Shortcuts") | bin: "Essential Keyboard Shortcuts" | Partial: Ardia has a Tool Tour and a Keyboard Shortcuts page. | |
 | Help & Resources, Contact the Team | bin: "Help & Resources", "Contact the Team" | Has | Help & Resources in the bar opens ardia.dev. Report a Problem opens a GitHub issue. |
-| AppleScript: windows, tabs, spaces, `execute`, `focus`, `select` | sdef | Partial: Ardia has `profile` where Arc has `space`. It has `focus`. It has no `select` and no `stop` command, and no tab `location` property (pinned, unpinned, topApp). | `Ardia.sdef`. Arc scripts need a change of `space` to `profile`. |
+| AppleScript: windows, tabs, spaces, `execute`, `focus`, `select` | sdef | Partial: Ardia has `profile` where Arc has `space`. It has `focus`, `select`, `stop` and the tab property `location` (topApp, pinned, unpinned). | `Ardia.sdef`. Arc scripts need a change of `space` to `profile`. |
 | Raycast extension | from memory | Has | `extras/raycast-ardia`. |
 
 ## 12. Arc Max / AI

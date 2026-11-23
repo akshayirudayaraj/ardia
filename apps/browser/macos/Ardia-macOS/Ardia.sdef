@@ -113,6 +113,9 @@
       <property name="isPinned" code="DiPi" type="boolean" access="r" description="Whether the tab is pinned.">
         <cocoa key="isPinned"/>
       </property>
+      <property name="location" code="DiLo" type="text" access="r" description="Where the tab is in the sidebar: topApp, pinned or unpinned.">
+        <cocoa key="location"/>
+      </property>
       <property name="isFocused" code="DiFo" type="boolean" access="r" description="Whether the tab is its window's selected tab.">
         <cocoa key="isFocused"/>
       </property>
@@ -121,6 +124,12 @@
       </responds-to>
       <responds-to command="reload">
         <cocoa method="handleReloadScriptCommand:"/>
+      </responds-to>
+      <responds-to command="stop">
+        <cocoa method="handleStopScriptCommand:"/>
+      </responds-to>
+      <responds-to command="select">
+        <cocoa method="handleSelectScriptCommand:"/>
       </responds-to>
       <responds-to command="go back">
         <cocoa method="handleGoBackScriptCommand:"/>
@@ -157,6 +166,14 @@
 
     <command name="reload" code="CrSuRlod" description="Reload a tab.">
       <direct-parameter type="specifier" description="The tab to reload."/>
+    </command>
+
+    <command name="stop" code="CrSuStop" description="Stop the load of a tab.">
+      <direct-parameter type="specifier" description="The tab."/>
+    </command>
+
+    <command name="select" code="DiaTabSl" description="Select a tab and bring its window forward.">
+      <direct-parameter type="specifier" description="The tab."/>
     </command>
 
     <command name="go back" code="CrSuBack" description="Go back in a tab's history.">
