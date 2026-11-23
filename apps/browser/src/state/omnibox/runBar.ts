@@ -78,6 +78,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     if (found) toggleBoost(found.host);
   },
   "boost:manage": ({ windowId }) => openInternalPage("boosts", windowId),
+  "library:view": ({ windowId }) => openInternalPage("library", windowId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),

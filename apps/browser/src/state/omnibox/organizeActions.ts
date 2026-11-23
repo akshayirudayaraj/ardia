@@ -165,6 +165,13 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "library:view",
+    title: "View Library",
+    icon: "books.vertical",
+    keywords: ["library", "open library", "spaces", "manage spaces", "space manager"],
+    shows: () => true,
+  },
+  {
     id: "archive:view",
     title: "View Archive",
     icon: "archivebox",

@@ -10,6 +10,7 @@ import { BookmarksPage } from "./BookmarksPage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
 import { HistoryPage } from "./HistoryPage";
+import { LibraryPage } from "./LibraryPage";
 import { INTERNAL_PAGES, internalPageOf, internalQuery, pluginPageOf, tabDestination } from "../../state/pages/urls";
 import { usePluginPageSpec } from "../../state/plugins/hooks";
 import { PluginPage } from "../plugins/PluginPage";
@@ -39,6 +40,7 @@ export function InternalPage({ contentAreaOf: tabId }: { contentAreaOf: string }
       {page === "bookmarks" && <BookmarksPage key={bookmarkProfile} tabId={tabId} profileId={bookmarkProfile} />}
       {page === "downloads" && <DownloadsPage tabId={tabId} />}
       {page === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
+      {page === "library" && <LibraryPage tabId={tabId} profileId={profileId} section={internalQuery(url)} />}
       {page === "boosts" && <BoostsPage tabId={tabId} site={internalQuery(url)} />}
     </View>
   );

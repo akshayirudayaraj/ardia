@@ -28,4 +28,4 @@ export async function openPlusMenu(windowId: string) {
   runCommand({ command: item.id as Parameters<typeof runCommand>[0]["command"], arg: null, windowId });
 }
 
-export const openLibrary = (windowId: string) => openInternalPage("archive", windowId);
+export const openLibrary = (windowId: string) => openInternalPage("library", windowId);

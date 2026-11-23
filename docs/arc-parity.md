@@ -19,6 +19,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
+- The Library page (`ardia://library`) has the Archive, Downloads, Spaces and Boosts sections.
 
 We did a test of each change in a hidden instance. We also looked at window snapshots of the command bar, the Archive page and the Boosts page.
 
@@ -96,7 +97,7 @@ These settings give Arc's layout today. An "Arc mode" preset can set them togeth
 | New Tab row in the sidebar | bundle: `ARC_SidebarPlusButton` | Has | `newTabButtonPosition`. |
 | Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Has behind a setting: `sidebarFooterButtons` | The menu has New Tab, New Folder, New Split View, New Little Window, New Boost and New Space. Easels and Notes are missing. |
 | Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
-| Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Partial: the setting `sidebarFooterButtons` shows a Library button. The button opens the Archive page. | There is no Library panel with sections. |
+| Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Has behind a setting: `sidebarFooterButtons` | The button opens `ardia://library`. |
 | Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Has behind a setting: `sidebarSpaceHeader` | The header shows the name below the Top Apps. It has no icon and no show or hide command. |
 | Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Has | Reveal Current Tab in Sidebar is a command in the bar. It has no key. |
 | Sidebar banners (update is ready, sign in again) | bundle: `ARC_SidebarBanner` | Partial: Ardia has notice cards for clean-up and updates. | Not compared one by one. |
@@ -125,7 +126,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Space theme: 1 to 3 colors, intensity, noise, light or dark | bundle: `ARC_SpaceStyleEditor`, `ARC_WindowThemeUI`; bin: "Edit Theme Color", "Cycle noise texture" | Has | parity §21. The editor is in Settings and on the New Tab page, not in a popover on the sidebar. |
 | Change the order of spaces by a drag in the switcher | bin: "Drag to Reorder Space" | Has | parity §5. |
 | Delete a space | bin: "Menu item to delete a space from the sidebar" | Has | Delete a profile. This also deletes its data if no other profile shares it. |
-| Manage Spaces (Space Manager: all spaces side by side) | bin: "Opens the Space Manager, where you can rearrange your Spaces, folders, tabs, and more." | Missing | Ardia has Settings › Profiles only. |
+| Manage Spaces (Space Manager: all spaces side by side) | bin: "Opens the Space Manager, where you can rearrange your Spaces, folders, tabs, and more." | Partial: the Spaces section of the Library lists the spaces with their tab counts. You can go to a space or make a new one. | You cannot move tabs or folders between spaces there. |
 | Move a tab to a different space | bin: "Move to Today in ", " and switch there" | Has | Move Tab to Profile. The page loads again if the data is not shared. |
 | Drag a tab to a different space | from memory | Has | parity §2, 2026-11-19. |
 | Turn a space into a folder | bin: "Menu Item title to turn a space into a folder", "Space turned into folder" | Missing | |
@@ -256,7 +257,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
-| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Missing | Ardia has separate pages and menus. |
+| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Spaces and Boosts. It is a page, not a panel. It has no Media, Easels or Notes. | View Library in the bar opens it. |
 | Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
 | Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Missing | |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |

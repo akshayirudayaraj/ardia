@@ -60,3 +60,18 @@ export const useProfileDataStats = (profileId: string): string => {
     return `${history} · ${plural(bookmarks, "bookmark")}`;
   });
 };
+
+export type SpaceSummary = { id: string; name: string; tabs: number; pinned: number };
+
+export const spaceSummaries = (s: Pick<ReturnType<typeof useBrowser.getState>, "profileOrder" | "profiles" | "tabs">): SpaceSummary[] =>
+  s.profileOrder.map((id) => {
+    const tabs = Object.values(s.tabs).filter((t) => t.profileId === id && !!t.url);
+    return { id, name: s.profiles[id]?.name ?? "", tabs: tabs.filter((t) => !t.pin).length, pinned: tabs.filter((t) => !!t.pin).length };
+  });
+
+export const useSpaceSummaries = (): SpaceSummary[] => {
+  const profileOrder = useBrowser((s) => s.profileOrder);
+  const profiles = useBrowser((s) => s.profiles);
+  const tabs = useBrowser((s) => s.tabs);
+  return spaceSummaries({ profileOrder, profiles, tabs });
+};
