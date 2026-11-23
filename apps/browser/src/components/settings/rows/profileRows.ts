@@ -33,6 +33,18 @@ export const profileRows = {
           description: "A dot for each profile, or its icon if you gave it one.",
           keywords: ["dots", "pager", "profile switcher", "page dots", "sidebar footer", "hide", "show profile dots", "spaces", "space icons", "profile dots", "switcher", "emoji", "symbol", "arc", "show profile icons instead of dots", "profile icons", "switcher in the sidebar shows", "nothing"],
         },
+        sidebarSpaceHeader: {
+          title: "Show the profile name above the tabs",
+          explained: true,
+          description: "The name sits below the Top Apps, as the space name does in Arc.",
+          keywords: ["space header", "space name", "arc", "sidebar header", "profile name"],
+        },
+        sidebarFooterButtons: {
+          title: "Show the Library and New buttons in the sidebar",
+          explained: true,
+          description: "The Library button and a plus menu sit beside the profile switcher, as in Arc.",
+          keywords: ["library button", "plus menu", "new menu", "arc", "sidebar footer", "archive button"],
+        },
         shareTopApps: {
           title: "Share Top Apps",
           keywords: ["pinned tabs", "favorites", "essentials", "spaces", "shared"],
