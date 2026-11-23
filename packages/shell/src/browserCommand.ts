@@ -95,6 +95,7 @@ export type BrowserCommand =
   | "keyboardShortcuts"
   | "copyDiagnostics"
   | "capturePage"
+  | "askChatGPT"
   | "openLibrary"
   | "viewArchive"
   | "newNote"

@@ -152,6 +152,7 @@ export const COMMANDS = {
   keyboardShortcuts: { title: "Keyboard Shortcuts", symbol: "keyboard" },
   copyDiagnostics: { title: "Copy Diagnostics", ...appWide },
   capturePage: { title: "Capture", symbol: "camera.viewfinder", keys: ["⇧⌘2"], ...appWide },
+  askChatGPT: { title: "Ask ChatGPT", symbol: "bubble.left.and.text.bubble.right", keys: ["⌥⌘G"], ...appWide },
   openLibrary: { title: "Library", symbol: "books.vertical", ...appWide },
   viewArchive: { title: "Archive", symbol: "archivebox", ...appWide },
   newNote: { title: "New Note", symbol: "square.and.pencil", ...appWide },

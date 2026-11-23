@@ -27,6 +27,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
 - Turn This Space into a Folder in the command bar moves the tabs of a space into a folder in a different space.
 - A notice shows when a second ad blocker is on. The setting `soundEffects` plays a sound when a Capture is saved.
+- ⌥⌘G opens the command bar in the ChatGPT scope. Show Space Header and Hide Space Header are commands. Easels have boxes.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -227,7 +228,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Result opens in Little Arc | bin: "Open %@ in Little Arc" | Partial: Open This Page in a Little Window in the bar opens the current page in a little window. A bar result has no key that opens it there. | |
 | New document commands (Google Docs, Sheets, Notion and others) | bin: "New Document Created", "Default Document App" | Partial: Ardia has 17 `*.new` shortcuts. It has no "Default Document App" setting. | |
 | Extensions in the bar | bin: `webContentExtension:` | Has | The parity row is 🧪. |
-| ChatGPT in the bar (type "ChatGPT", then Tab) | bin: "ChatGPT in the Command Bar" | Partial: ChatGPT is a search engine with Tab-to-search. | It opens the ChatGPT site. |
+| ChatGPT in the bar (type "ChatGPT", then Tab) | bin: "ChatGPT in the Command Bar" | Has | ChatGPT is a search engine with Tab-to-search, and ⌥⌘G opens the bar in the ChatGPT scope. |
 | Ranking uses site engagement and recent tabs | bin: `siteEngagementScore`, `veryRecentTabOrDocumentBoost` | Partial: Ardia uses frecency. | Not compared in detail. |
 | Bangs (`!gh`) | — | Has | An Ardia extra. |
 
@@ -389,7 +390,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 | Tidy Tab Titles (short names for pinned tabs) | bin: "Have your tabs automatically renamed with tidier, shorter titles when you Pin them." | Missing | AI. |
 | Tidy Downloads (rename downloads) | bin: "Download renamed!", "Revert to original name" | Missing | AI. |
 | Tidy Tabs (AI groups for Today tabs) | bin: "Organize Today Tabs", `tidyTabsDescription` | Partial: Ardia makes groups by site, with rules. | `tidyTabs`. |
-| ChatGPT in the Command Bar (⌥⌘G) | bin: "Compose a ChatGPT message in the Command Bar." | Partial: ChatGPT is a search engine. There is no ⌥⌘G key. | |
+| ChatGPT in the Command Bar (⌥⌘G) | bin: "Compose a ChatGPT message in the Command Bar." | Has | ⌥⌘G opens the command bar in the ChatGPT scope. Enter opens the question on chatgpt.com. |
 | Instant Links (⇧↩ opens the top result) | bin: `instantLinksDescription`, "Caption for an Instant Open Command Bar result." | Missing | AI picks the result. |
 | Browse for Me | bundle: `ARC_AskArc`; bin: "Browse for Me" | Missing | The Ardia phone app has Browse for Me. The Mac app does not. |
 | Arc Max settings pane | bin: "Arc Max Preferences" | Missing | |
@@ -552,7 +553,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Full Screen | ⌃⌘F | 🌐F and ⌃⌘F | Has |
 | Minimize / Minimize All | ⌘M / ⌥⌘M | same | Has |
 | Exit the current context (close a Peek, exit full screen) | Esc | Esc | Has |
-| ChatGPT in the command bar | ⌥⌘G | none | Missing |
+| ChatGPT in the command bar | ⌥⌘G | ⌥⌘G | Has |
 | Open the pinned extensions picker | not recovered | none | Missing |
 | Open the next meeting link | not recovered | none | Missing |
 | Expand / Collapse all folders | not recovered | none | Missing |

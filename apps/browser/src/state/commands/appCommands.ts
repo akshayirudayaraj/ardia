@@ -7,6 +7,9 @@ import { newNote } from "../notes/actions";
 import { newEasel } from "../easels/actions";
 import { activeTab, resolveWindowId } from "../browser/model";
 import { splitOf, splitTabIdsOf } from "../splits/splits";
+import { engineHost } from "@ardia/core";
+import { searchEngines } from "../settings/settings";
+import { setPendingBarScope } from "../omnibox/pendingScope";
 import { engineInfo, systemInfo, updaterState } from "../../platform/app";
 import { redoOnboarding } from "../onboarding/onboarding";
 import { openVideoTour, startToolTour } from "../onboarding/tour";
@@ -23,6 +26,7 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   reportProblem: (windowId) => reportProblem(windowId),
   copyDiagnostics: () => void diagnostics().then(copyText),
   capturePage: (windowId) => startCapture(windowId),
+  askChatGPT: (windowId) => askChatGPT(windowId),
   openLibrary: (windowId) => openInternalPage("library", windowId),
   viewArchive: (windowId) => openInternalPage("archive", windowId),
   newNote: (windowId) => openInternalPage("notes", windowId, { query: newNote().id }),
@@ -40,6 +44,15 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   taskManager: () => void openTaskManager().catch(() => {}),
   clearRecentlyClosed: (windowId) => useBrowser.getState().clearRecentlyClosed(windowId),
 };
+
+function askChatGPT(windowId: string | null) {
+  const s = useBrowser.getState();
+  const id = resolveWindowId(s, windowId);
+  const engine = searchEngines(s.settings).find((e) => e.id === "chatgpt");
+  if (!id || !engine) return;
+  setPendingBarScope({ kind: "engine", name: engine.name, host: engineHost(engine), url: engine.url, engineId: engine.id });
+  s.openPanel(id, "", undefined, "centred");
+}
 
 function focusPaneAt(windowId: string | null, index: number) {
   const s = useBrowser.getState();

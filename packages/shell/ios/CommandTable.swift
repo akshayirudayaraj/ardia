@@ -98,6 +98,7 @@ enum CommandTable {
     case keyboardShortcuts
     case copyDiagnostics
     case capturePage
+    case askChatGPT
     case openLibrary
     case viewArchive
     case newNote
@@ -234,6 +235,7 @@ enum CommandTable {
     "keyboardShortcuts": "Keyboard Shortcuts",
     "copyDiagnostics": "Copy Diagnostics",
     "capturePage": "Capture",
+    "askChatGPT": "Ask ChatGPT",
     "openLibrary": "Library",
     "viewArchive": "Archive",
     "newNote": "New Note",
@@ -336,6 +338,7 @@ enum CommandTable {
     "share": [("s", [.option, .command])],
     "reportProblem": [("i", [.option, .shift, .command])],
     "capturePage": [("2", [.shift, .command])],
+    "askChatGPT": [("g", [.option, .command])],
     "openFile": [("o", [.command])],
     "emailPageLocation": [("i", [.shift, .command])],
     "printWithSystemDialog": [("p", [.option, .command])],

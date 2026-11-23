@@ -99,6 +99,7 @@ export const COMMAND_INTERACTION: Readonly<Record<BrowserCommand, CommandInterac
   keyboardShortcuts: "quiet",
   copyDiagnostics: "quiet",
   capturePage: "quiet",
+  askChatGPT: "quiet",
   openLibrary: "quiet",
   viewArchive: "quiet",
   newNote: "quiet",

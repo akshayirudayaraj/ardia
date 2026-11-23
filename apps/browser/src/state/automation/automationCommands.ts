@@ -101,6 +101,7 @@ export const AUTOMATION: Readonly<Record<BrowserCommand, AutomationDecision>> = 
   keyboardShortcuts: "run",
   copyDiagnostics: "run",
   capturePage: "run",
+  askChatGPT: "run",
   openLibrary: "run",
   viewArchive: "run",
   newNote: "run",

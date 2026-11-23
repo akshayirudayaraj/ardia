@@ -114,6 +114,7 @@ enum MainMenu {
       .separator(),
       cmd(.savePage),
       cmd(.capturePage),
+      cmd(.askChatGPT),
       sub("Share", [cmd(.share), .separator()], menu: shareMenu),
       hidden(.emailPageLocation),
       cmd(.print),
