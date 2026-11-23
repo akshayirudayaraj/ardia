@@ -14,6 +14,7 @@ import { newNote } from "../notes/actions";
 import { newEasel } from "../easels/actions";
 import { importArcCaptureFiles } from "../pages/capture";
 import { captureFullPage } from "../pages/captureFull";
+import { arcLayoutPatch } from "../settings/arcLayout";
 import { TAB_VOLUMES, tabVolumeScript } from "../media/tabVolume";
 import { webviews } from "../../platform/webviews";
 import { openExtensionFromMenu } from "../extensions/bridge";
@@ -102,6 +103,10 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   },
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "tab:volume": pickTabVolume,
+  "arc:layout": ({ s, windowId }) => {
+    store().updateSettings(arcLayoutPatch(s.settings));
+    showToast(windowId, "Arc Layout Is On", "The command bar opens in the center, the address is in the sidebar, and ⌘D pins a tab.", { icon: "sidebar.left" });
+  },
   "capture:fullPage": ({ windowId }) => void captureFullPage(windowId),
   "arc:importCaptures": ({ windowId }) => void importArcCaptureFiles(windowId),
   "easels:new": ({ windowId }) => openInternalPage("easels", windowId, { query: newEasel().id }),

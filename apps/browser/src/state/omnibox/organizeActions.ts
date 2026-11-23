@@ -1,4 +1,5 @@
 import type { CommandAction } from "@ardia/core";
+import { usesArcLayout } from "../settings/arcLayout";
 import { boostFor, boostHost } from "../site/boosts";
 import { useBrowser, type BrowserState } from "../browser/store";
 import { activeTab, isIncognitoProfile, viewTabIds } from "../browser/model";
@@ -191,6 +192,13 @@ const DEFS = organizeDefs([
     icon: "speaker.wave.2",
     keywords: ["volume", "tab volume", "quieter", "louder", "turn down"],
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
+  },
+  {
+    id: "arc:layout",
+    title: "Use Arc Layout",
+    icon: "sidebar.left",
+    keywords: ["arc mode", "arc layout", "arc settings", "make it like arc", "arc preset"],
+    shows: (c) => !usesArcLayout(c.s.settings),
   },
   {
     id: "capture:fullPage",

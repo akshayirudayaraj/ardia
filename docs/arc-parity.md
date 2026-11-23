@@ -21,6 +21,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
 - The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts, Notes and Easels sections.
 - Easels: `ardia://easels` keeps boards of text cards and captures.
+- Use Arc Layout in the command bar sets the Arc settings and the ⌘D shortcut in one step. Settings › Profiles has switches for the space header and the footer buttons.
 - Capture Full Page takes the full length of a page.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
@@ -62,7 +63,7 @@ A status of "Has" comes from the parity document or from the source, not from a 
 
 ## The Arc setup for Ardia
 
-These settings give Arc's layout today. An "Arc mode" preset can set them together.
+These settings give Arc's layout. Use Arc Layout in the command bar sets them together. The file `extras/arc-mode/config.json` has the same values for a config folder.
 
 | Setting | Arc value | Default |
 |---|---|---|

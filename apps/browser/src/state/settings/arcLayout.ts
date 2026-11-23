@@ -1,0 +1,25 @@
+import type { Settings } from "./settings";
+
+export const ARC_LAYOUT = {
+  addressBar: "sidebar",
+  newTabOpens: "commandBar",
+  commandBarPlacement: "centred",
+  newTabPosition: "top",
+  newTabButtonPosition: "top",
+  shareTabsAcrossWindows: true,
+  undoReopensClosedTab: true,
+  balancedTopApps: true,
+  cleanUpInactiveTabsAfterMinutes: 720,
+  playingNowAcrossProfiles: true,
+  sidebarFooterButtons: true,
+  sidebarSpaceHeader: true,
+} as const satisfies Partial<Settings>;
+
+export const ARC_SHORTCUTS: Settings["shortcuts"] = { togglePinnedRow: ["d", "command"] };
+
+export function arcLayoutPatch(settings: Pick<Settings, "shortcuts">): Partial<Settings> {
+  return { ...ARC_LAYOUT, shortcuts: { ...settings.shortcuts, ...ARC_SHORTCUTS } };
+}
+
+export const usesArcLayout = (settings: Settings): boolean =>
+  (Object.keys(ARC_LAYOUT) as (keyof typeof ARC_LAYOUT)[]).every((key) => settings[key] === ARC_LAYOUT[key]);
