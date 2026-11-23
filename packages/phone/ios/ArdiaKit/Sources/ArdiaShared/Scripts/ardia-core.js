@@ -332,6 +332,7 @@ __define("packages/core/src/appUrls.ts", function (exports, __require) {
 const APP_SCHEME = "ardia";
 
 const APP_PREFIX = /^(view-source:)?ardia:(?:\/\/)?/i;
+const ARC_PREFIX = /^(view-source:)?arc:\/\//i;
 const ENGINE_PREFIX = /^(view-source:)?chrome:(?:\/\/)?/i;
 const ABOUT_PAGE = /^about:(blank|srcdoc)([?#]|$)/i;
 const ABOUT_ALIAS = /^about:([a-z][a-z0-9-]*)/i;
@@ -348,7 +349,7 @@ function split(url        , prefix        )                                     
 }
 
 function toAppUrl(url        )         {
-  const parts = split(url, APP_PREFIX) ?? split(url, ENGINE_PREFIX);
+  const parts = split(url, APP_PREFIX) ?? split(url, ARC_PREFIX) ?? split(url, ENGINE_PREFIX);
   if (parts) return parts.host ? `${parts.viewSource}${APP_SCHEME}://${parts.host}${parts.rest}` : url;
   if (ABOUT_PAGE.test(url)) return url;
   const about = ABOUT_ALIAS.exec(url);

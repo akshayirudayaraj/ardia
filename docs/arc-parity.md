@@ -32,6 +32,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - ⌃⇧1 to ⌃⇧4 focus a pane of a split view. In the Arc layout, ⇧⌘D shows or hides the toolbar.
 - Site Controls has a Capture tile. The Archive has a filter for little windows. A notice shows when a tab moves to a different space.
 - AppleScript has `stop`, `select` and the tab property `location`.
+- An `arc://` address opens the `ardia://` page of the same name.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -420,7 +421,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 |---|---|---|---|
 | Import Arc data into Ardia (spaces, pins, folders, themes, splits, Air Traffic Control, archive) | — | Has | parity §20. Import before 2026-12-22 to be safe. |
 | Import Arc Boosts, Easels and Notes | — | Partial: Import Arc Captures in the bar copies the capture pictures of Arc to `~/Pictures/Arc Captures` and lists them in the Media section. | There is no import for Arc Boosts, Easels or Notes. |
-| Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Partial: Ardia has `ardia://` pages for history, bookmarks, downloads, the Library, the Archive, Boosts, Notes and Easels. | There is no `ardia://settings` page. Settings is a window. |
+| Arc's `arc://` pages (settings, boosts) | bin: "Button Label; Clicking opens arc://settings." | Has | An `arc://` address opens the `ardia://` page of the same name. `arc://settings` and `ardia://settings` open the Settings window. |
 | Location and notification permission help | bin: "Arc Needs Location Permission" | Has | |
 | "Tab moved! Click to go there." notice | bin: same string | Has | A move from the Spaces section of the Library shows a notice with a Go There button. |
 | Undo for sidebar changes (move, rename, delete a space, theme) | bin: "Undo moving a space", "Undo updating a space's theme" | Partial: Ardia has Undo notices for close, clear, tidy and remove a pin. It has no general ⌘Z for sidebar changes. | |
