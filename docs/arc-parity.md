@@ -37,6 +37,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The bar has Manage Spaces, Edit Theme Color, Replace Pin with Current Page, Join Next Video Conference, Capture in Portrait Mode, Manage Passwords, Air Traffic Control and Copy Current URL as Quote.
 - A pinned tab can show its title without the name of the site (`tidyPinnedTitles`).
 - The centered command bar can have the look of Arc (`arcCommandBar`). We measured the bar of Arc 1.x in a window of 1728 by 1084 points: 764 points wide, in the middle of the window, 34% down, rows of 46 points.
+- We read the menu bar of Arc with the accessibility API. The Arc layout now has the keys of Arc for New Easel (⌃⇧E), Open Library (⇧⌘L) and Save Page As (⇧⌘S). The menu bar has Library, Archive, New Easel, New Note and Capture Full Page.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -543,7 +544,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Focus next / previous pane | not recovered | ⌃⇧] / ⌃⇧[ | Has |
 | Capture | ⇧⌘2 | ⇧⌘2 | Has |
 | Capture Full Page | not recovered | none | Missing |
-| New Easel / New Note | not recovered | none | Missing |
+| New Easel / New Note | not recovered | ⌃⇧E for New Easel in the Arc layout | Partial: Arc has no key for New Note. |
 | Toggle Developer Mode | not recovered | none | Missing |
 | Developer Tools | ⌥⌘I | ⌥⌘I | Has |
 | Inspect Element | ⌥⌘C | ⌥⌘C | Has |

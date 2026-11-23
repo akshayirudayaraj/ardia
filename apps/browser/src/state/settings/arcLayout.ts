@@ -21,7 +21,13 @@ export const ARC_LAYOUT = {
   sidebarSpaceHeader: true,
 } as const satisfies Partial<Settings>;
 
-export const ARC_SHORTCUTS: Settings["shortcuts"] = { togglePinnedRow: ["d", "command"], toggleAddressBar: ["d", "command", "shift"] };
+export const ARC_SHORTCUTS: Settings["shortcuts"] = {
+  togglePinnedRow: ["d", "command"],
+  toggleAddressBar: ["d", "command", "shift"],
+  newEasel: ["e", "control", "shift"],
+  openLibrary: ["l", "command", "shift"],
+  savePage: ["s", "command", "shift"],
+};
 
 export function arcLayoutPatch(settings: Pick<Settings, "shortcuts">): Partial<Settings> {
   return { ...ARC_LAYOUT, shortcuts: { ...settings.shortcuts, ...ARC_SHORTCUTS } };

@@ -190,8 +190,8 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, trailing, action
             backgroundColor: selected ? (theme.powerUpColor ?? theme.accent) : hovered ? theme.commandBarHover : undefined,
           }}
         >
-          <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, alignItems: "center", justifyContent: "center" }}>
-            <SuggestionIcon suggestion={s} color={dim} />
+          <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: selected && s.kind !== "search" ? theme.onAccent : undefined }}>
+            <SuggestionIcon suggestion={s} color={selected && s.kind !== "search" ? (theme.powerUpColor ?? theme.accent) : dim} />
           </View>
           <NativeText numberOfLines={1} style={{ ...ARC_BAR.rowType, color: ink, flexShrink: 1 }}>
             {title}
