@@ -51,3 +51,24 @@ export function toggledTodo(body: string, line: number): string {
   lines[line] = next;
   return lines.join("\n");
 }
+
+export type NoteSpan = { text: string; bold?: boolean; italic?: boolean; code?: boolean; url?: string };
+
+const SPAN = /(\*\*([^*]+)\*\*)|(\*([^*]+)\*)|(`([^`]+)`)|(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))|(https?:\/\/[^\s)]+)/g;
+
+export function noteSpans(text: string): NoteSpan[] {
+  const out: NoteSpan[] = [];
+  let at = 0;
+  for (const m of text.matchAll(SPAN)) {
+    const start = m.index ?? 0;
+    if (start > at) out.push({ text: text.slice(at, start) });
+    if (m[2]) out.push({ text: m[2], bold: true });
+    else if (m[4]) out.push({ text: m[4], italic: true });
+    else if (m[6]) out.push({ text: m[6], code: true });
+    else if (m[8] && m[9]) out.push({ text: m[8], url: m[9] });
+    else if (m[10]) out.push({ text: m[10], url: m[10] });
+    at = start + m[0].length;
+  }
+  if (at < text.length) out.push({ text: text.slice(at) });
+  return out;
+}

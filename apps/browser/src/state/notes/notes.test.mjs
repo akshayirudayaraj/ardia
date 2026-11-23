@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-const { isNotes, noteBlocks, notePreview, noteTitle, sortedNotes, toggledTodo, withNote, withoutNote } = await import("./notes.ts");
+const { isNotes, noteBlocks, noteSpans, notePreview, noteTitle, sortedNotes, toggledTodo, withNote, withoutNote } = await import("./notes.ts");
 
 test("a note's title is its first line with text, without a heading mark, and its preview the next one", () => {
   assert.equal(noteTitle({ body: "\n\n# Trip plan\n\nBook the train\nPack" }), "Trip plan");
@@ -40,4 +40,13 @@ test("a to-do toggles in place and other lines stay as they are", () => {
   assert.equal(toggledTodo(body, 2), "# Trip\n- [ ] Book train\n- [ ] Passport\nNot a to-do");
   assert.equal(toggledTodo(body, 3), body);
   assert.equal(toggledTodo(body, 99), body);
+});
+
+test("a line splits into plain, bold, italic, code and link parts; only http links are links", () => {
+  assert.deepEqual(noteSpans("Read **this** and *that*, run `ls`, see [docs](https://a.example/x) or https://b.example."), [
+    { text: "Read " }, { text: "this", bold: true }, { text: " and " }, { text: "that", italic: true }, { text: ", run " }, { text: "ls", code: true },
+    { text: ", see " }, { text: "docs", url: "https://a.example/x" }, { text: " or " }, { text: "https://b.example.", url: "https://b.example." },
+  ]);
+  assert.deepEqual(noteSpans("[x](javascript:alert(1)) plain"), [{ text: "[x](javascript:alert(1)) plain" }]);
+  assert.deepEqual(noteSpans(""), []);
 });
