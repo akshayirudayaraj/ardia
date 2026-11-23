@@ -36,4 +36,6 @@ const archiveLittleWindowsAfterMinutes: Spec<number | null> = {
   schema: { type: ["number", "null"], exclusiveMinimum: 0 },
 };
 
-export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const numberKeysSkipTopApps: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+
+export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

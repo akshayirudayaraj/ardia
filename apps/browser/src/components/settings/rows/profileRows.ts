@@ -39,6 +39,12 @@ export const profileRows = {
           description: "The name sits below the Top Apps, as the space name does in Arc.",
           keywords: ["space header", "space name", "arc", "sidebar header", "profile name"],
         },
+        numberKeysSkipTopApps: {
+          title: "Number shortcuts skip the Top Apps",
+          explained: true,
+          description: "The number keys start at the first pinned tab, as when Arc leaves Favorites out of the order.",
+          keywords: ["include favorites in ordering", "number keys", "command 1", "top apps", "favorites", "arc"],
+        },
         pageThemeColors: {
           title: "Let websites read the profile color",
           explained: true,

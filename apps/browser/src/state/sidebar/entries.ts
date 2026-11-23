@@ -119,7 +119,7 @@ export function numberedTabs(s: BrowserState, windowId: string): string[] {
     const last = latest(panes);
     return last ? [last] : [];
   };
-  return [...tiles, ...pinned.flatMap(rowTab), ...list.flatMap(rowTab)];
+  return [...(s.settings.numberKeysSkipTopApps ? [] : tiles), ...pinned.flatMap(rowTab), ...list.flatMap(rowTab)];
 }
 
 const groupMemo = new WeakMap<object, { tabs: BrowserState["tabs"]; splits: BrowserState["splits"]; groupsId: number; result: string[] }>();

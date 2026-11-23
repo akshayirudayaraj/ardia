@@ -192,7 +192,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Tab switcher on ⌃Tab (recent tabs, with pictures) | bin: "Opens the tab switcher, where you can cycle through recent tabs " | Has behind a setting: Settings › Appearance › Switching tabs | Default is Next Tab. |
 | Next and previous tab (⌥⌘↓ / ⌥⌘↑) | bin: "Jumps to the next tab in your Sidebar." | Has | |
 | Go to sidebar item 1–9 (⌘1–⌘9) | bin: "Go to Sidebar Item 9" | Has | |
-| Setting: include Favorites in ⌘1–⌘9 | bin: "Include Favorites in ordering." | Partial: Ardia always includes Top Apps. | No setting. |
+| Setting: include Favorites in ⌘1–⌘9 | bin: "Include Favorites in ordering." | Has | The setting `numberKeysSkipTopApps` leaves the Top Apps out. Settings › Profiles has the switch. |
 | Reopen the last closed tab (⇧⌘T) | bin: "Reopens the most recently closed tab." | Has | |
 | ⌘Z reopens a closed tab | bin: "Copy for Command Z keys in undo shortcut" | Has behind a setting: `undoReopensClosedTab` | |
 | Back at the start of history closes a tab that a link opened | from memory | Has | parity §8. |
