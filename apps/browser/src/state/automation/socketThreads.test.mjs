@@ -3,6 +3,7 @@ import { after, test } from "node:test";
 const { S, socketClient, freshWindow, tick } = await import("./fixtures/socketHarness.mjs");
 const { useBrowser } = await import("../browser/store.ts");
 const { methodsCatalog } = await import("./socketCatalog.ts");
+const { MAX_SPLIT_PANES } = await import("../splits/splits.ts");
 const { takeCliCounts } = await import("../telemetry/cliCounts.ts");
 const { withLivePage } = await import("../tabs/livePage.ts");
 const { isAbsoluteFolder } = await import("../../lib/absoluteFolder.ts");
@@ -81,12 +82,13 @@ test("download folders: absolute on each platform, relative refused everywhere",
 
 test("splits.create takes two to the most panes a split holds, refused before the handler otherwise", async () => {
   const { windowId } = await freshWindow();
-  const tabs = [S().windows[windowId].tabIds[0], ...[1, 2, 3].map((i) => S().newTab(windowId, { url: `https://s${i}.example/`, background: true }))];
+  const tabs = [S().windows[windowId].tabIds[0], ...Array.from({ length: MAX_SPLIT_PANES }, (_, i) => S().newTab(windowId, { url: `https://s${i}.example/`, background: true }))];
   const schema = methodsCatalog().find((m) => m.name === "splits.create").params.properties.tabs;
   assert.equal(schema.minItems, 2);
-  assert.equal(schema.maxItems, 3);
-  const four = await call("splits.create", { tabs });
-  assert.equal(four.error?.code, "bad_request");
+  assert.equal(schema.maxItems, MAX_SPLIT_PANES);
+  assert.equal(tabs.length, MAX_SPLIT_PANES + 1);
+  const tooMany = await call("splits.create", { tabs });
+  assert.equal(tooMany.error?.code, "bad_request");
   assert.equal((await call("splits.create", { tabs: tabs.slice(0, 1) })).error?.code, "bad_request");
 });
 

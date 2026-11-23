@@ -4,7 +4,7 @@ const { useBrowser } = await import("../browser/store.ts");
 const { activeTabId, pinKeyOf } = await import("../browser/model.ts");
 const { sidebarEntries, groupEntries } = await import("../sidebar/entries.ts");
 const { useToasts } = await import("../app/toasts.ts");
-const { splitTabIdsOf } = await import("./splits.ts");
+const { splitTabIdsOf, MAX_SPLIT_PANES } = await import("./splits.ts");
 const { splitsOnRow } = await import("./lanes.ts");
 const { dropTabOnRow, dropTabIntoSplit, openInSplit } = await import("./actions.ts");
 
@@ -147,9 +147,11 @@ test("a third pane dropped on a pinned split row from the list joins it as a pin
   assert.deepEqual(order(w), ["a", "c", "b", "d"]);
   assert.deepEqual(sidebarEntries(S(), w).pinned, [`s:${split}`]);
 
-  assert.equal(dropTabOnRow(id.d, id.a, "right"), null);
-  assert.deepEqual(splitTabIdsOf(S().splits[split]), [id.c, id.a, id.b]);
-  assert.equal(lane(id.d), "list", "a refused drop leaves the tab where it was");
+  assert.deepEqual(dropTabOnRow(id.d, id.b, "right"), { adopted: "row" }, "a fourth pane fills the split");
+  const e = S().newTab(w, { url: "https://e.com/", background: true });
+  assert.equal(dropTabOnRow(e, id.a, "right"), null);
+  assert.deepEqual(splitTabIdsOf(S().splits[split]), [id.c, id.a, id.b, id.d]);
+  assert.equal(lane(e), "list", "a refused drop leaves the tab where it was");
   assert.equal(useToasts.getState().toasts[w]?.title, "Cannot Add New Pane");
 });
 
@@ -218,8 +220,9 @@ test("a drop that makes no split says so: a refused pair, a pane already in the 
   const third = S().newTab(w, { url: "https://e.com/", background: true });
   S().pinTabs([third], true, true);
   assert.deepEqual(dropTabOnRow(third, id.b, "right"), { adopted: null }, "a pinned row joins a pinned split with no section change");
-  const fourth = S().newTab(w, { url: "https://f.com/", background: true });
-  assert.equal(dropTabOnRow(fourth, id.b, "right"), null, "a full split");
-  assert.equal(splitTabIdsOf(S().splits[split]).length, 3);
+  const [fourth, fifth] = ["f", "g"].map((h) => S().newTab(w, { url: `https://${h}.com/`, background: true }));
+  assert.deepEqual(dropTabOnRow(fourth, id.b, "right"), { adopted: "row" }, "the last free pane");
+  assert.equal(dropTabOnRow(fifth, id.b, "right"), null, "a full split");
+  assert.equal(splitTabIdsOf(S().splits[split]).length, MAX_SPLIT_PANES);
   assert.equal(useToasts.getState().toasts[w]?.title, "Cannot Add New Pane");
 });

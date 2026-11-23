@@ -38,7 +38,7 @@ export type OpenPaneOptions = {
 };
 type OpenPaneResult = { ok: true; tabId: string; splitId: string } | { ok: false; reason: "max" | "invalid" | "unavailable" };
 
-export const MAX_SPLIT_PANES = 3;
+export const MAX_SPLIT_PANES = 4;
 
 export const splitViewAvailable = PLATFORM_FEATURES.splitView;
 

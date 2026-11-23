@@ -3,7 +3,7 @@ import { test } from "node:test";
 await import("../../test-native/index.ts");
 const D = await import("./fixtures/dragScene.mjs");
 const { world, mixedScene, regionsOf } = await import("./fixtures/dragWorld.mjs");
-const { splitTabIdsOf } = await import("../../state/splits/splits.ts");
+const { splitTabIdsOf, MAX_SPLIT_PANES } = await import("../../state/splits/splits.ts");
 const { useToasts } = await import("../../state/app/toasts.ts");
 const { pinGrid } = await import("./pinZone.ts");
 const { useBrowser } = await import("../../state/browser/store.ts");
@@ -141,7 +141,7 @@ test("a split drop is counted only when the split is made, with its side and any
   assert.deepEqual(counted(before), [0, 1, 1, 0], "right half, pinned by the drop");
 
   const full = mixedScene();
-  S().openSplitPane(full.w, { tabId: full.id.a, anchorTabId: full.id.s2, side: "right" });
+  for (const tabId of [full.id.a, full.id.b]) S().openSplitPane(full.w, { tabId, anchorTabId: full.id.s2, side: "right" });
   useToasts.setState({ toasts: {} });
   before = splitCounts();
   const refused = await dragOver(full, entryKey("tab", full.id.c), at(frameOf(full, entryKey("split", full.SP)), 0.9, 0.5));
@@ -228,9 +228,9 @@ test("a split row takes a third pane on the side it is dropped, and a full one s
   assert.deepEqual(splitTabIdsOf(S().splits[m.SP]), [m.id.c, m.id.s1, m.id.s2]);
 
   const full = mixedScene();
-  S().openSplitPane(full.w, { tabId: full.id.a, anchorTabId: full.id.s2, side: "right" });
+  for (const tabId of [full.id.a, full.id.b]) S().openSplitPane(full.w, { tabId, anchorTabId: full.id.s2, side: "right" });
   const before = splitTabIdsOf(S().splits[full.SP]);
-  assert.equal(before.length, 3);
+  assert.equal(before.length, MAX_SPLIT_PANES);
   const r2 = await dragOver(full, entryKey("tab", full.id.c), at(frameOf(full, entryKey("split", full.SP)), 0.9, 0.5));
   assert.deepEqual(r2.marks.split?.side, "right");
   r2.c.end(true);

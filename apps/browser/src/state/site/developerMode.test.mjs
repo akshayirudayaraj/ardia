@@ -89,7 +89,7 @@ test("Split View Options adds a pane on the side picked, and is disabled once th
     const panes = splitTabIds(split);
     assert.equal(panes.length, 2);
     assert.deepEqual(panes.slice(1), [tabId], "the new pane went to the left of the page");
-    await showSplitSidesMenu(tabId);
+    for (let n = 2; n < MAX_SPLIT_PANES; n++) await showSplitSidesMenu(tabId);
     assert.equal(splitTabIds(splitOf(S(), tabId)).length, MAX_SPLIT_PANES);
     await showSplitSidesMenu(tabId);
   } finally {
@@ -97,7 +97,8 @@ test("Split View Options adds a pane on the side picked, and is disabled once th
   }
   const actions = (items) => items.filter((it) => it.id).map((it) => [it.id, it.enabled]);
   assert.deepEqual(actions(shown[0]), [["right", true], ["left", true], ["top", true], ["bottom", true]]);
-  assert.deepEqual(actions(shown[2]), [["right", false], ["left", false], ["top", false], ["bottom", false]]);
+  assert.equal(shown.length, MAX_SPLIT_PANES);
+  assert.deepEqual(actions(shown[MAX_SPLIT_PANES - 1]), [["right", false], ["left", false], ["top", false], ["bottom", false]]);
   assert.equal(splitTabIds(splitOf(S(), tabId)).length, MAX_SPLIT_PANES);
 });
 

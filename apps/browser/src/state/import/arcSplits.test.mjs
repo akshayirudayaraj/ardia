@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 const { useBrowser } = await import("../browser/store.ts");
 const { importArcSpace } = await import("./apply.ts");
-const { splitTabIds } = await import("../splits/splits.ts");
+const { splitTabIds, MAX_SPLIT_PANES } = await import("../splits/splits.ts");
 const { isPinnedRow } = await import("../browser/model.ts");
 
 const S = () => useBrowser.getState();
@@ -81,10 +81,17 @@ test("a split keeps every pane even when one of its pages is already pinned", ()
   assert.ok(splitUrls().some((u) => u.join() === "https://spec.example/,https://figma.example/"));
 });
 
-test("an Arc split of four panes becomes a split of three and a tab beside it", () => {
+test("an Arc split of four panes stays one split of four", () => {
   start();
   const four = split(...["a", "b", "c", "d"].map((n) => link(`https://${n}.example/`)));
   importArcSpace(P, { id: "S-WORK", name: "Work", profileId: P, pinned: [four], tabs: [] });
-  assert.deepEqual(splitUrls(), [["https://a.example/", "https://b.example/", "https://c.example/"]]);
-  assert.ok(isPinnedRow(Object.values(S().tabs).find((t) => t.url === "https://d.example/")));
+  assert.deepEqual(splitUrls(), [["a", "b", "c", "d"].map((n) => `https://${n}.example/`)]);
+});
+
+test("an Arc split of more panes than a split holds becomes a full split and a tab beside it", () => {
+  start();
+  const names = Array.from({ length: MAX_SPLIT_PANES + 1 }, (_, i) => `p${i}`);
+  importArcSpace(P, { id: "S-WORK", name: "Work", profileId: P, pinned: [split(...names.map((n) => link(`https://${n}.example/`)))], tabs: [] });
+  assert.deepEqual(splitUrls(), [names.slice(0, MAX_SPLIT_PANES).map((n) => `https://${n}.example/`)]);
+  assert.ok(isPinnedRow(Object.values(S().tabs).find((t) => t.url === `https://${names.at(-1)}.example/`)));
 });
