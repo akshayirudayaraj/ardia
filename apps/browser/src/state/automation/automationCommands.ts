@@ -100,6 +100,7 @@ export const AUTOMATION: Readonly<Record<BrowserCommand, AutomationDecision>> = 
   reportProblem: "needsPerson",
   keyboardShortcuts: "run",
   copyDiagnostics: "run",
+  capturePage: "run",
   copyLastFreeze: "run",
   toolTour: "needsPerson",
   videoTour: "run",

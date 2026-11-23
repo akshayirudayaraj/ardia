@@ -112,6 +112,7 @@ const DEFS: ActionDef[] = [
   { command: "exportBookmarks", keywords: ["export bookmarks", "backup bookmarks", "bookmarks html"] },
   { command: "keyboardShortcuts", keywords: ["shortcuts", "hotkeys"] },
   { command: "mergeAllWindows", needs: "profiles" },
+  { command: "capturePage", keywords: ["screenshot", "capture page", "take screenshot", "snapshot"], needs: page },
   { command: "back", keywords: ["go back"], needs: page },
   { command: "forward", keywords: ["go forward"], needs: page },
   { command: "returnToPinnedUrl", keywords: ["reset tab", "reset pinned tab", "original url"], needs: "tab" },

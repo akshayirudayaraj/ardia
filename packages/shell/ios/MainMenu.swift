@@ -113,6 +113,7 @@ enum MainMenu {
       cmd(.cleanUpTabs),
       .separator(),
       cmd(.savePage),
+      cmd(.capturePage),
       sub("Share", [cmd(.share), .separator()], menu: shareMenu),
       hidden(.emailPageLocation),
       cmd(.print),

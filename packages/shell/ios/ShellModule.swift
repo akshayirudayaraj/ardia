@@ -93,6 +93,29 @@ public class ShellModule: Module {
       }
     }
     AsyncFunction("readText") { () -> String in NSPasteboard.general.string(forType: .string) ?? "" }.runOnQueue(.main)
+    AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool) -> String? in
+      let encoded = dataURL.hasPrefix("data:") ? dataURL.firstIndex(of: ",").map { String(dataURL[dataURL.index(after: $0)...]) } : dataURL
+      guard let encoded, let raw = Data(base64Encoded: encoded), let bitmap = NSBitmapImageRep(data: raw),
+        let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
+        let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+      else { return nil }
+      let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".")
+      var file = folder.appendingPathComponent("\(safe).png")
+      var n = 2
+      while FileManager.default.fileExists(atPath: file.path) {
+        file = folder.appendingPathComponent("\(safe) \(n).png")
+        n += 1
+      }
+      do { try png.write(to: file, options: .atomic) } catch { return nil }
+      if copy {
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.declareTypes([.png, .tiff], owner: nil)
+        board.setData(png, forType: .png)
+        if let tiff = bitmap.tiffRepresentation { board.setData(tiff, forType: .tiff) }
+      }
+      return file.path
+    }.runOnQueue(.main)
   }
 
   private func observeForSidebar() {

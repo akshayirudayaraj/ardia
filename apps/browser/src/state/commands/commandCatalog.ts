@@ -151,6 +151,7 @@ export const COMMANDS = {
   reportProblem: { title: "Report a Problem…", keys: ["⌥⇧⌘I"], ...appWide },
   keyboardShortcuts: { title: "Keyboard Shortcuts", symbol: "keyboard" },
   copyDiagnostics: { title: "Copy Diagnostics", ...appWide },
+  capturePage: { title: "Capture", symbol: "camera.viewfinder", keys: ["⇧⌘2"], ...appWide },
   copyLastFreeze: { title: "Copy Last Freeze", ...appWide },
   toolTour: { title: "Tool Tour", ...appWide },
   videoTour: { title: "Video Tour", ...appWide },

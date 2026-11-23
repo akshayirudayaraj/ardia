@@ -98,6 +98,7 @@ export const COMMAND_INTERACTION: Readonly<Record<BrowserCommand, CommandInterac
   reportProblem: "interactive",
   keyboardShortcuts: "quiet",
   copyDiagnostics: "quiet",
+  capturePage: "quiet",
   copyLastFreeze: "quiet",
   toolTour: "interactive",
   videoTour: "quiet",

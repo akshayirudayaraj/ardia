@@ -61,4 +61,5 @@ export type ShellNative = {
   copyText(text: string): void;
   copyURL?(address: CleanedUrl): void;
   readText(): Promise<string>;
+  saveCapture?(dataURL: string, name: string, copy: boolean): Promise<string | null>;
 };
