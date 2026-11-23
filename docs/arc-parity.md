@@ -34,7 +34,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
 - A Boost can set Dark, Sepia or Grayscale colors.
 
-We did a test of each change in a hidden instance. We also looked at window snapshots of the command bar, the Archive page and the Boosts page.
+We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work.
 
 Known problems:
 
