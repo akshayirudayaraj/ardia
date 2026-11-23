@@ -61,12 +61,14 @@ export const useProfileDataStats = (profileId: string): string => {
   });
 };
 
-export type SpaceSummary = { id: string; name: string; tabs: number; pinned: number };
+export type SpaceTab = { id: string; title: string; pinned: boolean };
+export type SpaceSummary = { id: string; name: string; tabs: number; pinned: number; pages: SpaceTab[] };
 
 export const spaceSummaries = (s: Pick<ReturnType<typeof useBrowser.getState>, "profileOrder" | "profiles" | "tabs">): SpaceSummary[] =>
   s.profileOrder.map((id) => {
     const tabs = Object.values(s.tabs).filter((t) => t.profileId === id && !!t.url);
-    return { id, name: s.profiles[id]?.name ?? "", tabs: tabs.filter((t) => !t.pin).length, pinned: tabs.filter((t) => !!t.pin).length };
+    const pages = tabs.filter((t) => /^https?:\/\//i.test(t.url)).map((t) => ({ id: t.id, title: t.customTitle || t.title || t.url, pinned: !!t.pin })).sort((a, b) => Number(b.pinned) - Number(a.pinned));
+    return { id, name: s.profiles[id]?.name ?? "", tabs: tabs.filter((t) => !t.pin).length, pinned: tabs.filter((t) => !!t.pin).length, pages };
   });
 
 export const useSpaceSummaries = (): SpaceSummary[] => {

@@ -2,6 +2,7 @@ import { ScrollView, View } from "react-native";
 import { useTab, useWindowProfile } from "../../state/browser/hooks";
 import { plural } from "../../state/browser/model";
 import { runCommand } from "../../state/commands/commands";
+import { moveTabToProfile } from "../../state/browser/actions";
 import { openInternalPage } from "../../state/pages/urls";
 import { useSpaceSummaries } from "../../state/profiles/hooks";
 import { openSettings } from "../../state/settings/settingsWindows";
@@ -56,17 +57,30 @@ function Spaces({ windowId }: { windowId: string }) {
   return (
     <ScrollView contentContainerStyle={LIST}>
       <View style={COLUMN}>
-        <Group>
-          {spaces.map((s) => (
-            <Row key={s.id} title={s.name} description={`${plural(s.pinned, "pinned tab")} · ${plural(s.tabs, "tab")}`}>
+        {spaces.map((s) => (
+          <Group key={s.id}>
+            <Row title={s.name} description={`${plural(s.pinned, "pinned tab")} · ${plural(s.tabs, "tab")}`}>
               {s.id === current ? (
                 <Text tone="textSecondary">Current</Text>
               ) : (
                 <Button title="Switch" onPress={() => runCommand({ command: "switchProfile", arg: s.id, windowId })} />
               )}
             </Row>
-          ))}
-        </Group>
+            {s.pages.slice(0, MAX_SPACE_ROWS).map((page) => (
+              <Row key={page.id} title={page.title} description={page.pinned ? "Pinned" : undefined}>
+                <Box row gap="s">
+                  {spaces
+                    .filter((other) => other.id !== s.id)
+                    .slice(0, MAX_MOVE_TARGETS)
+                    .map((other) => (
+                      <Button key={other.id} title={`Move to ${other.name}`} onPress={() => void moveTabToProfile(page.id, other.id)} />
+                    ))}
+                </Box>
+              </Row>
+            ))}
+            {s.pages.length > MAX_SPACE_ROWS ? <Row title={`${s.pages.length - MAX_SPACE_ROWS} more`} /> : null}
+          </Group>
+        ))}
         <Box row gap="m">
           <Button title="New Space…" onPress={() => runCommand({ command: "newProfile", arg: null, windowId })} />
           <Button title="Manage Spaces…" onPress={() => openSettings("profiles")} />
@@ -76,6 +90,8 @@ function Spaces({ windowId }: { windowId: string }) {
   );
 }
 
+const MAX_SPACE_ROWS = 30;
+const MAX_MOVE_TARGETS = 3;
 const FILL = { flex: 1 } as const;
 const CENTER = { flex: 1, alignItems: "center" } as const;
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad } as const;
