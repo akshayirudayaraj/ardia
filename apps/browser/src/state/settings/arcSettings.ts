@@ -27,4 +27,6 @@ const easels: Spec<Easel[]> = {
   schema: { type: "array", items: { type: "object", required: ["id", "title", "items", "updatedAt"], properties: { id: { type: "string", pattern: "." }, title: { type: "string" }, items: { type: "array" }, updatedAt: { type: "number" } } } },
 };
 
-export const ARC_SETTING_SPECS = { boosts, captures, easels, notes, sidebarFooterButtons, sidebarSpaceHeader };
+const pageThemeColors: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+
+export const ARC_SETTING_SPECS = { boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

@@ -23,6 +23,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Easels: `ardia://easels` keeps boards of text cards and captures.
 - Use Arc Layout in the command bar sets the Arc settings and the ⌘D shortcut in one step. Settings › Profiles has switches for the space header and the footer buttons.
 - Capture Full Page takes the full length of a page.
+- The setting `pageThemeColors` gives pages the `--arc-palette` variables of Arc.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
@@ -307,7 +308,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Boosts: custom CSS and JavaScript for a site | from memory | Has | `ardia://boosts`. The JavaScript runs one time for each page, after the document loads. |
 | Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
 | Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Has | Manage Boosts in the bar. Each Boost has an on and off switch. |
-| Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Missing | Arc gives CSS variables to pages (from memory). |
+| Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Has behind a setting: `pageThemeColors` | Pages get the `--arc-palette` and `--arc-background` variables. The colors come from the profile color, not from the full Arc theme. |
 | Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Partial: `ardia://easels` has boards with text cards and captures. You move a card with a drag. There are no shapes, no drawing and no resize. | New Easel and View Easels are in the bar. The plus menu has New Easel. |
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |

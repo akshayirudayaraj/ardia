@@ -39,6 +39,12 @@ export const profileRows = {
           description: "The name sits below the Top Apps, as the space name does in Arc.",
           keywords: ["space header", "space name", "arc", "sidebar header", "profile name"],
         },
+        pageThemeColors: {
+          title: "Let websites read the profile color",
+          explained: true,
+          description: "Pages get the --arc-palette variables that Arc gives them. A site can then tell your profile color.",
+          keywords: ["theme data", "arc palette", "css variables", "allow websites to get your theme data", "space theme"],
+        },
         sidebarFooterButtons: {
           title: "Show the Library and New buttons in the sidebar",
           explained: true,

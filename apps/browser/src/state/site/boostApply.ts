@@ -1,6 +1,8 @@
 import { webviews } from "../../platform/webviews";
 import { useBrowser } from "../browser/store";
 import { tabDestination } from "../pages/urls";
+import { profileAccentOf } from "../profiles/looks";
+import { pageThemeScript } from "./pageTheme";
 import { boostFor, boostHost, boostIsEmpty, boostScript, NEW_BOOST, type Boost, type Boosts } from "./boosts";
 
 const applied = new Map<string, string>();
@@ -15,14 +17,28 @@ function apply(tabId: string, url: string, boosts: Boosts) {
   void webviews.get(tabId)?.executeJavaScript(script).catch(() => {});
 }
 
+const themed = new Set<string>();
+
+function applyPageTheme(tabId: string, url: string) {
+  const s = useBrowser.getState();
+  const on = s.settings.pageThemeColors && !!boostHost(url);
+  if (!on && !themed.has(tabId)) return;
+  if (on) themed.add(tabId);
+  else themed.delete(tabId);
+  const profile = s.profiles[s.tabs[tabId]?.profileId ?? ""];
+  void webviews.get(tabId)?.executeJavaScript(pageThemeScript(on ? profileAccentOf(profile) : undefined)).catch(() => {});
+}
+
 export function noteBoostPage(tabId: string, url: string | undefined, isLoading: boolean) {
   if (!url) return;
+  if (!isLoading) applyPageTheme(tabId, url);
   const boosts = useBrowser.getState().settings.boosts;
   if (!isLoading || boostFor(boosts, url)) apply(tabId, url, boosts);
 }
 
 export function forgetBoostPage(tabId: string) {
   applied.delete(tabId);
+  themed.delete(tabId);
 }
 
 function applyEverywhere(boosts: Boosts) {
