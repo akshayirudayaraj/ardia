@@ -59,6 +59,15 @@ test("the script applies the sheet once, updates it in place, and runs changed J
   assert.equal(sheets[0].text, "");
 });
 
+test("colors add a filter rule, a boost saved before colors existed is still a boost, and an unknown color is not", () => {
+  assert.match(boostCss({ ...NEW_BOOST, colors: "dark" }), /invert\(1\) hue-rotate\(180deg\)/);
+  assert.match(boostCss({ ...NEW_BOOST, colors: "gray" }), /grayscale\(1\)/);
+  assert.equal(boostCss({ ...NEW_BOOST, colors: "page" }), "");
+  assert.equal(boostIsEmpty({ ...NEW_BOOST, colors: "sepia" }), false);
+  assert.equal(isBoost({ ...NEW_BOOST, colors: "dark" }), true);
+  assert.equal(isBoost({ ...NEW_BOOST, colors: "neon" }), false);
+});
+
 test("only a whole, sane boost is a boost", () => {
   assert.equal(isBoost(NEW_BOOST), true);
   assert.equal(isBoost({ ...NEW_BOOST, font: "comic" }), false);

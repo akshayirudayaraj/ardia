@@ -3,12 +3,18 @@ import { ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
 import { openInternalPage } from "../../state/pages/urls";
 import { boostOrNew, boostSummary, removeBoost, saveBoost, toggleBoost } from "../../state/site/boostApply";
-import { BOOST_TEXT_SIZES, boostHost, type Boost, type BoostFont } from "../../state/site/boosts";
+import { BOOST_TEXT_SIZES, boostHost, type Boost, type BoostColors, type BoostFont } from "../../state/site/boosts";
 import { Box, Button, Checkbox, EmptyState, Group, PopUp, Row, space, Text, TextField, type Option } from "../ui";
 import { matchesQuery, PAGE_WIDTH, PageHeader } from "./PageLayout";
 import { pageList } from "./tokens";
 
 const SIZES: Option<string>[] = BOOST_TEXT_SIZES.map((size) => ({ value: String(size), title: size === 100 ? "Page size" : `${size}%` }));
+const COLORS: Option<BoostColors>[] = [
+  { value: "page", title: "Page colors" },
+  { value: "dark", title: "Dark" },
+  { value: "sepia", title: "Sepia" },
+  { value: "gray", title: "Grayscale" },
+];
 const FONTS: Option<BoostFont>[] = [
   { value: "page", title: "Page font" },
   { value: "system", title: "System" },
@@ -71,6 +77,9 @@ function BoostEditor({ host, boost, saved, onDone }: { host: string; boost: Boos
         </Row>
         <Row title="Text size">
           <PopUp value={String(draft.textSize)} options={SIZES} onChange={(size) => change({ textSize: Number(size) })} minWidth={POPUP_WIDTH} />
+        </Row>
+        <Row title="Colors">
+          <PopUp value={draft.colors ?? "page"} options={COLORS} onChange={(colors) => change({ colors })} minWidth={POPUP_WIDTH} />
         </Row>
         <Row title="Font">
           <PopUp value={draft.font} options={FONTS} onChange={(font) => change({ font })} minWidth={POPUP_WIDTH} />

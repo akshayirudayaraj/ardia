@@ -54,4 +54,4 @@ export const boostOrNew = (boosts: Boosts, host: string): Boost => boosts[host] 
 export const boostSummary = (b: Boost): string =>
   boostIsEmpty(b)
     ? "No changes yet"
-    : [b.textSize !== 100 ? `Text ${b.textSize}%` : "", b.font !== "page" ? `${b.font[0]!.toUpperCase()}${b.font.slice(1)} font` : "", b.css.trim() ? "CSS" : "", b.js.trim() ? "JavaScript" : ""].filter(Boolean).join(" · ");
+    : [b.textSize !== 100 ? `Text ${b.textSize}%` : "", b.font !== "page" ? `${b.font[0]!.toUpperCase()}${b.font.slice(1)} font` : "", (b.colors ?? "page") !== "page" ? `${b.colors![0]!.toUpperCase()}${b.colors!.slice(1)} colors` : "", b.css.trim() ? "CSS" : "", b.js.trim() ? "JavaScript" : ""].filter(Boolean).join(" · ");

@@ -1,4 +1,5 @@
-export type Boost = { enabled: boolean; textSize: number; font: BoostFont; css: string; js: string };
+export type Boost = { enabled: boolean; textSize: number; font: BoostFont; css: string; js: string; colors?: BoostColors };
+export type BoostColors = "page" | "dark" | "sepia" | "gray";
 export type BoostFont = "page" | "system" | "serif" | "mono" | "rounded";
 export type Boosts = Record<string, Boost>;
 
@@ -8,6 +9,13 @@ export const BOOST_FONTS: Record<BoostFont, string> = {
   serif: '"New York", Georgia, "Times New Roman", serif',
   mono: 'ui-monospace, "SF Mono", Menlo, monospace',
   rounded: 'ui-rounded, "SF Pro Rounded", system-ui, sans-serif',
+};
+const MEDIA = "img, video, picture, canvas, svg, iframe, [style*=\"background-image\"]";
+export const BOOST_COLORS: Record<BoostColors, string> = {
+  page: "",
+  dark: `html { filter: invert(1) hue-rotate(180deg) !important; background: white !important; }\n${MEDIA} { filter: invert(1) hue-rotate(180deg) !important; }`,
+  sepia: "html { filter: sepia(0.55) !important; }",
+  gray: "html { filter: grayscale(1) !important; }",
 };
 export const BOOST_TEXT_SIZES = [80, 90, 100, 110, 125, 150] as const;
 export const NEW_BOOST: Boost = { enabled: true, textSize: 100, font: "page", css: "", js: "" };
@@ -21,7 +29,8 @@ export function isBoost(v: unknown): v is Boost {
     typeof b.textSize === "number" && b.textSize >= 50 && b.textSize <= 300 &&
     typeof b.font === "string" && b.font in BOOST_FONTS &&
     typeof b.css === "string" && b.css.length <= MAX_CODE &&
-    typeof b.js === "string" && b.js.length <= MAX_CODE
+    typeof b.js === "string" && b.js.length <= MAX_CODE &&
+    (b.colors === undefined || (typeof b.colors === "string" && b.colors in BOOST_COLORS))
   );
 }
 
@@ -45,13 +54,15 @@ export function boostFor(boosts: Boosts, url: string): { host: string; boost: Bo
   return null;
 }
 
-export const boostIsEmpty = (b: Boost) => b.textSize === 100 && b.font === "page" && !b.css.trim() && !b.js.trim();
+export const boostIsEmpty = (b: Boost) => b.textSize === 100 && b.font === "page" && (b.colors ?? "page") === "page" && !b.css.trim() && !b.js.trim();
 
 export function boostCss(b: Boost): string {
   const parts: string[] = [];
   if (b.textSize !== 100) parts.push(`html { font-size: ${b.textSize}% !important; }`);
   const family = BOOST_FONTS[b.font];
   if (family) parts.push(`html, body, body *:not(pre):not(code):not(kbd):not(samp):not([class*="icon" i]):not(svg):not(svg *) { font-family: ${family} !important; }`);
+  const colors = BOOST_COLORS[b.colors ?? "page"];
+  if (colors) parts.push(colors);
   if (b.css.trim()) parts.push(b.css);
   return parts.join("\n");
 }
