@@ -46,4 +46,5 @@ const hoverCardPreview: Spec<boolean> = { default: false, valid: (v) => typeof v
 
 const instantLinks: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
 const tidyPinnedTitles: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
-export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, hoverCardPreview, instantLinks, tidyPinnedTitles, soundEffects, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const arcCommandBar: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+export const ARC_SETTING_SPECS = { arcCommandBar, archiveLittleWindowsAfterMinutes, hoverCardPreview, instantLinks, tidyPinnedTitles, soundEffects, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

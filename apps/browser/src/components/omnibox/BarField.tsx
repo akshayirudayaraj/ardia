@@ -1,3 +1,4 @@
+import { useArcBarLook } from "./arcLook";
 import type { SearchScope } from "@ardia/core";
 import { useLayoutEffect, useRef, type ComponentProps, type RefObject } from "react";
 import { findNodeHandle, TextInput } from "react-native";
@@ -6,7 +7,7 @@ import { barFieldMarks } from "../../state/omnibox/barMarks";
 import { PASTED_TYPES } from "./omniboxKeys";
 import { useClaimFollowsFocus, type FocusClaim } from "./claimFollowsFocus";
 import { useRevertRepair } from "./useRevertRepair";
-import { BAR, BAR_TYPE } from "./tokens";
+import { ARC_BAR, BAR, BAR_TYPE } from "./tokens";
 
 type InputProps = ComponentProps<typeof TextInput>;
 
@@ -44,7 +45,8 @@ export function BarField({
   }, []);
   const claimOnFocus = useClaimFollowsFocus(inputRef, claim);
   const repair = useRevertRepair(inputRef, variant, events.value, events.onChangeText, onSelection);
-  const type = variant === "hero" ? BAR_TYPE.heroField : variant === "sidebar" || floating ? BAR_TYPE.floatingField : BAR_TYPE.panelField;
+  const arc = useArcBarLook() && !!floating && variant === "panel";
+  const type = arc ? ARC_BAR.fieldType : variant === "hero" ? BAR_TYPE.heroField : variant === "sidebar" || floating ? BAR_TYPE.floatingField : BAR_TYPE.panelField;
   return (
     <TextInput
       ref={inputRef}
@@ -71,7 +73,7 @@ export function BarField({
         }
         onSelection(next);
       }}
-      placeholder={scope?.kind === "commands" ? "Search commands" : scope ? `Search ${scope.name}` : incognito ? "Search privately or enter address" : "Search or enter address"}
+      placeholder={scope?.kind === "commands" ? "Search commands" : scope ? `Search ${scope.name}` : incognito ? "Search privately or enter address" : arc ? "Search or Enter URL..." : "Search or enter address"}
       placeholderTextColor={theme.placeholder}
       pastedTypes={PASTED_TYPES}
       selectionColor={theme.selection}

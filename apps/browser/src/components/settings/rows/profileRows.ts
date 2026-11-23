@@ -57,6 +57,12 @@ export const profileRows = {
           description: "A tab that you pin shows its title without the name of the site. A name that you gave stays.",
           keywords: ["tidy tab titles", "short titles", "short names", "arc max"],
         },
+        arcCommandBar: {
+          title: "Give the centered command bar the look of Arc",
+          explained: true,
+          description: "The bar is in the middle of the window, with large rows and no buttons below the field.",
+          keywords: ["arc command bar", "spotlight", "centered bar", "bar look"],
+        },
         soundEffects: {
           title: "Play sound effects",
           explained: true,

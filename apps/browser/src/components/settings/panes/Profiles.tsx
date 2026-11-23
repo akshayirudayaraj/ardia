@@ -96,6 +96,7 @@ function AllProfilesSection() {
         <SettingToggle anchor="profiles.closedPeeksCanReopen" />
         <SettingToggle anchor="profiles.soundEffects" />
         <SettingToggle anchor="profiles.hoverCardPreview" />
+        <SettingToggle anchor="profiles.arcCommandBar" />
         <SettingToggle anchor="profiles.instantLinks" />
         <SettingToggle anchor="profiles.tidyPinnedTitles" />
         <Row

@@ -1,11 +1,12 @@
 import type { SearchScope } from "@ardia/core";
 import { memo, type ReactNode, type RefObject } from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Button, capsule, ContextMenuArea, ink, useHover, useTheme } from "../ui";
 import { GlassFill, useGlass } from "../ui/Glass";
 import { GoButton } from "./GoButton";
 import { ScopeChip } from "./ScopeChip";
-import { BAR, GO_BUTTON } from "./tokens";
+import { ARC_BAR, BAR, GO_BUTTON } from "./tokens";
+import { useArcBarLook } from "./arcLook";
 
 type FrameProps = {
   rootRef: RefObject<View | null>;
@@ -51,6 +52,8 @@ export function DropdownFrame({ rootRef, onContextMenu, leadingIcon, scope, fiel
 }
 
 export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, list, rowsHover, pulse, hero, rowHeight, bottom }: FrameProps & { hero: boolean; rowHeight: number; bottom: ReactNode }) {
+  const theme = useTheme();
+  const arc = useArcBarLook() && !hero;
   return (
     <View ref={rootRef}>
       {pulse}
@@ -59,10 +62,10 @@ export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, 
           style={{
             flexDirection: "row",
             alignItems: "center",
-            height: hero ? BAR.panel.heroHeight : rowHeight,
-            paddingLeft: hero ? BAR.panel.heroIconLeft : BAR.panel.iconLeft,
+            height: arc ? ARC_BAR.fieldHeight : hero ? BAR.panel.heroHeight : rowHeight,
+            paddingLeft: arc ? ARC_BAR.iconLeft : hero ? BAR.panel.heroIconLeft : BAR.panel.iconLeft,
             paddingRight: BAR.panel.right,
-            gap: hero ? BAR.panel.heroGap : BAR.panel.gap,
+            gap: arc ? ARC_BAR.gap : hero ? BAR.panel.heroGap : BAR.panel.gap,
           }}
         >
           <View style={ICON_SLOT}>{leadingIcon}</View>
@@ -70,9 +73,10 @@ export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, 
           {field}
         </View>
       </ContextMenuArea>
+      {arc && list ? <View style={{ height: StyleSheet.hairlineWidth, marginHorizontal: ARC_BAR.dividerInset, backgroundColor: theme.divider }} /> : null}
       <View collapsable={false} {...rowsHover}>
         {list}
-        {bottom}
+        {arc ? null : bottom}
       </View>
     </View>
   );

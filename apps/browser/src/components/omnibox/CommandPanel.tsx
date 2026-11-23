@@ -2,7 +2,7 @@ import { OutsidePressArea } from "../ui";
 import { useEffect } from "react";
 import { StyleSheet } from "react-native";
 import { hex, useTheme } from "../ui/theme";
-import { useSidebarSide, useWindowId, useWindowUi } from "../../state/browser/hooks";
+import { useSettings, useSidebarSide, useWindowId, useWindowUi } from "../../state/browser/hooks";
 import { useActiveTabIdWhile } from "../../state/omnibox/hooks";
 import { centredBarLeft, isCentred } from "../../state/omnibox/barPlacement";
 import { usePage } from "../../state/tabs/pageState";
@@ -14,7 +14,8 @@ import { closeNewTabBar } from "../../state/omnibox/newTabBar";
 import type { NewTabTarget } from "../../state/browser/types";
 import { Omnibox } from "./Omnibox";
 import { PanelBox } from "./PanelBox";
-import { BAR, PANEL_TEXT_LEFT } from "./tokens";
+import { ARC_BAR, BAR, PANEL_TEXT_LEFT } from "./tokens";
+import { ArcBarLook } from "./arcLook";
 import { cancelPanel, closePanelToHeroBar, type BarDismissal } from "../../state/omnibox/barState";
 import { closeBlankLittleArdiaOnEscape } from "../../state/littleArdia/actions";
 import { insecureLevel, urlTextLeft } from "../toolbar/Toolbar";
@@ -47,13 +48,14 @@ export function CommandPanel({ windowWidth }: { windowWidth: number }) {
   const toolbarRow = useToolbarRow();
   const controlsBottom = useWindowControlsBottom();
   const sidebarRight = useSidebarSide(windowId) === "right";
+  const arc = useSettings((st) => st.arcCommandBar);
   const overRows = panelCoversRows({ open: panel.open, newTab: !!panel.newTab, centred: centred && !!card, hasActiveTab: !!activeId, sidebarAnchor: !!anchor?.sidebar });
   useEffect(() => {
     if (panel.open) dismissHover();
   }, [panel.open, overRows, windowId]);
   useEffect(() => holdRowsCovered(windowId, overRows), [overRows, windowId]);
   if (!panel.open || !activeId) return null;
-  if (panel.newTab) return card ? <CentredBar windowId={windowId} tabId={activeId} target={panel.newTab} frame={centredFrame(card, windowWidth)} /> : null;
+  if (panel.newTab) return card ? <CentredBar windowId={windowId} tabId={activeId} target={panel.newTab} arc={arc} frame={centredFrame(card, windowWidth, arc)} /> : null;
 
   const room = (left: number, top: number, fallback: number) => (windowWidth > 0 ? windowWidth - left - trailingClearance(top, WINDOW_MARGIN, controlsBottom) : fallback);
   const onCancel = () => cancelPanel(windowId);
@@ -64,11 +66,13 @@ export function CommandPanel({ windowWidth }: { windowWidth: number }) {
 
   if (centred && card) {
     return (
-      <PanelBox frame={centredFrame(card, windowWidth)} surface={surface(radius.hero)}>
-        <OutsidePressArea onOutsidePress={onCancel}>
-          <Omnibox key={activeId} variant="panel" floating tabId={activeId} initialText={panel.initialText} onCancel={onCancel} onDone={onDone} />
-        </OutsidePressArea>
-      </PanelBox>
+      <ArcBarLook.Provider value={arc}>
+        <PanelBox frame={centredFrame(card, windowWidth, arc)} surface={arc ? arcSurface(theme) : surface(radius.hero)}>
+          <OutsidePressArea onOutsidePress={onCancel}>
+            <Omnibox key={activeId} variant="panel" floating tabId={activeId} initialText={panel.initialText} onCancel={onCancel} onDone={onDone} />
+          </OutsidePressArea>
+        </PanelBox>
+      </ArcBarLook.Provider>
     );
   }
   if (!anchor) return null;
@@ -115,22 +119,31 @@ function panelSurface(theme: ReturnType<typeof useTheme>, radius: number) {
   };
 }
 
-function centredFrame(card: Box, windowWidth: number) {
+const arcSurface = (theme: ReturnType<typeof useTheme>) => ({ ...panelSurface(theme, ARC_BAR.radius), ...(theme.dark ? { fill: hex(ARC_BAR.darkFill) } : {}) });
+
+function centredFrame(card: Box, windowWidth: number, arc = false) {
+  if (arc) {
+    const across = windowWidth > 0 ? windowWidth : card.left * 2 + card.width;
+    const width = Math.min(ARC_BAR.width, across - 2 * WINDOW_MARGIN);
+    return { left: Math.round((across - width) / 2), top: card.top + Math.round(card.height * ARC_BAR.topShare), width };
+  }
   const width = barWidth(card.width);
   const left = centredBarLeft(card, width, windowWidth);
   const top = card.top + Math.max(WINDOW_MARGIN, Math.round(card.height * CENTRED_TOP_SHARE));
   return { left, top, width };
 }
 
-function CentredBar({ windowId, tabId, target, frame }: { windowId: string; tabId: string; target: NewTabTarget; frame: { left: number; top: number; width: number } }) {
+function CentredBar({ windowId, tabId, target, arc, frame }: { windowId: string; tabId: string; target: NewTabTarget; arc: boolean; frame: { left: number; top: number; width: number } }) {
   const theme = useTheme();
   const onCancel = () => cancelPanel(windowId);
   const onDone = () => closeNewTabBar(windowId);
   return (
-    <PanelBox frame={frame} surface={panelSurface(theme, radius.hero)}>
-      <OutsidePressArea onOutsidePress={onCancel}>
-        <Omnibox key={`newTab:${target.kind}`} variant="panel" floating tabId={tabId} opensTab={target} onCancel={onCancel} onDone={onDone} />
-      </OutsidePressArea>
-    </PanelBox>
+    <ArcBarLook.Provider value={arc}>
+      <PanelBox frame={frame} surface={arc ? arcSurface(theme) : panelSurface(theme, radius.hero)}>
+        <OutsidePressArea onOutsidePress={onCancel}>
+          <Omnibox key={`newTab:${target.kind}`} variant="panel" floating tabId={tabId} opensTab={target} onCancel={onCancel} onDone={onDone} />
+        </OutsidePressArea>
+      </PanelBox>
+    </ArcBarLook.Provider>
   );
 }

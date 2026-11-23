@@ -88,6 +88,34 @@ export const SUGGESTION = {
   iconBox: 16,
 } as const;
 
+export const ARC_BAR = {
+  width: 764,
+  topShare: 0.34,
+  radius: 12,
+  darkFill: "#1A1A1A",
+  fieldHeight: 63,
+  iconLeft: 22,
+  gap: 11,
+  fieldType: { fontSize: 18, fontWeight: "500" },
+  dividerInset: 11,
+  listX: 9,
+  listTop: 6,
+  listBelow: 11,
+  rows: 5,
+  rowHeight: 46,
+  rowGapY: 2,
+  rowRadius: 8,
+  rowPadX: 10,
+  rowGap: 8,
+  rowType: { fontSize: 15, fontWeight: "600" },
+  hintType: { fontSize: 15, fontWeight: "500" },
+  hintGap: 9,
+  arrowBox: 24,
+  arrowRadius: 6,
+  arrowGlyph: 12,
+  arrowFill: { dark: "rgba(255,255,255,0.08)", light: "rgba(0,0,0,0.06)" },
+} as const;
+
 export const SELECTED_SUGGESTION_ALPHA = { dark: 0.56, light: 0.3 } as const;
 
 export const SCOPE_PULSE = {
