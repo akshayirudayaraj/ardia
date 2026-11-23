@@ -169,10 +169,21 @@ enum KeyEquivalents {
       "firstResponder": responderName(), "hit": hit.map { String(describing: type(of: $0)) } ?? "nil", "root": [inRoot.x, inRoot.y],
     ]
     let restoreKeyWindow = click["asKey"] as? Bool == false ? nil : standInKeyWindow(window)
-    for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+    var steps: [(NSEvent.EventType, NSPoint)] = [(.leftMouseDown, point)]
+    if let toX = click["toX"] as? Double, let toY = click["toY"] as? Double {
+      let end = root.convert(SyntheticInput.localPoint(x: toX, top: toY, in: root), to: nil)
+      for i in 1...8 {
+        let t = CGFloat(i) / 8
+        steps.append((.leftMouseDragged, NSPoint(x: point.x + (end.x - point.x) * t, y: point.y + (end.y - point.y) * t)))
+      }
+      steps.append((.leftMouseUp, end))
+    } else {
+      steps.append((.leftMouseUp, point))
+    }
+    for (type, at) in steps {
       guard let event = NSEvent.mouseEvent(
-        with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
-        windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseDown ? 1 : 0)
+        with: type, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+        windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: type == .leftMouseUp ? 0 : 1)
       else { return done(["error": "no mouse event"]) }
       if type == .leftMouseUp { result["at"] = event.timestamp * 1000 }
       if click["queued"] as? Bool == true { NSApp.postEvent(event, atStart: false) } else { NSApp.sendEvent(event) }

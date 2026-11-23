@@ -37,14 +37,12 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
 - A Boost can set Dark, Sepia or Grayscale colors.
 
-We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work.
+We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work. We also sent drags: a drag moved an Easel card, a drag of its corner changed its size, and a drag in the Capture layer saved that part of the page. We could not open the native menus (the plus menu and the space menu) in a test.
 
 To install the build as an app of its own, run `extras/arc-mode/install.sh`. The script makes `Ardia Arc.app` with its own data folder, so the data of an official Ardia stays as it is. We did a test of the script in a temporary folder: the app started and used its own data folder.
 
 Known problems:
 
-- We did not do a test of a drag for a Capture selection. We did a test of the crop in the native code.
-- We did not do a test of a drag of an Easel card. A hidden instance has no pointer.
 - A test instance has its own clipboard. Thus we did not see the picture of a Capture on the system clipboard.
 
 ## How we made this list
