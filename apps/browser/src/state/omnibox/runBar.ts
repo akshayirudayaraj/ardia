@@ -5,12 +5,13 @@ import type { BrowserCommand } from "../../platform/commands";
 import { moveTabToProfile } from "../browser/actions";
 import { runCommand } from "../commands/commands";
 import { useBrowser } from "../browser/store";
-import { splitOf, type SplitSide } from "../splits/splits";
+import { splitOf, splitTabIds, type SplitSide } from "../splits/splits";
+import { revealTab } from "../sidebar/reveal";
 import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
 import { openSettings } from "../settings/settingsWindows";
-import { isOrganizeId, shownOrganizeContext, sideBySide, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
+import { isOrganizeId, shownOrganizeContext, sideBySide, movedPins, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
 import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
 import { openInternalPage } from "../pages/urls";
 import { renameProfile } from "../profiles/profileMenu";
@@ -39,6 +40,11 @@ async function pickProfileForTab({ s, tab }: OrganizeContext) {
   if (choice) await moveTabToProfile(tab.id, choice);
 }
 
+function focusPane({ split }: OrganizeContext, index: number) {
+  const id = split ? splitTabIds(split)[index] : undefined;
+  if (id) store().activate(id);
+}
+
 function setFoldersCollapsed(c: OrganizeContext, collapsed: boolean) {
   for (const g of windowGroups(c)) if (g.collapsed !== collapsed) store().updateGroup(g.id, { collapsed });
 }
@@ -58,6 +64,12 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:convert": ({ split }) => (split ? store().toggleSplitOrientation(split.id) : undefined),
   "split:remove": ({ tab }) => store().removeTabFromSplit(tab.id),
   "split:exit": ({ split }) => (split ? store().separateSplit(split.id) : undefined),
+  "split:focus1": (c) => focusPane(c, 0),
+  "split:focus2": (c) => focusPane(c, 1),
+  "split:focus3": (c) => focusPane(c, 2),
+  "split:focus4": (c) => focusPane(c, 3),
+  "sidebar:reveal": ({ windowId, tab }) => revealTab(windowId, tab.id),
+  "pins:resetAll": (c) => movedPins(c).forEach((t) => store().returnToPinnedUrl(t.id)),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),

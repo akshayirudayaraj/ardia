@@ -26,6 +26,11 @@ export function splitCandidates({ s, windowId, tab, split }: OrganizeContext): T
     .filter((t) => t.id !== tab.id && !!t.url && !splitTabIdsOf(split)?.includes(t.id));
 }
 
+export const movedPins = ({ s, windowId, tab }: OrganizeContext): Tab[] =>
+  viewTabIds(s, windowId)
+    .map((id) => s.tabs[id]!)
+    .filter((t) => !!t.pin && t.profileId === tab.profileId && !!t.pinnedUrl && !!t.url && t.url !== t.pinnedUrl);
+
 export const windowGroups = ({ s, windowId, tab }: OrganizeContext) =>
   Object.values(s.groups).filter((g) => g.windowId === windowId && g.profileId === tab.profileId);
 
@@ -94,6 +99,48 @@ const DEFS = organizeDefs([
     icon: "rectangle.split.3x1",
     keywords: ["split view", "separate all tabs", "unsplit", "close split view", "end split"],
     shows: (c) => !!c.split,
+  },
+  {
+    id: "split:focus1",
+    title: "Focus Split View Pane 1",
+    icon: "1.square",
+    keywords: ["split view", "jump to pane", "switch pane", "pane 1"],
+    shows: (c) => !!c.split && splitTabIds(c.split).length >= 1 && splitTabIds(c.split)[0] !== c.tab.id,
+  },
+  {
+    id: "split:focus2",
+    title: "Focus Split View Pane 2",
+    icon: "2.square",
+    keywords: ["split view", "jump to pane", "switch pane", "pane 2"],
+    shows: (c) => !!c.split && splitTabIds(c.split).length >= 2 && splitTabIds(c.split)[1] !== c.tab.id,
+  },
+  {
+    id: "split:focus3",
+    title: "Focus Split View Pane 3",
+    icon: "3.square",
+    keywords: ["split view", "jump to pane", "switch pane", "pane 3"],
+    shows: (c) => !!c.split && splitTabIds(c.split).length >= 3 && splitTabIds(c.split)[2] !== c.tab.id,
+  },
+  {
+    id: "split:focus4",
+    title: "Focus Split View Pane 4",
+    icon: "4.square",
+    keywords: ["split view", "jump to pane", "switch pane", "pane 4"],
+    shows: (c) => !!c.split && splitTabIds(c.split).length >= 4 && splitTabIds(c.split)[3] !== c.tab.id,
+  },
+  {
+    id: "sidebar:reveal",
+    title: "Reveal Current Tab in Sidebar",
+    icon: "sidebar.left",
+    keywords: ["reveal tab", "show tab in sidebar", "scroll to tab", "find current tab"],
+    shows: () => true,
+  },
+  {
+    id: "pins:resetAll",
+    title: "Reset All Pinned Tabs",
+    icon: "arrow.uturn.backward",
+    keywords: ["reset pinned tabs", "reset tabs", "back to pinned url", "reset space"],
+    shows: (c) => movedPins(c).length > 0,
   },
   {
     id: "archive:view",
