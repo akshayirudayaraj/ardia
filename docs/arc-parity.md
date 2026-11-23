@@ -18,6 +18,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The command bar has Focus Split View Pane 1 to 4, Reveal Current Tab in Sidebar, and Reset All Pinned Tabs.
 - Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
+- The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
 
 We did a test of each change in a hidden instance. We also looked at window snapshots of the command bar, the Archive page and the Boosts page.
 
@@ -93,10 +94,10 @@ These settings give Arc's layout today. An "Arc mode" preset can set them togeth
 | Today section (unpinned tabs) below a line | bin: "Move to Today in ", "Clear Today tabs" | Has | Ardia has no "Today" label. |
 | Clear button on the line | bin: "Clear unselected Today tabs", "MenuItem title to clear unpinned tabs" | Has | `showClearButton`, ⇧⌘K. |
 | New Tab row in the sidebar | bundle: `ARC_SidebarPlusButton` | Has | `newTabButtonPosition`. |
-| Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Partial: Ardia has a New Tab menu and New Group. It has no one plus menu with these items. | Easels and Notes are missing. |
+| Plus menu: New Folder, New Space, New Easel, New Note, New Split View | bundle: `ARC_SidebarPlusButton`, `ARC_SpaceCreation`; bin: "Space creation dock item" | Has behind a setting: `sidebarFooterButtons` | The menu has New Tab, New Folder, New Split View, New Little Window, New Boost and New Space. Easels and Notes are missing. |
 | Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
-| Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Missing | See section 7. |
-| Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Partial: Ardia shows the profile name in the sidebar header for two or more profiles. It has no header row above the pinned tabs and no show or hide command. | The owner removed a header row on 2026-11-17 (parity §4). |
+| Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Partial: the setting `sidebarFooterButtons` shows a Library button. The button opens the Archive page. | There is no Library panel with sections. |
+| Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Has behind a setting: `sidebarSpaceHeader` | The header shows the name below the Top Apps. It has no icon and no show or hide command. |
 | Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Has | Reveal Current Tab in Sidebar is a command in the bar. It has no key. |
 | Sidebar banners (update is ready, sign in again) | bundle: `ARC_SidebarBanner` | Partial: Ardia has notice cards for clean-up and updates. | Not compared one by one. |
 | Website color in the window chrome | from memory | Has | `extendWebsiteColor`. |

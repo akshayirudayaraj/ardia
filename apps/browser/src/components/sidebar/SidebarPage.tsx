@@ -1,4 +1,5 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { SpaceHeader } from "./SpaceHeader";
 import { Animated, ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { switchOn } from "../../state/app/switches";
 import { ContextMenuArea, space, WindowDragRegion } from "../ui";
@@ -174,6 +175,7 @@ export const SidebarPage = memo(function SidebarPage({ profileId, slot, paging, 
     sharedGeometry.current.newTabAtTop = newTabAtTop;
   });
 
+  const spaceHeader = useSettings((s) => s.sidebarSpaceHeader);
   return (
     <Animated.View
       pointerEvents={current ? "auto" : "none"}
@@ -192,6 +194,7 @@ export const SidebarPage = memo(function SidebarPage({ profileId, slot, paging, 
                       </DragScope>
                     </Animated.View>
                   ) : null}
+                  {spaceHeader ? <SpaceHeader windowId={windowId} profileId={profileId} /> : null}
                   <ScrollEdgeLine edge={scrollEdge} opacity={scrollEdge.opacity} style={{ position: "absolute", left: 0, right: 0, bottom: edgeLift }} />
                 </View>
                 <Animated.View
