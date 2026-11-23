@@ -11,6 +11,7 @@ export const PLUS_MENU: readonly PlusItem[] = [
   { id: "newGroupWithTabs", title: "New Folder", icon: "folder.badge.plus" },
   { id: "split:sideBySide", title: "New Split View", icon: "rectangle.split.2x1", bar: true },
   { id: "newLittleArdia", title: "New Little Window", icon: "macwindow.badge.plus" },
+  { id: "notes:new", title: "New Note", icon: "square.and.pencil", bar: true },
   { id: "boost:edit", title: "New Boost", icon: "paintbrush", bar: true },
   { id: "newProfile", title: "New Space…", icon: "person.crop.circle.badge.plus" },
 ];

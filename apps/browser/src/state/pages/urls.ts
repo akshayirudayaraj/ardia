@@ -16,6 +16,7 @@ export const INTERNAL_PAGES: Record<AppPageHost, { title: string }> = {
   archive: { title: "Archive" },
   boosts: { title: "Boosts" },
   library: { title: "Library" },
+  notes: { title: "Notes" },
 };
 
 const internalUrl = (page: AppPageHost, query?: string) => `ardia://${page}${query ? `?q=${encodeURIComponent(query)}` : ""}`;

@@ -122,6 +122,7 @@ export function TextField({
   onBlur,
   selectOnFocus,
   multiline,
+  height,
   mono,
   invalid,
   disabled,
@@ -141,6 +142,7 @@ export function TextField({
   onBlur?: () => void;
   selectOnFocus?: boolean;
   multiline?: boolean;
+  height?: number;
   mono?: boolean;
   invalid?: boolean;
   width?: DimensionValue;
@@ -152,7 +154,7 @@ export function TextField({
     <OutsidePressArea style={[{ width, opacity: disabled ? opacity.disabled : 1 }, style]}>
       <View
         style={{
-          height: multiline ? MULTILINE_HEIGHT : 24,
+          height: multiline ? (height ?? MULTILINE_HEIGHT) : 24,
           borderRadius: radius.control,
           justifyContent: multiline ? "flex-start" : "center",
           paddingHorizontal: space.m,

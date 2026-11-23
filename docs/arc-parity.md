@@ -19,7 +19,10 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
-- The Library page (`ardia://library`) has the Archive, Downloads, Spaces and Boosts sections.
+- The Library page (`ardia://library`) has the Archive, Downloads, Spaces, Boosts and Notes sections.
+- Notes: `ardia://notes` keeps plain text notes.
+- The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
+- A Boost can set Dark, Sepia or Grayscale colors.
 
 We did a test of each change in a hidden instance. We also looked at window snapshots of the command bar, the Archive page and the Boosts page.
 
@@ -269,7 +272,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Download location, ask each time | bin: "Download location", `arc.promptForDownload` | Has | Per profile. |
 | Media section: screenshots and pictures you made | bin: "Show media from:" | Missing | |
 | History page (⌘Y) | bin: "Opens your History in a new Today tab." | Has | `ardia://history`. |
-| Export Arc data (spaces and tabs) as Markdown | bin: "Button label; exports Arc Spaces and tabs as Markdown.", "Arc Data Export.md" | Missing | Ardia exports bookmarks as HTML only. |
+| Export Arc data (spaces and tabs) as Markdown | bin: "Button label; exports Arc Spaces and tabs as Markdown.", "Arc Data Export.md" | Has | Copy Spaces and Tabs as Markdown in the bar puts the Markdown on the clipboard. |
 
 ## 8. Media
 
@@ -300,7 +303,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Missing | |
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |
-| Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Missing | Arc is removing Notes: "You can still view Arc Notes until %@ ". |
+| Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has plain text notes with a search field. The notes are not rich text and do not open beside a page. | New Note and View Notes are in the bar. The plus menu has New Note. |
 | Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Partial: ⇧⌘2 saves a picture of the part of the page that shows. You cannot select a region. | The picture goes to Downloads and to the clipboard. |
 | Capture the full page | bin: "Capture Full Page" | Missing | |
 | Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Missing | |

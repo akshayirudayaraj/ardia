@@ -10,6 +10,7 @@ import { revealTab } from "../sidebar/reveal";
 import { copyText } from "../../platform/clipboard";
 import { showToast } from "../app/toasts";
 import { spacesMarkdown } from "../profiles/exportMarkdown";
+import { newNote } from "../notes/actions";
 import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
@@ -86,6 +87,8 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     showToast(windowId, "Copied Spaces and Tabs", "Paste the Markdown where you want to keep it.", { icon: "doc.on.clipboard" });
   },
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
+  "notes:new": ({ windowId }) => openInternalPage("notes", windowId, { query: newNote().id }),
+  "notes:view": ({ windowId }) => openInternalPage("notes", windowId),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),

@@ -179,6 +179,20 @@ const DEFS = organizeDefs([
     shows: (c) => Object.values(c.s.windows).some((w) => w.kind === "small"),
   },
   {
+    id: "notes:new",
+    title: "New Note",
+    icon: "square.and.pencil",
+    keywords: ["note", "new note", "write note", "jot"],
+    shows: () => true,
+  },
+  {
+    id: "notes:view",
+    title: "View Notes",
+    icon: "note.text",
+    keywords: ["notes", "all notes", "easels and notes"],
+    shows: () => true,
+  },
+  {
     id: "library:view",
     title: "View Library",
     icon: "books.vertical",

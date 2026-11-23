@@ -17,5 +17,5 @@ const { plusMenuItems } = await import("./footerMenu.ts");
 
 test("the plus menu leaves out what the window can't do now: no split or Boost without a page", () => {
   assert.deepEqual(plusMenuItems(new Set()).map((i) => i.id), ["newTab", "newGroupWithTabs", "newLittleArdia", "newProfile"]);
-  assert.deepEqual(plusMenuItems(new Set(["split:sideBySide", "boost:edit"])).map((i) => i.title), ["New Tab", "New Folder", "New Split View", "New Little Window", "New Boost", "New Space…"]);
+  assert.deepEqual(plusMenuItems(new Set(["split:sideBySide", "boost:edit", "notes:new"])).map((i) => i.title), ["New Tab", "New Folder", "New Split View", "New Little Window", "New Note", "New Boost", "New Space…"]);
 });

@@ -9,15 +9,17 @@ import { Box, Button, Group, Row, Segmented, space, Text, type SegmentOption } f
 import { ArchivePage } from "./ArchivePage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
+import { NotesPage } from "./NotesPage";
 import { PAGE_WIDTH, PageToolbar } from "./PageLayout";
 import { pageList } from "./tokens";
 
-export type LibrarySection = "archive" | "downloads" | "spaces" | "boosts";
+export type LibrarySection = "archive" | "downloads" | "spaces" | "boosts" | "notes";
 const SECTIONS: SegmentOption<LibrarySection>[] = [
   { value: "archive", title: "Archive" },
   { value: "downloads", title: "Downloads" },
   { value: "spaces", title: "Spaces" },
   { value: "boosts", title: "Boosts" },
+  { value: "notes", title: "Notes" },
 ];
 const sectionOf = (q: string): LibrarySection => (SECTIONS.some((s) => s.value === q) ? (q as LibrarySection) : "archive");
 
@@ -35,6 +37,7 @@ export function LibraryPage({ tabId, profileId, section }: { tabId: string; prof
         {shown === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
         {shown === "downloads" && <DownloadsPage tabId={tabId} />}
         {shown === "boosts" && <BoostsPage tabId={tabId} site="" />}
+        {shown === "notes" && <NotesPage tabId={tabId} noteId="" />}
         {shown === "spaces" && <Spaces windowId={windowId} />}
       </View>
     </View>
