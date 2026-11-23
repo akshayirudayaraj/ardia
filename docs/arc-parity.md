@@ -243,7 +243,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Horizontal and vertical layout, convert between them | bin: "Convert to Horizontal Split View", "Add Bottom Split" | Has | |
 | Close a pane | bin: "Closes the Split View page that" | Has | |
 | Separate a page from the split, Separate All Tabs | bin: "Separate Page from Split View.", "Separate All Tabs" | Has | |
-| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Partial: Focus Split View Pane 1 to 4 are commands. You can give them keys in Settings › Shortcuts. They have no default keys. | |
+| Focus pane 1, 2, 3, 4 by key | bin: "Jumps to the first Split View page in your current window." | Has | ⌃⇧1 to ⌃⇧4 focus pane 1 to 4. The keys come from a published list of Arc 1.96 shortcuts. You can change them in Settings › Shortcuts. |
 | Focus next and previous pane | bin: "Jumps to the next Split View page in your current window." | Has | ⌃⇧] and ⌃⇧[. |
 | Open a link in a split (context menu, modifier click) | bin: "Open in Split View" | Has | ⌥⇧-click. |
 | One sidebar row for one split | bin: "Split View Context Menu" | Has | |
