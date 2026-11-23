@@ -1,4 +1,5 @@
 import type { CommandAction } from "@ardia/core";
+import { boostFor, boostHost } from "../site/boosts";
 import { useBrowser, type BrowserState } from "../browser/store";
 import { activeTab, isIncognitoProfile, viewTabIds } from "../browser/model";
 import { hiddenEmptyCard } from "../omnibox/newTabBarPolicy";
@@ -141,6 +142,27 @@ const DEFS = organizeDefs([
     icon: "arrow.uturn.backward",
     keywords: ["reset pinned tabs", "reset tabs", "back to pinned url", "reset space"],
     shows: (c) => movedPins(c).length > 0,
+  },
+  {
+    id: "boost:edit",
+    title: ({ s, tab }) => (boostFor(s.settings.boosts, tab.url) ? "Edit Boost for This Site" : "New Boost"),
+    icon: "paintbrush",
+    keywords: ["boost", "new boost", "edit boost", "custom css", "restyle site", "change font", "text size"],
+    shows: (c) => !!boostHost(c.tab.url),
+  },
+  {
+    id: "boost:toggle",
+    title: ({ s, tab }) => (boostFor(s.settings.boosts, tab.url)?.boost.enabled ? "Turn Off Boost for This Site" : "Turn On Boost for This Site"),
+    icon: "paintbrush.pointed",
+    keywords: ["boost", "disable boost", "enable boost", "toggle boost"],
+    shows: (c) => !!boostFor(c.s.settings.boosts, c.tab.url),
+  },
+  {
+    id: "boost:manage",
+    title: "Manage Boosts",
+    icon: "paintpalette",
+    keywords: ["boosts", "all boosts", "boost list"],
+    shows: () => true,
   },
   {
     id: "archive:view",

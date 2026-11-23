@@ -7,6 +7,7 @@ import { updateLive, updateTab } from "../../state/tabs/actions";
 import { setPageProgress } from "../../state/tabs/pageProgress";
 import { ArchivePage } from "./ArchivePage";
 import { BookmarksPage } from "./BookmarksPage";
+import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
 import { HistoryPage } from "./HistoryPage";
 import { INTERNAL_PAGES, internalPageOf, internalQuery, pluginPageOf, tabDestination } from "../../state/pages/urls";
@@ -38,6 +39,7 @@ export function InternalPage({ contentAreaOf: tabId }: { contentAreaOf: string }
       {page === "bookmarks" && <BookmarksPage key={bookmarkProfile} tabId={tabId} profileId={bookmarkProfile} />}
       {page === "downloads" && <DownloadsPage tabId={tabId} />}
       {page === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
+      {page === "boosts" && <BoostsPage tabId={tabId} site={internalQuery(url)} />}
     </View>
   );
 }

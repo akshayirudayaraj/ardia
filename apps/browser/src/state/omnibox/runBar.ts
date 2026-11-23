@@ -14,6 +14,8 @@ import { openSettings } from "../settings/settingsWindows";
 import { isOrganizeId, shownOrganizeContext, sideBySide, movedPins, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
 import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
 import { openInternalPage } from "../pages/urls";
+import { boostFor, boostHost } from "../site/boosts";
+import { toggleBoost } from "../site/boostApply";
 import { renameProfile } from "../profiles/profileMenu";
 import { isPluginAction, runPluginAction } from "../plugins/commands";
 import { consentToken } from "../telemetry/client";
@@ -70,6 +72,12 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:focus4": (c) => focusPane(c, 3),
   "sidebar:reveal": ({ windowId, tab }) => revealTab(windowId, tab.id),
   "pins:resetAll": (c) => movedPins(c).forEach((t) => store().returnToPinnedUrl(t.id)),
+  "boost:edit": ({ s, windowId, tab }) => openInternalPage("boosts", windowId, { query: boostFor(s.settings.boosts, tab.url)?.host ?? boostHost(tab.url) ?? "" }),
+  "boost:toggle": ({ s, tab }) => {
+    const found = boostFor(s.settings.boosts, tab.url);
+    if (found) toggleBoost(found.host);
+  },
+  "boost:manage": ({ windowId }) => openInternalPage("boosts", windowId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),

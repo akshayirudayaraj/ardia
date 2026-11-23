@@ -1,4 +1,5 @@
 import { WebView } from "../ui";
+import { noteBoostPage } from "../../state/site/boostApply";
 import { type OpenWindowRequest, openFromPage } from "../../state/tabs/openFromPage";
 import type { PageEngine } from "../../state/engines/engines";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -217,6 +218,7 @@ function EngineWebView({ tabId, visible, selected = true, warm, peekOf, engine, 
       onNavigationChange={({ url: reported, title: reportedPageTitle, canGoBack, canGoForward, isLoading, themeColor, themeColorSource, initialDocumentAccessed, committedInitial, committedUrl, committedAt, httpStatus }) => {
         if (consumedCallbackUrl(tabId, reported, committedUrl)) return;
         noteCommit(tabId, committedUrl, committedAt, httpStatus);
+        noteBoostPage(tabId, committedUrl ?? reported, isLoading);
         verificationCodeDocument(tabId, committedAt);
         notePageDocument(tabId, reported, committedUrl, committedAt, isIncognitoProfile(profileId), documentReporter);
         if (reopening.current && reported && !isBlankAddress(reported)) {
