@@ -165,6 +165,20 @@ const DEFS = organizeDefs([
     shows: () => true,
   },
   {
+    id: "spaces:copyMarkdown",
+    title: "Copy Spaces and Tabs as Markdown",
+    icon: "doc.on.clipboard",
+    keywords: ["export", "export spaces", "export tabs", "markdown", "backup tabs"],
+    shows: () => true,
+  },
+  {
+    id: "little:close",
+    title: "Close Little Windows",
+    icon: "xmark.rectangle",
+    keywords: ["close little arc windows", "little arc", "close mini windows"],
+    shows: (c) => Object.values(c.s.windows).some((w) => w.kind === "small"),
+  },
+  {
     id: "library:view",
     title: "View Library",
     icon: "books.vertical",

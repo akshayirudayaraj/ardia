@@ -7,6 +7,9 @@ import { runCommand } from "../commands/commands";
 import { useBrowser } from "../browser/store";
 import { splitOf, splitTabIds, type SplitSide } from "../splits/splits";
 import { revealTab } from "../sidebar/reveal";
+import { copyText } from "../../platform/clipboard";
+import { showToast } from "../app/toasts";
+import { spacesMarkdown } from "../profiles/exportMarkdown";
 import { openExtensionFromMenu } from "../extensions/bridge";
 import { openOptions, shownIn } from "../extensions/actions";
 import { openSplitPane } from "../splits/actions";
@@ -78,6 +81,11 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
     if (found) toggleBoost(found.host);
   },
   "boost:manage": ({ windowId }) => openInternalPage("boosts", windowId),
+  "spaces:copyMarkdown": ({ s, windowId }) => {
+    copyText(spacesMarkdown(s));
+    showToast(windowId, "Copied Spaces and Tabs", "Paste the Markdown where you want to keep it.", { icon: "doc.on.clipboard" });
+  },
+  "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
