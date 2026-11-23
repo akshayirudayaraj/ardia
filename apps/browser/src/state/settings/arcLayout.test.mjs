@@ -16,12 +16,12 @@ test("the Arc layout is the same as the preset file in extras/arc-mode", () => {
   const preset = JSON.parse(readFileSync(new URL("../../../../../extras/arc-mode/config.json", import.meta.url), "utf8")).settings;
   const { shortcuts, ...rest } = preset;
   assert.deepEqual(rest, ARC_LAYOUT);
-  assert.deepEqual(shortcuts, { togglePinnedRow: "cmd+d" });
+  assert.deepEqual(shortcuts, { togglePinnedRow: "cmd+d", toggleAddressBar: "cmd+shift+d" });
 });
 
 test("the patch keeps the shortcuts the user set and adds ⌘D for Move to Pinned; the layout check reads the settings", () => {
   const patch = arcLayoutPatch({ shortcuts: { newTab: ["t", "command", "shift"] } });
-  assert.deepEqual(patch.shortcuts, { newTab: ["t", "command", "shift"], togglePinnedRow: ["d", "command"] });
+  assert.deepEqual(patch.shortcuts, { newTab: ["t", "command", "shift"], togglePinnedRow: ["d", "command"], toggleAddressBar: ["d", "command", "shift"] });
   assert.equal(usesArcLayout({ ...ARC_LAYOUT }), true);
   assert.equal(usesArcLayout({ ...ARC_LAYOUT, addressBar: "toolbar" }), false);
 });

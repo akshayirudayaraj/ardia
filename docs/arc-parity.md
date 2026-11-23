@@ -98,7 +98,7 @@ These settings give Arc's layout. Use Arc Layout in the command bar sets them to
 |---|---|---|---|
 | Vertical sidebar with the tabs | bin: `Arc/SidebarViewController.swift` | Has | parity §4. |
 | Address bar in the sidebar, no toolbar above the page | bin: "Search or Enter URL" | Has behind a setting: `addressBar: "sidebar"` | parity §4. |
-| Show or hide the toolbar (⇧⌘D) | bin: "Shows or hides the toolbar at the top of your window." | Partial: Ardia has `addressBar` and `compactToolbar`, and View › Show Address Bar in Sidebar. It has no default key. | `toggleAddressBar` has no key in `commandCatalog.ts`. |
+| Show or hide the toolbar (⇧⌘D) | bin: "Shows or hides the toolbar at the top of your window." | Has | The Arc layout gives ⇧⌘D to Show Address Bar in Sidebar. The key moves the address bar between the sidebar and a toolbar. Bookmark All Tabs has no key in the Arc layout. |
 | Show or hide the sidebar (⌘S) | bin: "Shows or hides your Sidebar from the left edge of your window." | Has | `toggleSidebar`. A page that uses ⌘S gets the first press. |
 | Hidden sidebar shows when the pointer is at the window edge | from memory | Has | parity §4, "Peek sidebar on hover". |
 | Sidebar on the right | from memory (Arc setting "Sidebar position") | Has behind a setting: `sidebarSide: "right"` | parity §4. |

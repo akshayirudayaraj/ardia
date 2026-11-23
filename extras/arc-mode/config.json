@@ -15,6 +15,6 @@
     "playingNowAcrossProfiles": true,
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,
-    "shortcuts": { "togglePinnedRow": "cmd+d" }
+    "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d" }
   }
 }
