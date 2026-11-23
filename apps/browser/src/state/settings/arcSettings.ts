@@ -38,4 +38,6 @@ const archiveLittleWindowsAfterMinutes: Spec<number | null> = {
 
 const numberKeysSkipTopApps: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
 
-export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const closedPeeksCanReopen: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+
+export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

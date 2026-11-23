@@ -39,6 +39,12 @@ export const profileRows = {
           description: "The name sits below the Top Apps, as the space name does in Arc.",
           keywords: ["space header", "space name", "arc", "sidebar header", "profile name"],
         },
+        closedPeeksCanReopen: {
+          title: "Keep a closed Peek in the Archive",
+          explained: true,
+          description: "Reopen Closed Tab brings the page of a Peek back as a tab, as Arc lets you undo a closed Peek.",
+          keywords: ["peek", "undo closed peek", "reopen peek", "arc", "archive"],
+        },
         numberKeysSkipTopApps: {
           title: "Number shortcuts skip the Top Apps",
           explained: true,

@@ -1,4 +1,6 @@
 import { withEntry } from "../browser/changes";
+import { isIncognitoProfile } from "../browser/model";
+import { closedTabEntry, MAX_CLOSED_TABS } from "../pins/closedTabs";
 import type { StateCreator } from "zustand";
 import type { AdoptId } from "../browser/types";
 import type { BrowserState } from "../browser/store";
@@ -116,7 +118,14 @@ export const createPeekSlice: StateCreator<BrowserState, [], [], PeekSlice> = (s
 
   closePeek(sourceTabId) {
     const s = get();
-    if (s.peeks[sourceTabId]) set(withoutPeek(s, sourceTabId));
+    const peek = s.peeks[sourceTabId];
+    if (!peek) return;
+    const tab = s.tabs[peek.tabId];
+    const w = tab ? s.windows[tab.windowId] : undefined;
+    const next = withoutPeek(s, sourceTabId);
+    if (!s.settings.closedPeeksCanReopen || !tab || !w || w.kind === "private" || isIncognitoProfile(tab.profileId) || !/^https?:\/\//i.test(tab.url)) return set(next);
+    const entry = closedTabEntry(s, tab, { windowId: w.id, index: w.tabIds.length }, Date.now(), null);
+    set({ ...next, closedTabs: [...next.closedTabs, entry].slice(-MAX_CLOSED_TABS) });
   },
 
   peekToTab(windowId, { activate = true, sourceId }: PeekToTabOptions = {}) {

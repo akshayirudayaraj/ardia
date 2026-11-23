@@ -265,7 +265,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Peek buttons: close, expand to a tab, split, at the side of the card | bin: `peeked-modal-controls-alternate-order-enabled` | Has | `peekButtons`. |
 | ⌘O in a Peek opens it as a tab | from memory | Has | |
 | Esc closes a Peek | bin: "Exit the current context. Such as closing a Peek window or exiting fullscreen." | Has | |
-| Undo reopens a closed Peek | bin: "Undo prompt for re-opening a closed Peek" | Missing | An Ardia Peek does not go to Recently Closed. |
+| Undo reopens a closed Peek | bin: "Undo prompt for re-opening a closed Peek" | Has behind a setting: `closedPeeksCanReopen` | A closed Peek goes to the Archive. Reopen Closed Tab opens its page as a tab, not as a Peek. Use Arc Layout turns the setting on. |
 | Mark on the tab that has a Peek | from memory | Has | parity §1. |
 
 ## 7. Library, Archive & Downloads
