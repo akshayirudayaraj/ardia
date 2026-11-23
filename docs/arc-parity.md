@@ -23,7 +23,6 @@ We did a test of each change in a hidden instance. We also looked at window snap
 
 Known problems:
 
-- With `newTabPosition` set to `top`, two or more tabs that open at the same instant can stay invisible in the sidebar. Tabs that open one at a time show correctly.
 - A test instance has its own clipboard. Thus we did not see the picture of a Capture on the system clipboard.
 
 ## How we made this list

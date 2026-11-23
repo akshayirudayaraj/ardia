@@ -281,6 +281,7 @@ function useMotion({ devKey, entries, from, planner, height, enabled, nativeTail
       Animated.timing(opacity, { toValue: 1, duration: appearMs, easing: FADE_EASING, useNativeDriver: true }).start(() => {
         if (!slide.run) setSliding(slide.value, false);
       });
+      setTimeout(() => opacity.setValue(1), appearMs + FRAME_SLACK_MS);
     }
     const consent = consentToken();
     if (plan.appears.length) noteTabMotion(consent, "sidebar", "open", plan.appears.length);
