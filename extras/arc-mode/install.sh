@@ -1,11 +1,10 @@
 #!/bin/zsh
-# Installs the arc-mode Release build as its own app, beside an official Ardia.
-#
-#   extras/arc-mode/install.sh [destination folder] [data folder]
-#
-# The copy gets its own name (Ardia Arc), its own bundle identifier and its own data folder, so it does not touch
-# the data of /Applications/Ardia.app. It is signed ad hoc: macOS asks one time to open it, and it has no updates.
 set -euo pipefail
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
+  echo "extras/arc-mode/install.sh [destination folder] [data folder]"
+  echo "Installs the arc-mode Release build as Ardia Arc.app with its own data folder. The data of an official Ardia stays as it is."
+  exit 0
+fi
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 source_app="$repo/apps/browser/build/Build/Products/Release/Ardia.app"

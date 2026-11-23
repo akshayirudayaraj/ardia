@@ -40,4 +40,6 @@ const numberKeysSkipTopApps: Spec<boolean> = { default: false, valid: (v) => typ
 
 const closedPeeksCanReopen: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
 
-export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };
+const soundEffects: Spec<boolean> = { default: false, valid: (v) => typeof v === "boolean", synced: true, schema: { type: "boolean" } };
+
+export const ARC_SETTING_SPECS = { archiveLittleWindowsAfterMinutes, soundEffects, closedPeeksCanReopen, numberKeysSkipTopApps, boosts, captures, easels, notes, pageThemeColors, sidebarFooterButtons, sidebarSpaceHeader };

@@ -7,6 +7,7 @@ import { useBrowser } from "../browser/store";
 import { isSavedCapture, mergedCaptures, withCapture } from "./captures";
 import { beginCaptureSelect, type Crop } from "./captureSelect";
 import { profileAccentOf } from "../profiles/looks";
+import { playEffect } from "../app/sounds";
 
 export const portraitColor = (accent: string | undefined): string => (accent && /^#[0-9a-f]{6}$/i.test(accent) ? accent : "default");
 
@@ -39,6 +40,7 @@ export async function capturePage(windowId?: string | null, crop: Crop | null = 
   }
   const now = useBrowser.getState();
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
+  playEffect("capture");
   showToast(id, "Capture Copied", "Saved to Downloads.", { icon: "camera.viewfinder", action: { title: "Show", run: () => void revealFile(path) } });
   return path;
 }

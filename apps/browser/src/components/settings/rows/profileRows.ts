@@ -39,6 +39,12 @@ export const profileRows = {
           description: "The name sits below the Top Apps, as the space name does in Arc.",
           keywords: ["space header", "space name", "arc", "sidebar header", "profile name"],
         },
+        soundEffects: {
+          title: "Play sound effects",
+          explained: true,
+          description: "A short sound plays when a Capture is saved.",
+          keywords: ["sounds", "sound effects", "audio feedback", "arc sound effects"],
+        },
         closedPeeksCanReopen: {
           title: "Keep a closed Peek in the Archive",
           explained: true,

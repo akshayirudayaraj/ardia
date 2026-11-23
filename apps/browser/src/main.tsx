@@ -1,4 +1,5 @@
 import "./platform/nativeEvents";
+import { startAdBlockerNotice } from "./state/extensions/adBlockerNotice";
 import "./state/tabs/profileMoveCheck";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { AppRegistry, unstable_batchedUpdates } from "react-native";
@@ -66,6 +67,7 @@ startTabLifecycle();
 startTranslate();
 startReader();
 startHiddenElements();
+startAdBlockerNotice();
 startSync();
 startTelemetry();
 startKillSwitches();

@@ -5,6 +5,7 @@ import { activeTab, resolveWindowId, tabTitle } from "../browser/model";
 import { useBrowser } from "../browser/store";
 import { captureName } from "./capture";
 import { withCapture } from "./captures";
+import { playEffect } from "../app/sounds";
 
 export const MAX_FULL_PAGE_TILES = 40;
 
@@ -88,6 +89,7 @@ export async function captureFullPage(windowId?: string | null): Promise<string 
   if (!path) return fail();
   const now = useBrowser.getState();
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
+  playEffect("capture");
   showToast(id, "Full Page Captured", "Saved to Downloads and copied.", { icon: "camera.viewfinder" });
   return path;
 }

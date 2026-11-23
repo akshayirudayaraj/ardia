@@ -125,7 +125,7 @@ These settings give Arc's layout. Use Arc Layout in the command bar sets them to
 | The last window comes back from the Dock | from memory | Has | parity §1. |
 | Battery Saver notices | bin: "Battery Saver Mode Activated" | Has | parity §1. |
 | Sad tab page and reload | bundle: `ARC_SadTab` | Has | parity §1. |
-| Sound effects | bundle: `ARC_SoundEffects`; bin: "Play Arc sound effects" | Missing | No sound code in `apps/browser/src`. |
+| Sound effects | bundle: `ARC_SoundEffects`; bin: "Play Arc sound effects" | Partial: the setting `soundEffects` plays a system sound when a Capture is saved. | Ardia does not use the sounds of Arc. Other actions have no sound. |
 | Loading indicator with a glow | bundle: `ARC_GlowProgressLoadingIndicator` | Has | Glow in the address field, parity §8. |
 
 ## 2. Spaces & profiles
@@ -333,7 +333,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Site settings: permissions, View Site Settings, All Site Settings | bin: "View Site Settings", "All Site Settings" | Has | |
 | Ad blocker switch for the site | bundle: `ARC_AdBlocking`; bin: "Block Ads & Trackers" | Has | uBlock Origin. |
 | Block cookie banners | bin: "Block Cookie Banners" | Has | |
-| Notice for more than one ad blocker | bin: "Speed up Arc by choosing one ad blocker" | Missing | Low value. |
+| Notice for more than one ad blocker | bin: "Speed up Arc by choosing one ad blocker" | Has | A notice shows one time when an extension that blocks ads is on. |
 | Developer Mode for a site (a bar with console, network and inspect buttons) | bin: "Turn on Developer Mode for this site", "Toggle Network Panel" | Missing | Off in the app. It will come back as a plugin (parity §23). |
 | Translate a page | bundle: `ARC_Translation`; bin: "Translate this page to %@?", "Never Translate This Site" | Has | On-device, macOS 26. |
 | Find in page | bin: "Text field placeholder for Find in Page" | Has | |

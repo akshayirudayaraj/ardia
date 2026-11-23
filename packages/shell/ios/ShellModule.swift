@@ -94,6 +94,9 @@ public class ShellModule: Module {
       }
     }
     AsyncFunction("readText") { () -> String in NSPasteboard.general.string(forType: .string) ?? "" }.runOnQueue(.main)
+    Function("playSound") { (name: String) in
+      DispatchQueue.main.async { NSSound(named: NSSound.Name(name))?.play() }
+    }
     AsyncFunction("importArcCaptures") { (arcFolder: String, destination: String) -> [[String: Any]] in
       let fm = FileManager.default
       let source = URL(fileURLWithPath: (arcFolder as NSString).expandingTildeInPath)

@@ -13,3 +13,4 @@ export const saveCapture = (dataURL: string, name: string, copy: boolean, crop: 
 export const importArcCaptures = (arcFolder: string, destination: string) => Shell.importArcCaptures?.(arcFolder, destination) ?? Promise.resolve([]);
 export const saveStitchedCapture = (tiles: readonly string[], offsets: readonly number[], name: string, copy: boolean): Promise<string | null> =>
   Shell.saveStitchedCapture?.(tiles, offsets, name, copy) ?? Promise.resolve(null);
+export const playSound = (name: string) => void Shell.playSound?.(name);

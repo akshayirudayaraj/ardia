@@ -4,11 +4,11 @@ import { registerHooks } from "node:module";
 
 registerHooks({
   resolve(specifier, context, next) {
-    if (/platform\/(clipboard|files|webviews)$/.test(specifier) || /app\/toasts$/.test(specifier) || /browser\/(model|store)$/.test(specifier) || /profiles\/looks$/.test(specifier) || /\.\/captures$/.test(specifier) || /\.\/captureSelect$/.test(specifier)) return { url: "stub:empty", shortCircuit: true };
+    if (/platform\/(clipboard|files|webviews)$/.test(specifier) || /app\/(toasts|sounds)$/.test(specifier) || /browser\/(model|store)$/.test(specifier) || /profiles\/looks$/.test(specifier) || /\.\/captures$/.test(specifier) || /\.\/captureSelect$/.test(specifier)) return { url: "stub:empty", shortCircuit: true };
     return next(specifier, context);
   },
   load(url, context, next) {
-    if (url === "stub:empty") return { format: "module", source: "export const saveCapture = 0, importArcCaptures = 0, profileAccentOf = 0, isSavedCapture = 0, mergedCaptures = 0, withCapture = 0, beginCaptureSelect = 0, revealFile = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0;", shortCircuit: true };
+    if (url === "stub:empty") return { format: "module", source: "export const playEffect = 0, saveCapture = 0, importArcCaptures = 0, profileAccentOf = 0, isSavedCapture = 0, mergedCaptures = 0, withCapture = 0, beginCaptureSelect = 0, revealFile = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0;", shortCircuit: true };
     return next(url, context);
   },
 });

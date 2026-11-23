@@ -4,11 +4,11 @@ import { registerHooks } from "node:module";
 
 registerHooks({
   resolve(specifier, context, next) {
-    if (/platform\/(clipboard|webviews)$|app\/toasts$|browser\/(model|store)$|\.\/capture$|\.\/captures$/.test(specifier)) return { url: "stub:full", shortCircuit: true };
+    if (/platform\/(clipboard|webviews)$|app\/(toasts|sounds)$|browser\/(model|store)$|\.\/capture$|\.\/captures$/.test(specifier)) return { url: "stub:full", shortCircuit: true };
     return next(specifier, context);
   },
   load(url, context, next) {
-    if (url === "stub:full") return { format: "module", source: "export const saveStitchedCapture = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0, captureName = 0, withCapture = 0;", shortCircuit: true };
+    if (url === "stub:full") return { format: "module", source: "export const playEffect = 0, saveStitchedCapture = 0, webviews = 0, showToast = 0, activeTab = 0, resolveWindowId = 0, tabTitle = 0, useBrowser = 0, captureName = 0, withCapture = 0;", shortCircuit: true };
     return next(url, context);
   },
 });
