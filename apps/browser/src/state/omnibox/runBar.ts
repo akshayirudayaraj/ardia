@@ -13,7 +13,8 @@ import { spacesMarkdown } from "../profiles/exportMarkdown";
 import { newNote } from "../notes/actions";
 import { newEasel } from "../easels/actions";
 import { openLittleArdia } from "../littleArdia/actions";
-import { importArcCaptureFiles } from "../pages/capture";
+import { capturePage, importArcCaptureFiles } from "../pages/capture";
+import { joinNextMeeting } from "../live/joinNext";
 import { captureFullPage } from "../pages/captureFull";
 import { arcLayoutPatch } from "../settings/arcLayout";
 import { TAB_VOLUMES, tabVolumeScript } from "../media/tabVolume";
@@ -134,6 +135,9 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "notes:beside": ({ windowId, tab }) => void openSplitPane(windowId, { url: `ardia://notes?q=${newNote().id}`, anchorTabId: tab.id, side: "right" }),
   "notes:view": ({ windowId }) => openInternalPage("notes", windowId),
   "library:view": ({ windowId }) => openInternalPage("library", windowId),
+  "pins:replace": ({ tab }) => store().setPinnedUrl(tab.id),
+  "meeting:joinNext": ({ windowId }) => joinNextMeeting(windowId),
+  "capture:portrait": ({ windowId }) => void capturePage(windowId, null, true),
   "spaces:manage": ({ windowId }) => openInternalPage("library", windowId, { query: "spaces" }),
   "spaces:themeColor": ({ tab }) => openSettings("profiles", tab.profileId),
   "archive:view": ({ windowId }) => openInternalPage("archive", windowId),

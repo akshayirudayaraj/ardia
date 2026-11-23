@@ -287,6 +287,9 @@ const DEFS = organizeDefs([
     keywords: ["library", "open library", "spaces", "manage spaces", "space manager"],
     shows: () => true,
   },
+  { id: "pins:replace", title: "Replace Pin with Current Page", icon: "pin", keywords: ["replace pinned url", "update pin"], shows: (c) => !!c.tab.pin && !!c.tab.url && c.tab.url !== c.tab.pinnedUrl },
+  { id: "meeting:joinNext", title: "Join Next Video Conference", icon: "video", keywords: ["join meeting", "next meeting", "zoom", "meet", "call"], shows: () => true },
+  { id: "capture:portrait", title: "Capture in Portrait Mode", icon: "person.crop.rectangle", keywords: ["capture", "portrait", "screenshot background"], shows: (c) => !!c.tab.url },
   { id: "spaces:manage", title: "Manage Spaces", icon: "square.stack.3d.up", keywords: ["space manager", "search spaces", "rearrange spaces"], shows: () => true },
   { id: "spaces:themeColor", title: "Edit Theme Color", icon: "paintpalette", keywords: ["theme", "space color", "profile color"], shows: () => true },
   {

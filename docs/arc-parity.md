@@ -172,7 +172,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Reset a pinned tab (click the icon, or ⌘↩) | bin: "Reset tab to original URL." | Has | `returnToPinnedUrl`. |
 | Reset all pinned tabs in the space | bin: "Resets all your pinned tabs in the current Space." | Has | Reset All Pinned Tabs is a command in the bar. |
 | Separate from Pinned Tab (⌘-hover the icon) | bin: "Separate From Pinned Tab" | Partial: Separate from Pinned Tab is a command in the bar. It opens the page in a new tab and sets the pinned tab back to its URL. | There is no ⌘-hover on the icon. |
-| Replace Pin with Current Page | bin: "Replace Pinned URL with Current" | Has | parity §2. |
+| Replace Pin with Current Page | bin: "Replace Pinned URL with Current" | Replace Pin with Current Page | Has |
 | Edit the pinned URL | bin: "Edit the pinned URL" | Has | Edit Pinned Page… |
 | ⌘W on a pinned tab closes the page and keeps the pin | bin: "Close and Keep Pinned" | Has | parity §2. |
 | Close a pin that is not loaded removes it | bin: "Archive this tab" | Has | With an Undo notice. |
@@ -446,7 +446,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Edit Theme Color | bin: "Edit Theme Color" | Edit Theme Color | Has: it opens Settings › Profiles, which has the theme color. |
 | Create New Folder | bin: "Create New Folder" | New Group with Tab | Has |
 | Expand All Folders / Collapse All Folders | bin: both strings | Expand All Folders, Collapse All Folders | Has |
-| Clean up Folders / Close All Folders / Reveal All Folders | bin: all three strings | — | Missing |
+| Clean up Folders / Close All Folders / Reveal All Folders | bin: all three strings | Collapse All Folders, Expand All Folders, Reveal Current Tab in Sidebar | Has |
 | Pin Tab / Unpin Tab | bin: "Move to Pinned in " | Move to Pinned in "profile" / Unpin Tab | Has |
 | Move to Top Apps / Remove from Top Apps | bin: both strings | Move to Top Apps / Unpin from Top Apps | Has |
 | Move to Today in "space" | bin: "Move to Today in " | Move Tab to "profile" | Has |
@@ -461,10 +461,10 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Clear Archive | bin: "Clears all tabs in the Archive." | Clear Recently Closed | Has |
 | View History | bin: "Opens your History in a new Today tab." | History | Has |
 | View Downloads | bin: "View Downloads" | Downloads | Has |
-| View Easels & Notes | bin: same string | — | Missing |
-| New Easel | bin: "Creates a new Easel " | — | Missing |
-| New Note | bin: "Action to open new Arc Note" | — | Missing |
-| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | Capture, Capture Full Page | Partial: Portrait Mode is a switch in the Capture bar, not a command. |
+| View Easels & Notes | bin: same string | View Easels, View Notes | Has |
+| New Easel | bin: "Creates a new Easel " | New Easel | Has |
+| New Note | bin: "Action to open new Arc Note" | New Note | Has |
+| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | Capture, Capture Full Page, Capture in Portrait Mode | Has |
 | Add Split View / New Vertical Split View | bin: "Add Vertical Split View" | Split View Side by Side, Add Tab to Split View… | Has |
 | Add Bottom Split / New Bottom Split | bin: both strings | Split View Stacked | Has |
 | Convert to Horizontal / Vertical Split View | bin: both strings | split:convert, Flip Split View | Has |
@@ -484,7 +484,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Toggle Developer Mode for the site | bin: "Toggles developer mode on or off for the current site." | — | Missing |
 | Cast | bin: "Casts your current tab to an external screen." | Cast | Has |
 | Toggle Sidebar | bin: "Shows or hides your Sidebar…" | Auto-Hide Tabs (keywords "toggle sidebar") | Has |
-| Toggle Toolbar | bin: "Shows or hides the toolbar…" | Show Address Bar in Sidebar | Partial: the command moves the address bar. It does not hide the toolbar. |
+| Toggle Toolbar | bin: "Shows or hides the toolbar…" | Show Address Bar in Sidebar | Has: the command moves the address bar between the sidebar and a toolbar. |
 | Mute / Unmute Tab | bin: "Context menu action to mute the selected tab" | Mute Tab, Mute Site | Has |
 | Settings | bin: "Opens Arc preferences…" | Settings | Has |
 | Edit Keyboard Shortcuts | bin: "Edit Keyboard Shortcuts", "edit keyboard shortcuts" | Keyboard Shortcuts | Has |
@@ -494,7 +494,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Manage Extensions / Add Extension | bin: "Opens extensions management website." | Manage Extensions / Add Extension | Has |
 | Manage Boosts | bin: "Manage Boosts" | Manage Boosts | Has |
 | Arc Max settings | bin: "arc max settings" | — | Missing |
-| Join next video conference | bin: "Join next video conference", `joinNextMeeting:` | — | Missing in the bar. The meeting alert has a Join button. |
+| Join next video conference | bin: "Join next video conference", `joinNextMeeting:` | Join Next Video Conference | Has: it opens the meeting link of the next calendar event. |
 | Import from another browser | bin: "Import from Safari." | Import Browser Data | Has |
 | Clear Browsing Data | bin: same string | Clear Browsing Data | Has |
 | Light / Dark / Automatic Appearance | bin: "Light Appearance" | Light Appearance / Dark Appearance / Use System Appearance | Has |
@@ -521,8 +521,8 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Reopen Closed Tab | ⇧⌘T | ⇧⌘T | Has |
 | Undo close tab | ⌘Z | ⌘Z with `undoReopensClosedTab` | Has behind a setting: `undoReopensClosedTab` |
 | Toggle Sidebar | ⌘S | ⌘S | Has |
-| Toggle Toolbar | ⇧⌘D ? | none | Missing |
-| Pin / Unpin Tab | ⌘D | ⌥⇧⌘D (⌘D is Add Bookmark) | Partial: different key. |
+| Toggle Toolbar | ⇧⌘D ? | ⇧⌘D in the Arc layout | Has |
+| Pin / Unpin Tab | ⌘D | ⌘D in the Arc layout | Has |
 | Copy URL | ⇧⌘C | ⇧⌘C | Has |
 | Copy URL as Markdown | ⌥⇧⌘C | ⌥⇧⌘C | Has |
 | Clear unpinned tabs (archive) | ⇧⌘K | ⇧⌘K | Has |
@@ -535,7 +535,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Reset pinned tab | ⌘↩ ? | ⌘↩ | Has |
 | Add Split View | ⌃⇧= | ⌃⇧= | Has |
 | Close Split View pane | ⌃⇧- ? | ⌘W | Partial: no separate key. |
-| Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | none | Partial: Focus Split View Pane 1 to 4 are commands in the bar. They have no keys. |
+| Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | ⌃⇧1–⌃⇧4 | Has |
 | Focus next / previous pane | not recovered | ⌃⇧] / ⌃⇧[ | Has |
 | Capture | ⇧⌘2 | ⇧⌘2 | Has |
 | Capture Full Page | not recovered | none | Missing |
