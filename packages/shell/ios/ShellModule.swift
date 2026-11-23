@@ -93,10 +93,16 @@ public class ShellModule: Module {
       }
     }
     AsyncFunction("readText") { () -> String in NSPasteboard.general.string(forType: .string) ?? "" }.runOnQueue(.main)
-    AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool) -> String? in
+    AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool, crop: [Double]) -> String? in
       let encoded = dataURL.hasPrefix("data:") ? dataURL.firstIndex(of: ",").map { String(dataURL[dataURL.index(after: $0)...]) } : dataURL
-      guard let encoded, let raw = Data(base64Encoded: encoded), let bitmap = NSBitmapImageRep(data: raw),
-        let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
+      guard let encoded, let raw = Data(base64Encoded: encoded), let whole = NSBitmapImageRep(data: raw) else { return nil }
+      var bitmap = whole
+      if crop.count == 4, let image = whole.cgImage {
+        let w = Double(image.width), h = Double(image.height)
+        let rect = CGRect(x: crop[0] * w, y: crop[1] * h, width: crop[2] * w, height: crop[3] * h).integral
+        if let part = image.cropping(to: rect) { bitmap = NSBitmapImageRep(cgImage: part) }
+      }
+      guard let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
         let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
       else { return nil }
       let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".")

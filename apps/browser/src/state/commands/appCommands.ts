@@ -1,6 +1,6 @@
 import { openTaskManager } from "../../platform/performance";
 import { copyText } from "../../platform/clipboard";
-import { capturePage } from "../pages/capture";
+import { startCapture } from "../pages/capture";
 import { engineInfo, systemInfo, updaterState } from "../../platform/app";
 import { redoOnboarding } from "../onboarding/onboarding";
 import { openVideoTour, startToolTour } from "../onboarding/tour";
@@ -16,7 +16,7 @@ import { PLATFORM_TERMS } from "../../lib/platformTerms";
 export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string | null) => void>> = {
   reportProblem: (windowId) => reportProblem(windowId),
   copyDiagnostics: () => void diagnostics().then(copyText),
-  capturePage: (windowId) => void capturePage(windowId),
+  capturePage: (windowId) => startCapture(windowId),
   copyLastFreeze: () => void copyText(lastFreezeText(localFreezes())),
   showOnboarding: (windowId) => void redoOnboarding(windowId),
   toolTour: (windowId) => void startToolTour(windowId),

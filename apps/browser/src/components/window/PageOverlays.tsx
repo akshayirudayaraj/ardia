@@ -21,6 +21,8 @@ import { SharePicker } from "../media/SharePicker";
 import { CastPicker } from "../media/CastPicker";
 import { DEVICE_CHOOSER_WIDTH, DeviceChooser } from "../site/DeviceChooser";
 import { SwipeOverlay } from "./SwipeOverlay";
+import { CaptureOverlay } from "./CaptureOverlay";
+import { useCaptureSelect } from "../../state/pages/captureSelect";
 import { HISTORY_MENU_WIDTH, HistoryPopover, underButton } from "./HistoryPopover";
 import { TabWebView } from "./TabWebView";
 import { fitLeft, historyMenuLeft, pageSurfaceLeft, type PageAnchor, type PageSurface } from "./pageAnchors";
@@ -71,6 +73,7 @@ export function PageOverlays({
   const overlays = useKeptOverlays(on & ~OVERLAY.control, shown);
   const control = useEligibleGate((on & OVERLAY.control) !== 0, cliPill);
   const has = overlays.has;
+  const capturing = useCaptureSelect((s) => s.tabId === tabId);
   useEffect(startPopoverEscape, []);
   return (
     <>
@@ -96,6 +99,7 @@ export function PageOverlays({
       {!newTabShown && has("deviceChooser") && <DeviceChooser tabId={tabId} {...at("prompt", DEVICE_CHOOSER_WIDTH)} />}
       {has("castPicker") && <CastPicker tabId={tabId} paneWidth={width} />}
       <SwipeOverlay tabId={tabId} />
+      {capturing && <CaptureOverlay windowId={windowId} />}
       {popovers && has("historyMenu") && <HistoryPopover tabId={tabId} windowId={windowId} top={POPOVER_MARGIN} left={historyMenuAt(anchor, width)} />}
       {has("selection") && <SelectionPopover tabId={tabId} />}
     </>

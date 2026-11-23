@@ -5,6 +5,7 @@ import { showToast } from "../app/toasts";
 import { activeTab, resolveWindowId, tabTitle } from "../browser/model";
 import { useBrowser } from "../browser/store";
 import { withCapture } from "./captures";
+import { beginCaptureSelect, type Crop } from "./captureSelect";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -15,13 +16,20 @@ export function captureName(title: string, at: Date): string {
   return `Capture ${day} at ${time}${page ? ` ${page}` : ""}`;
 }
 
-export async function capturePage(windowId?: string | null): Promise<string | null> {
+export function startCapture(windowId?: string | null) {
+  const s = useBrowser.getState();
+  const id = resolveWindowId(s, windowId);
+  const tab = id ? activeTab(s, id) : undefined;
+  if (tab?.url) beginCaptureSelect(tab.id);
+}
+
+export async function capturePage(windowId?: string | null, crop: Crop | null = null): Promise<string | null> {
   const s = useBrowser.getState();
   const id = resolveWindowId(s, windowId);
   const tab = id ? activeTab(s, id) : undefined;
   if (!id || !tab?.url) return null;
   const picture = await webviews.get(tab.id)?.capturePicture(1).catch(() => null);
-  const path = picture ? await saveCapture(picture.data, captureName(tabTitle(tab), new Date()), true).catch(() => null) : null;
+  const path = picture ? await saveCapture(picture.data, captureName(tabTitle(tab), new Date()), true, crop).catch(() => null) : null;
   if (!path) {
     showToast(id, "Couldn't Capture This Page", "Try again when the page is showing.", { icon: "exclamationmark.triangle" });
     return null;

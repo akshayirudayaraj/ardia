@@ -16,7 +16,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Archive page (`ardia://archive`) shows closed tabs and cleaned tabs. It has a search field, a filter, and a restore action.
 - The preset `extras/arc-mode/config.json` sets the Arc layout and makes ⌘D the shortcut for Move to Pinned.
 - The command bar has Focus Split View Pane 1 to 4, Reveal Current Tab in Sidebar, and Reset All Pinned Tabs.
-- Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
+- Capture (⇧⌘2, File › Capture) lets you select a part of the page or the whole page. It saves the picture to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
 - The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts, Notes and Easels sections.
@@ -31,6 +31,7 @@ We did a test of each change in a hidden instance. We also looked at window snap
 
 Known problems:
 
+- We did not do a test of a drag for a Capture selection. We did a test of the crop in the native code.
 - We did not do a test of a drag of an Easel card. A hidden instance has no pointer.
 - Capture Full Page is not possible now. The call that reads a value from a page (`evaluate`) did not answer in a test instance.
 - A test instance has its own clipboard. Thus we did not see the picture of a Capture on the system clipboard.
@@ -309,7 +310,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has plain text notes with a search field. The notes are not rich text and do not open beside a page. | New Note and View Notes are in the bar. The plus menu has New Note. |
-| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Partial: ⇧⌘2 saves a picture of the part of the page that shows. You cannot select a region. | The picture goes to Downloads and to the clipboard. |
+| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to Downloads, the clipboard and the Media section. |
 | Capture the full page | bin: "Capture Full Page" | Missing | |
 | Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Missing | |
 | Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |

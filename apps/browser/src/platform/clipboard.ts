@@ -8,4 +8,5 @@ export const copyLink = (link: LinkText) => Shell.copyText(link);
 export const copyAddress = (url: CleanedUrl) => (Shell.copyURL ? Shell.copyURL(url) : Shell.copyText(url));
 export const copyUncleanedUrl = (url: string) => Shell.copyText(url);
 export const readText = () => Shell.readText();
-export const saveCapture = (dataURL: string, name: string, copy: boolean): Promise<string | null> => Shell.saveCapture?.(dataURL, name, copy) ?? Promise.resolve(null);
+export const saveCapture = (dataURL: string, name: string, copy: boolean, crop: readonly number[] | null = null): Promise<string | null> =>
+  Shell.saveCapture?.(dataURL, name, copy, crop ?? []) ?? Promise.resolve(null);
