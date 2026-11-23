@@ -96,6 +96,13 @@ const DEFS = organizeDefs([
     shows: (c) => !!c.split,
   },
   {
+    id: "archive:view",
+    title: "View Archive",
+    icon: "archivebox",
+    keywords: ["archive", "archived tabs", "closed tabs", "recently closed", "recently cleaned"],
+    shows: () => true,
+  },
+  {
     id: "folders:expandAll",
     title: "Expand All Folders",
     icon: "folder",

@@ -5,6 +5,7 @@ import { currentTab } from "../../state/browser/current";
 import { useTabBookmarkProfileId } from "../../state/bookmarks/hooks";
 import { updateLive, updateTab } from "../../state/tabs/actions";
 import { setPageProgress } from "../../state/tabs/pageProgress";
+import { ArchivePage } from "./ArchivePage";
 import { BookmarksPage } from "./BookmarksPage";
 import { DownloadsPage } from "./DownloadsPage";
 import { HistoryPage } from "./HistoryPage";
@@ -36,6 +37,7 @@ export function InternalPage({ contentAreaOf: tabId }: { contentAreaOf: string }
       {page === "history" && <HistoryPage tabId={tabId} profileId={profileId} initialQuery={internalQuery(url)} />}
       {page === "bookmarks" && <BookmarksPage key={bookmarkProfile} tabId={tabId} profileId={bookmarkProfile} />}
       {page === "downloads" && <DownloadsPage tabId={tabId} />}
+      {page === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
     </View>
   );
 }

@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { archiveEntries, type ArchiveEntry } from "./archive";
 import { useShallow } from "zustand/react/shallow";
 import { useBrowser } from "../browser/store";
 import { useTabState } from "../tabs/tabStateWatch";
@@ -26,3 +28,11 @@ export const useSelectionInGroup = (windowId: string, groupId: string) =>
     const selection = s.selection[windowId];
     return !!selection?.length && !!s.groups[groupId]?.tabIds.some((id) => selection.includes(id));
   });
+
+export function useArchive(windowId: string, profileId: string): ArchiveEntry[] {
+  const closedTabs = useBrowser((s) => s.closedTabs);
+  const cleanedTabs = useBrowser((s) => s.cleanedTabs);
+  const privateCleanedTabs = useBrowser((s) => s.privateCleanedTabs);
+  const windows = useBrowser((s) => s.windows);
+  return useMemo(() => archiveEntries({ windows, closedTabs, cleanedTabs, privateCleanedTabs }, windowId, profileId), [windows, closedTabs, cleanedTabs, privateCleanedTabs, windowId, profileId]);
+}

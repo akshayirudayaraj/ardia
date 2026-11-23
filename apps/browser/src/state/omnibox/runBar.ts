@@ -12,6 +12,7 @@ import { openSplitPane } from "../splits/actions";
 import { openSettings } from "../settings/settingsWindows";
 import { isOrganizeId, shownOrganizeContext, sideBySide, splitCandidates, windowGroups, type OrganizeContext, type OrganizeId } from "./organizeActions";
 import { clearSiteDataAfterConfirm } from "../site/reloadMenu";
+import { openInternalPage } from "../pages/urls";
 import { renameProfile } from "../profiles/profileMenu";
 import { isPluginAction, runPluginAction } from "../plugins/commands";
 import { consentToken } from "../telemetry/client";
@@ -57,6 +58,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   "split:convert": ({ split }) => (split ? store().toggleSplitOrientation(split.id) : undefined),
   "split:remove": ({ tab }) => store().removeTabFromSplit(tab.id),
   "split:exit": ({ split }) => (split ? store().separateSplit(split.id) : undefined),
+  "archive:view": ({ windowId }) => openInternalPage("archive", windowId),
   "folders:expandAll": (c) => setFoldersCollapsed(c, false),
   "folders:collapseAll": (c) => setFoldersCollapsed(c, true),
   "site:clearCookies": ({ tab }) => void clearSiteDataAfterConfirm(tab, new URL(tab.url).origin),
