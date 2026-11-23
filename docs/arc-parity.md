@@ -15,8 +15,16 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Split view holds a maximum of 4 panes.
 - The Archive page (`ardia://archive`) shows closed tabs and cleaned tabs. It has a search field, a filter, and a restore action.
 - The preset `extras/arc-mode/config.json` sets the Arc layout and makes ⌘D the shortcut for Move to Pinned.
+- The command bar has Focus Split View Pane 1 to 4, Reveal Current Tab in Sidebar, and Reset All Pinned Tabs.
+- Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
+- Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 
-We did a test of each change in a hidden instance. We did not look at the changes in a window.
+We did a test of each change in a hidden instance. We also looked at window snapshots of the command bar, the Archive page and the Boosts page.
+
+Known problems:
+
+- With `newTabPosition` set to `top`, two or more tabs that open at the same instant can stay invisible in the sidebar. Tabs that open one at a time show correctly.
+- A test instance has its own clipboard. Thus we did not see the picture of a Capture on the system clipboard.
 
 ## How we made this list
 
@@ -90,7 +98,7 @@ These settings give Arc's layout today. An "Arc mode" preset can set them togeth
 | Space switcher icons at the bottom of the sidebar | bin: "Drag to Reorder Space" | Has | parity §5. `showProfileDots`. |
 | Library button at the bottom of the sidebar | bin: `LibraryData`; "Saved to Library" | Missing | See section 7. |
 | Space header (name and icon above the pinned tabs), show or hide | bin: "Show Space Header", "Hide Space Header" | Partial: Ardia shows the profile name in the sidebar header for two or more profiles. It has no header row above the pinned tabs and no show or hide command. | The owner removed a header row on 2026-11-17 (parity §4). |
-| Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Partial: Ardia shows a pill that scrolls to the selected tab. It has no command. | parity §2. |
+| Reveal the current tab in the sidebar | bin: "Reveals the current tab in your Sidebar." | Has | Reveal Current Tab in Sidebar is a command in the bar. It has no key. |
 | Sidebar banners (update is ready, sign in again) | bundle: `ARC_SidebarBanner` | Partial: Ardia has notice cards for clean-up and updates. | Not compared one by one. |
 | Website color in the window chrome | from memory | Has | `extendWebsiteColor`. |
 | Full screen like Arc (no window buttons at rest) | from memory | Has | parity §1. |
@@ -137,7 +145,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Pinned tabs keep their URL | bin: "Back to Pinned URL" | Has | parity §2. |
 | A pinned tab away from its URL shows "/" and the new title | from memory | Has | parity §2. |
 | Reset a pinned tab (click the icon, or ⌘↩) | bin: "Reset tab to original URL." | Has | `returnToPinnedUrl`. |
-| Reset all pinned tabs in the space | bin: "Resets all your pinned tabs in the current Space." | Missing | No command found. |
+| Reset all pinned tabs in the space | bin: "Resets all your pinned tabs in the current Space." | Has | Reset All Pinned Tabs is a command in the bar. |
 | Separate from Pinned Tab (⌘-hover the icon) | bin: "Separate From Pinned Tab" | Missing | The parity document says "isn't done". |
 | Replace Pin with Current Page | bin: "Replace Pinned URL with Current" | Has | parity §2. |
 | Edit the pinned URL | bin: "Edit the pinned URL" | Has | Edit Pinned Page… |
@@ -282,17 +290,17 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
-| Boosts: change the colors, fonts and text size of a site | bundle: `ARC_BoostsEditor`, `ARC_BoostsDialog`; bin: "Edit the Internet with Boosts", "Advanced color controls", "Change text size" | Missing | |
+| Boosts: change the colors, fonts and text size of a site | bundle: `ARC_BoostsEditor`, `ARC_BoostsDialog`; bin: "Edit the Internet with Boosts", "Advanced color controls", "Change text size" | Partial: a Boost sets the text size and the font. It has no color controls. | You can set colors with CSS in the Boost. |
 | Boosts: Zap (hide elements of a site) | bin: "Zap all related elements", "Copy selector for this" | Partial: Ardia has Hide Element… (⇧⌘H). The rules are uBlock Origin filters. | Chromium tabs only. |
-| Boosts: custom CSS and JavaScript for a site | from memory | Partial: Ardia has `platform/userScripts.ts` (Ardia Scripts). | We did not read how a user adds a script. |
+| Boosts: custom CSS and JavaScript for a site | from memory | Has | `ardia://boosts`. The JavaScript runs one time for each page, after the document loads. |
 | Boosts: share, install from a link, gallery | bin: "Add this Boost to Arc?", "Delete and unshare this Boost?" | Missing | Needs The Browser Company's servers. |
-| Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Missing | |
+| Manage Boosts, on or off for each site | bin: "Manage Boosts", "Enable Boosts on websites you visit" | Has | Manage Boosts in the bar. Each Boost has an on and off switch. |
 | Websites can read the space theme colors | bin: "Allow websites to get your theme data" | Missing | Arc gives CSS variables to pages (from memory). |
 | Easels (a canvas for captures, text and shapes) | bundle: `ARC_EaselUI`; bin: "Creates a new Easel " | Missing | |
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Missing | Export your Easels from Arc before 2026-12-22. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Missing | Arc is removing Notes: "You can still view Arc Notes until %@ ". |
-| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Missing | No capture code in `apps/browser/src`. |
+| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Partial: ⇧⌘2 saves a picture of the part of the page that shows. You cannot select a region. | The picture goes to Downloads and to the clipboard. |
 | Capture the full page | bin: "Capture Full Page" | Missing | |
 | Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Missing | |
 | Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |
@@ -431,7 +439,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | View Easels & Notes | bin: same string | — | Missing |
 | New Easel | bin: "Creates a new Easel " | — | Missing |
 | New Note | bin: "Action to open new Arc Note" | — | Missing |
-| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | — | Missing |
+| Capture / Capture Full Page / Capture in Portrait Mode | bin: all three | Capture | Partial: Capture only. No full page and no Portrait Mode. |
 | Add Split View / New Vertical Split View | bin: "Add Vertical Split View" | Split View Side by Side, Add Tab to Split View… | Has |
 | Add Bottom Split / New Bottom Split | bin: both strings | Split View Stacked | Has |
 | Convert to Horizontal / Vertical Split View | bin: both strings | split:convert, Flip Split View | Has |
@@ -459,7 +467,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Link Preferences | bin: "link preferences" | — | Missing in the bar. |
 | Manage Passwords | bin: "Action to manage passwords" | — | Missing in the bar. |
 | Manage Extensions / Add Extension | bin: "Opens extensions management website." | Manage Extensions / Add Extension | Has |
-| Manage Boosts | bin: "Manage Boosts" | — | Missing |
+| Manage Boosts | bin: "Manage Boosts" | Manage Boosts | Has |
 | Arc Max settings | bin: "arc max settings" | — | Missing |
 | Join next video conference | bin: "Join next video conference", `joinNextMeeting:` | — | Missing in the bar. The meeting alert has a Join button. |
 | Import from another browser | bin: "Import from Safari." | Import Browser Data | Has |
@@ -502,9 +510,9 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Reset pinned tab | ⌘↩ ? | ⌘↩ | Has |
 | Add Split View | ⌃⇧= | ⌃⇧= | Has |
 | Close Split View pane | ⌃⇧- ? | ⌘W | Partial: no separate key. |
-| Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | none | Missing |
+| Focus Split View pane 1–4 | ⌃⇧1–⌃⇧4 ? | none | Partial: Focus Split View Pane 1 to 4 are commands in the bar. They have no keys. |
 | Focus next / previous pane | not recovered | ⌃⇧] / ⌃⇧[ | Has |
-| Capture | ⇧⌘2 | none | Missing |
+| Capture | ⇧⌘2 | ⇧⌘2 | Has |
 | Capture Full Page | not recovered | none | Missing |
 | New Easel / New Note | not recovered | none | Missing |
 | Toggle Developer Mode | not recovered | none | Missing |
