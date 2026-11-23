@@ -45,6 +45,12 @@ export const profileRows = {
           description: "The card of a tab that is not showing has the last picture of its page.",
           keywords: ["hover preview", "tab preview", "page preview", "thumbnail", "arc previews"],
         },
+        instantLinks: {
+          title: "Shift-Return opens the first result of a search",
+          explained: true,
+          description: "The command bar opens the first result in a new tab. The result comes from DuckDuckGo.",
+          keywords: ["instant links", "first result", "lucky", "arc max"],
+        },
         soundEffects: {
           title: "Play sound effects",
           explained: true,

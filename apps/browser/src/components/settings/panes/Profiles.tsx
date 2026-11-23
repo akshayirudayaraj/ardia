@@ -96,6 +96,7 @@ function AllProfilesSection() {
         <SettingToggle anchor="profiles.closedPeeksCanReopen" />
         <SettingToggle anchor="profiles.soundEffects" />
         <SettingToggle anchor="profiles.hoverCardPreview" />
+        <SettingToggle anchor="profiles.instantLinks" />
         <Row
           anchor="profiles.shareTopApps"
           description={shareable.length ? "For profiles that share data: the same Top Apps, one live page each." : "For profiles that share data with another. None do yet."}

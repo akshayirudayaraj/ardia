@@ -33,6 +33,8 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Site Controls has a Capture tile. The Archive has a filter for little windows. A notice shows when a tab moves to a different space.
 - AppleScript has `stop`, `select` and the tab property `location`.
 - An `arc://` address opens the `ardia://` page of the same name.
+- ⇧Return in the command bar opens the first result of a search (`instantLinks`). ⌥⇧Return opens a result in a little window.
+- The bar has Manage Spaces, Edit Theme Color, Replace Pin with Current Page, Join Next Video Conference, Capture in Portrait Mode, Manage Passwords, Air Traffic Control and Copy Current URL as Quote.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
@@ -396,7 +398,7 @@ The owner's rule in `AGENTS.md`: the base browser has no AI. AI comes only as a 
 | Tidy Downloads (rename downloads) | bin: "Download renamed!", "Revert to original name" | Missing | AI. |
 | Tidy Tabs (AI groups for Today tabs) | bin: "Organize Today Tabs", `tidyTabsDescription` | Partial: Ardia makes groups by site, with rules. | `tidyTabs`. |
 | ChatGPT in the Command Bar (⌥⌘G) | bin: "Compose a ChatGPT message in the Command Bar." | Has | ⌥⌘G opens the command bar in the ChatGPT scope. Enter opens the question on chatgpt.com. |
-| Instant Links (⇧↩ opens the top result) | bin: `instantLinksDescription`, "Caption for an Instant Open Command Bar result." | Missing | AI picks the result. |
+| Instant Links (⇧↩ opens the top result) | bin: `instantLinksDescription`, "Caption for an Instant Open Command Bar result." | Has behind a setting: `instantLinks` | ⇧Return on a search opens the first result in a new tab. DuckDuckGo gives the result. The Arc layout sets this. |
 | Browse for Me | bundle: `ARC_AskArc`; bin: "Browse for Me" | Missing | The Ardia phone app has Browse for Me. The Mac app does not. |
 | Arc Max settings pane | bin: "Arc Max Preferences" | Missing | |
 

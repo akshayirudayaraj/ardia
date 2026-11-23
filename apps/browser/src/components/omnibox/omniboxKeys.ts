@@ -1,3 +1,4 @@
+import { instantLinkUrl } from "../../state/omnibox/instantLink";
 import { COMMANDS_SCOPE, siteSearchKey, type Suggestion } from "@ardia/core";
 import type { BarDismissal } from "../../state/omnibox/barState";
 import { dispositionFor, type Disposition } from "../../state/omnibox/openFromBar";
@@ -48,6 +49,7 @@ type BarKeyContext = {
   rowsHeld: boolean;
   releaseRows(): void;
   forceSearch(): void;
+  instantLinks: boolean;
   go(url: string, disposition?: Disposition): void;
   choose(s: Suggestion | undefined, disposition?: Disposition, byEnter?: boolean): void;
 };
@@ -87,6 +89,7 @@ export function barKeyDown(e: BarKeyEvent, k: BarKeyContext) {
     if (metaKey && shiftKey) return k.forceSearch();
     if (ctrlKey && !/[\s./:]/.test(k.input.trim()) && k.input.trim())
       return k.go(`https://www.${k.input.trim()}.com`, shiftKey ? "newWindow" : "current");
+    if (k.instantLinks && shiftKey && !metaKey && !altKey && current?.kind === "search") return k.go(instantLinkUrl(current.query), "newTab");
     if (metaKey || altKey || shiftKey) return k.choose(current, dispositionFor({ metaKey, altKey, shiftKey }), true);
   }
 }
