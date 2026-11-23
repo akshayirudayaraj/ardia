@@ -29,6 +29,9 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - A notice shows when a second ad blocker is on. The setting `soundEffects` plays a sound when a Capture is saved.
 - ⌥⌘G opens the command bar in the ChatGPT scope. Show Space Header and Hide Space Header are commands. Easels have boxes.
 - The hover card of a tab can show a picture of its page. The Read view of a note shows bold, italic, code and links. You can draw lines on an Easel.
+- ⌃⇧1 to ⌃⇧4 focus a pane of a split view. In the Arc layout, ⇧⌘D shows or hides the toolbar.
+- Site Controls has a Capture tile. The Archive has a filter for little windows. A notice shows when a tab moves to a different space.
+- AppleScript has `stop`, `select` and the tab property `location`.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
