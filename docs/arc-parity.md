@@ -19,7 +19,8 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Capture (⇧⌘2, File › Capture) saves a picture of the page to Downloads and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
-- The Library page (`ardia://library`) has the Archive, Downloads, Spaces, Boosts and Notes sections.
+- The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts and Notes sections.
+- Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
 - The command bar has Copy Spaces and Tabs as Markdown, and Close Little Windows.
 - A Boost can set Dark, Sepia or Grayscale colors.
@@ -260,7 +261,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 
 | Arc feature | Evidence | Ardia status | Notes |
 |---|---|---|---|
-| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Spaces and Boosts. It is a page, not a panel. It has no Media, Easels or Notes. | View Library in the bar opens it. |
+| Library panel with sections: Media, Downloads, Easels, Notes, Boosts, Spaces, Archived Tabs | bin: `LibraryData`, "Your Media in the Library", "Opens the Downloads section of your Library." | Partial: `ardia://library` has Archive, Downloads, Media, Spaces, Boosts and Notes. It is a page, not a panel. It has no Easels. | View Library in the bar opens it. |
 | Archive view: closed tabs, with search | bin: "Opens the Archive, where all your closed tabs live.", "No tabs matching that search" | Has | `ardia://archive` shows Recently Closed and Recently Cleaned. Ardia keeps 50 closed tabs, and 100 cleaned tabs for 7 days. |
 | Archive filters: by space, Little Arc, manually closed or auto-archived | bin: "Filter Archived Tabs", "Where was the tab?", "Manually Closed" | Partial: the Archive has a filter for manually closed tabs and for auto-archived tabs. It shows only the current space. | |
 | Restore a tab or a folder from the Archive to its space | bin: "Tab restored to ", "Folder restored to " | Partial: ⇧⌘T and Recently Closed put the tab back in its place. | |
@@ -270,7 +271,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Recent downloads in the sidebar, drag a file out | bin: "Sidebar download cell file type copy for a video.", `animateDownload(source:destination:)` | Has | Downloads button, the "magnet" motion, drag out. |
 | Lock the downloads pane open | bin: "MenuItem title to lock close the downloads pane" | Unknown | |
 | Download location, ask each time | bin: "Download location", `arc.promptForDownload` | Has | Per profile. |
-| Media section: screenshots and pictures you made | bin: "Show media from:" | Missing | |
+| Media section: screenshots and pictures you made | bin: "Show media from:" | Has | The Media section of the Library lists the captures. |
 | History page (⌘Y) | bin: "Opens your History in a new Today tab." | Has | `ardia://history`. |
 | Export Arc data (spaces and tabs) as Markdown | bin: "Button label; exports Arc Spaces and tabs as Markdown.", "Arc Data Export.md" | Has | Copy Spaces and Tabs as Markdown in the bar puts the Markdown on the clipboard. |
 

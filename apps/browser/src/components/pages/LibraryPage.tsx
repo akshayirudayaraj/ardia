@@ -10,13 +10,15 @@ import { ArchivePage } from "./ArchivePage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
 import { NotesPage } from "./NotesPage";
+import { MediaSection } from "./MediaSection";
 import { PAGE_WIDTH, PageToolbar } from "./PageLayout";
 import { pageList } from "./tokens";
 
-export type LibrarySection = "archive" | "downloads" | "spaces" | "boosts" | "notes";
+export type LibrarySection = "archive" | "downloads" | "media" | "spaces" | "boosts" | "notes";
 const SECTIONS: SegmentOption<LibrarySection>[] = [
   { value: "archive", title: "Archive" },
   { value: "downloads", title: "Downloads" },
+  { value: "media", title: "Media" },
   { value: "spaces", title: "Spaces" },
   { value: "boosts", title: "Boosts" },
   { value: "notes", title: "Notes" },
@@ -37,6 +39,7 @@ export function LibraryPage({ tabId, profileId, section }: { tabId: string; prof
         {shown === "archive" && <ArchivePage tabId={tabId} profileId={profileId} />}
         {shown === "downloads" && <DownloadsPage tabId={tabId} />}
         {shown === "boosts" && <BoostsPage tabId={tabId} site="" />}
+        {shown === "media" && <MediaSection />}
         {shown === "notes" && <NotesPage tabId={tabId} noteId="" />}
         {shown === "spaces" && <Spaces windowId={windowId} />}
       </View>

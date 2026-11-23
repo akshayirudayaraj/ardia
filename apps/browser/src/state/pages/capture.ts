@@ -4,6 +4,7 @@ import { webviews } from "../../platform/webviews";
 import { showToast } from "../app/toasts";
 import { activeTab, resolveWindowId, tabTitle } from "../browser/model";
 import { useBrowser } from "../browser/store";
+import { withCapture } from "./captures";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -25,6 +26,8 @@ export async function capturePage(windowId?: string | null): Promise<string | nu
     showToast(id, "Couldn't Capture This Page", "Try again when the page is showing.", { icon: "exclamationmark.triangle" });
     return null;
   }
+  const now = useBrowser.getState();
+  now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
   showToast(id, "Capture Copied", "Saved to Downloads.", { icon: "camera.viewfinder", action: { title: "Show", run: () => void revealFile(path) } });
   return path;
 }
