@@ -26,3 +26,28 @@ export const sortedNotes = (notes: readonly Note[]): Note[] => [...notes].sort((
 export const withNote = (notes: readonly Note[], note: Note): Note[] => [note, ...notes.filter((n) => n.id !== note.id)].slice(0, MAX_NOTES);
 
 export const withoutNote = (notes: readonly Note[], id: string): Note[] => notes.filter((n) => n.id !== id);
+
+export type NoteBlock = { kind: "heading" | "subheading" | "bullet" | "todo" | "text" | "gap"; text: string; done?: boolean; line: number };
+
+export function noteBlocks(body: string): NoteBlock[] {
+  return body.split("\n").map((raw, line): NoteBlock => {
+    const text = raw.trim();
+    if (!text) return { kind: "gap", text: "", line };
+    const todo = /^[-*]\s+\[( |x|X)\]\s+(.*)$/.exec(text);
+    if (todo) return { kind: "todo", text: todo[2]!, done: todo[1] !== " ", line };
+    if (/^##+\s+/.test(text)) return { kind: "subheading", text: text.replace(/^#+\s+/, ""), line };
+    if (/^#\s+/.test(text)) return { kind: "heading", text: text.replace(/^#\s+/, ""), line };
+    if (/^[-*]\s+/.test(text)) return { kind: "bullet", text: text.replace(/^[-*]\s+/, ""), line };
+    return { kind: "text", text, line };
+  });
+}
+
+export function toggledTodo(body: string, line: number): string {
+  const lines = body.split("\n");
+  const at = lines[line];
+  if (at === undefined) return body;
+  const next = at.replace(/^(\s*[-*]\s+\[)( |x|X)(\])/, (_, open: string, mark: string, close: string) => `${open}${mark === " " ? "x" : " "}${close}`);
+  if (next === at) return body;
+  lines[line] = next;
+  return lines.join("\n");
+}

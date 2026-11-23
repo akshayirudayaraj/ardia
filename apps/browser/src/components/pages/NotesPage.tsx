@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSettings, useTab } from "../../state/browser/hooks";
 import { deleteNote, newNote, saveNote } from "../../state/notes/actions";
-import { notePreview, noteTitle, sortedNotes, type Note } from "../../state/notes/notes";
+import { noteBlocks, notePreview, noteTitle, sortedNotes, toggledTodo, type Note } from "../../state/notes/notes";
 import { openInternalPage } from "../../state/pages/urls";
-import { Box, Button, EmptyState, Group, Row, space, Text, TextField } from "../ui";
+import { Box, Button, Checkbox, EmptyState, Group, Row, Segmented, space, Text, TextField, type SegmentOption } from "../ui";
 import { dayLabel, dayStart, matchesQuery, PAGE_WIDTH, PageHeader, timeLabel } from "./PageLayout";
 import { pageList } from "./tokens";
 
@@ -54,21 +54,41 @@ const when = (ms: number) => `${dayLabel(dayStart(ms)).split(" – ")[0]}, ${tim
 
 function NoteEditor({ note, onDone }: { note: Note; onDone: () => void }) {
   const [body, setBody] = useState(note.body);
+  const [reading, setReading] = useState(false);
   useEffect(() => setBody(note.body), [note.id]);
+  const change = (text: string) => {
+    setBody(text);
+    saveNote(note.id, text);
+  };
   return (
     <View style={EDITOR}>
+      <Segmented options={MODES} value={reading ? "read" : "write"} onChange={(mode) => setReading(mode === "read")} />
+      {reading ? (
+        <Box pad="l" radius="panel" fill="groupFill" border="groupBorder" style={READER}>
+          {noteBlocks(body).map((b) =>
+            b.kind === "gap" ? (
+              <View key={b.line} style={GAP} />
+            ) : b.kind === "todo" ? (
+              <Checkbox key={b.line} value={!!b.done} label={b.text} onChange={() => change(toggledTodo(body, b.line))} />
+            ) : (
+              <Text key={b.line} weight={b.kind === "heading" || b.kind === "subheading" ? "semibold" : undefined} size={b.kind === "heading" ? "large" : undefined}>
+                {b.kind === "bullet" ? `•  ${b.text}` : b.text}
+              </Text>
+            ),
+          )}
+        </Box>
+      ) : null}
+      {reading ? null : (
       <TextField
         value={body}
-        onChangeText={(text) => {
-          setBody(text);
-          saveNote(note.id, text);
-        }}
-        placeholder="Write a note. The first line is its title."
+        onChangeText={change}
+        placeholder="Write a note. # makes a heading, - a bullet, - [ ] a to-do."
         multiline
         height={EDITOR_HEIGHT}
         width="100%"
         autoFocus
       />
+      )}
       <Box row gap="m">
         <Button title="Done" onPress={onDone} />
         <Button
@@ -89,3 +109,9 @@ const EDITOR_HEIGHT = 420;
 const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageList.endPad } as const;
 const COLUMN = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%", gap: space.l } as const;
 const EDITOR = { gap: space.m } as const;
+const READER = { gap: space.s, minHeight: EDITOR_HEIGHT } as const;
+const GAP = { height: space.s } as const;
+const MODES: SegmentOption<"write" | "read">[] = [
+  { value: "write", title: "Write" },
+  { value: "read", title: "Read" },
+];
