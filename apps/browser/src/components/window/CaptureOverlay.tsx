@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { PanResponder, StyleSheet, View } from "react-native";
 import { capturePage } from "../../state/pages/capture";
+import { captureFullPage } from "../../state/pages/captureFull";
 import { cropOf, endCaptureSelect, selectionRect } from "../../state/pages/captureSelect";
 import { Box, Button, space, Text, useTheme } from "../ui";
 
@@ -35,7 +36,14 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
       <View style={BAR} pointerEvents="box-none">
         <Box row gap="m" pad="m" radius="panel" fill="card" border="groupBorder" style={BAR_BOX}>
           <Text tone="textSecondary">Drag to capture a part of the page</Text>
-          <Button title="Whole Page" onPress={() => finish(null)} />
+          <Button title="Visible Part" onPress={() => finish(null)} />
+          <Button
+            title="Full Page"
+            onPress={() => {
+              endCaptureSelect();
+              void captureFullPage(windowId);
+            }}
+          />
           <Button title="Cancel" onPress={endCaptureSelect} />
         </Box>
       </View>

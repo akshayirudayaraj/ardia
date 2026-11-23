@@ -652,6 +652,15 @@
    ]
   },
   {
+   "id": "evaluate-result:state/pages/captureFull.ts",
+   "source": "main-world",
+   "guard": "Full-page Capture: the page's height, viewport and scroll position pass pageMetrics and scrolledTo, which keep only finite numbers in a fixed range",
+   "count": 5,
+   "checks": [
+    "apps/browser/src/state/pages/captureFull.test.mjs"
+   ]
+  },
+  {
    "id": "evaluate-result:state/engines/engineSwap.ts",
    "source": "main-world",
    "guard": "Scroll position: finite numbers used to restore scroll",

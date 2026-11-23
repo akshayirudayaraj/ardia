@@ -13,6 +13,7 @@ import { spacesMarkdown } from "../profiles/exportMarkdown";
 import { newNote } from "../notes/actions";
 import { newEasel } from "../easels/actions";
 import { importArcCaptureFiles } from "../pages/capture";
+import { captureFullPage } from "../pages/captureFull";
 import { TAB_VOLUMES, tabVolumeScript } from "../media/tabVolume";
 import { webviews } from "../../platform/webviews";
 import { openExtensionFromMenu } from "../extensions/bridge";
@@ -101,6 +102,7 @@ const RUN_ORGANIZE: Record<OrganizeId, (c: OrganizeContext) => void | Promise<vo
   },
   "little:close": ({ s }) => Object.values(s.windows).filter((w) => w.kind === "small").forEach((w) => store().closeWindow(w.id)),
   "tab:volume": pickTabVolume,
+  "capture:fullPage": ({ windowId }) => void captureFullPage(windowId),
   "arc:importCaptures": ({ windowId }) => void importArcCaptureFiles(windowId),
   "easels:new": ({ windowId }) => openInternalPage("easels", windowId, { query: newEasel().id }),
   "easels:view": ({ windowId }) => openInternalPage("easels", windowId),

@@ -115,6 +115,37 @@ public class ShellModule: Module {
       }
       return out
     }
+    AsyncFunction("saveStitchedCapture") { (tiles: [String], offsets: [Double], name: String, copy: Bool) -> String? in
+      let images = tiles.compactMap { Data(base64Encoded: $0).flatMap { NSBitmapImageRep(data: $0)?.cgImage } }
+      guard !images.isEmpty, images.count == tiles.count, offsets.count == tiles.count, let first = images.first,
+        let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+      else { return nil }
+      let tileHeight = Double(first.height)
+      let height = Int((offsets.max() ?? 0) * tileHeight) + first.height
+      guard height > 0, height <= 60_000,
+        let context = CGContext(data: nil, width: first.width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+      else { return nil }
+      for (image, offset) in zip(images, offsets) {
+        let top = Int(offset * tileHeight)
+        context.draw(image, in: CGRect(x: 0, y: height - top - image.height, width: image.width, height: image.height))
+      }
+      guard let whole = context.makeImage(), let png = NSBitmapImageRep(cgImage: whole).representation(using: .png, properties: [:]) else { return nil }
+      let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".")
+      var file = folder.appendingPathComponent("\(safe).png")
+      var n = 2
+      while FileManager.default.fileExists(atPath: file.path) {
+        file = folder.appendingPathComponent("\(safe) \(n).png")
+        n += 1
+      }
+      do { try png.write(to: file, options: .atomic) } catch { return nil }
+      if copy {
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.declareTypes([.png], owner: nil)
+        board.setData(png, forType: .png)
+      }
+      return file.path
+    }.runOnQueue(.main)
     AsyncFunction("saveCapture") { (dataURL: String, name: String, copy: Bool, crop: [Double]) -> String? in
       let encoded = dataURL.hasPrefix("data:") ? dataURL.firstIndex(of: ",").map { String(dataURL[dataURL.index(after: $0)...]) } : dataURL
       guard let encoded, let raw = Data(base64Encoded: encoded), let whole = NSBitmapImageRep(data: raw) else { return nil }

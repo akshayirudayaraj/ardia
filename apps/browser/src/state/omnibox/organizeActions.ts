@@ -193,6 +193,13 @@ const DEFS = organizeDefs([
     shows: (c) => /^https?:\/\//i.test(c.tab.url),
   },
   {
+    id: "capture:fullPage",
+    title: "Capture Full Page",
+    icon: "arrow.up.and.down.text.horizontal",
+    keywords: ["full page screenshot", "capture whole page", "scrolling screenshot", "long screenshot"],
+    shows: (c) => /^https?:\/\//i.test(c.tab.url),
+  },
+  {
     id: "arc:importCaptures",
     title: "Import Arc Captures",
     icon: "square.and.arrow.down.on.square",

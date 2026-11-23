@@ -11,3 +11,5 @@ export const readText = () => Shell.readText();
 export const saveCapture = (dataURL: string, name: string, copy: boolean, crop: readonly number[] | null = null): Promise<string | null> =>
   Shell.saveCapture?.(dataURL, name, copy, crop ?? []) ?? Promise.resolve(null);
 export const importArcCaptures = (arcFolder: string, destination: string) => Shell.importArcCaptures?.(arcFolder, destination) ?? Promise.resolve([]);
+export const saveStitchedCapture = (tiles: readonly string[], offsets: readonly number[], name: string, copy: boolean): Promise<string | null> =>
+  Shell.saveStitchedCapture?.(tiles, offsets, name, copy) ?? Promise.resolve(null);
