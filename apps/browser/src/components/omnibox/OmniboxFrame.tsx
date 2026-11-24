@@ -6,7 +6,8 @@ import { GlassFill, useGlass } from "../ui/Glass";
 import { GoButton } from "./GoButton";
 import { ScopeChip } from "./ScopeChip";
 import { ARC_BAR, BAR, GO_BUTTON } from "./tokens";
-import { useArcBarLook } from "./arcLook";
+import { ArcRowTint, useArcBarLook } from "./arcLook";
+import { ArcFieldEnd } from "./ArcFieldEnd";
 
 type FrameProps = {
   rootRef: RefObject<View | null>;
@@ -51,12 +52,12 @@ export function DropdownFrame({ rootRef, onContextMenu, leadingIcon, scope, fiel
   );
 }
 
-export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, list, rowsHover, pulse, hero, rowHeight, bottom }: FrameProps & { hero: boolean; rowHeight: number; bottom: ReactNode }) {
+export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, list, rowsHover, pulse, hero, rowHeight, bottom, tabHint }: FrameProps & { hero: boolean; rowHeight: number; bottom: ReactNode; tabHint: string | null }) {
   const theme = useTheme();
   const arc = useArcBarLook() && !hero;
   return (
     <View ref={rootRef}>
-      {pulse}
+      {arc ? null : pulse}
       <ContextMenuArea captureDescendants onContextMenu={onContextMenu}>
         <View
           style={{
@@ -64,18 +65,19 @@ export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, 
             alignItems: "center",
             height: arc ? ARC_BAR.fieldHeight : hero ? BAR.panel.heroHeight : rowHeight,
             paddingLeft: arc ? ARC_BAR.iconLeft : hero ? BAR.panel.heroIconLeft : BAR.panel.iconLeft,
-            paddingRight: BAR.panel.right,
+            paddingRight: arc ? ARC_BAR.endRight : BAR.panel.right,
             gap: arc ? ARC_BAR.gap : hero ? BAR.panel.heroGap : BAR.panel.gap,
           }}
         >
           <View style={ICON_SLOT}>{leadingIcon}</View>
-          {scope && <ScopeChip scope={scope} large={hero} />}
+          {scope && <ScopeChip scope={scope} large={hero} arc={arc} />}
           {field}
+          {arc && !scope ? <ArcFieldEnd tabHint={tabHint} /> : null}
         </View>
       </ContextMenuArea>
       {arc && list ? <View style={{ height: StyleSheet.hairlineWidth, marginHorizontal: ARC_BAR.dividerInset, backgroundColor: theme.divider }} /> : null}
       <View collapsable={false} {...rowsHover}>
-        {list}
+        <ArcRowTint.Provider value={arc && scope ? ARC_BAR.scopeFill : null}>{list}</ArcRowTint.Provider>
         {arc ? null : bottom}
       </View>
     </View>

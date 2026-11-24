@@ -73,7 +73,7 @@ export function BarField({
         }
         onSelection(next);
       }}
-      placeholder={scope?.kind === "commands" ? "Search commands" : scope ? `Search ${scope.name}` : incognito ? "Search privately or enter address" : arc ? "Search or Enter URL..." : "Search or enter address"}
+      placeholder={arc && scope ? "Search..." : scope?.kind === "commands" ? "Search commands" : scope ? `Search ${scope.name}` : incognito ? "Search privately or enter address" : arc ? "Search or Enter URL..." : "Search or enter address"}
       placeholderTextColor={theme.placeholder}
       pastedTypes={PASTED_TYPES}
       selectionColor={theme.selection}

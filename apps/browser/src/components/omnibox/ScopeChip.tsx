@@ -1,13 +1,21 @@
 import type { SearchScope } from "@ardia/core";
 import { View } from "react-native";
-import { Symbol, Text, useTheme } from "../ui";
+import { capsule, Symbol, Text, useTheme } from "../ui";
 import { usePageProfileId } from "../../state/browser/hooks";
 import { SiteFavicon } from "../favicon/Favicon";
-import { BAR_TYPE, SCOPE_CHIP } from "./tokens";
+import { ARC_BAR, BAR_TYPE, SCOPE_CHIP } from "./tokens";
 
-export function ScopeChip({ scope, large }: { scope: SearchScope; large: boolean }) {
+export function ScopeChip({ scope, large, arc = false }: { scope: SearchScope; large: boolean; arc?: boolean }) {
   const theme = useTheme();
   const profileId = usePageProfileId();
+  if (arc)
+    return (
+      <View style={{ height: ARC_BAR.chipHeight, borderRadius: capsule(ARC_BAR.chipHeight), paddingHorizontal: ARC_BAR.chipPadX, justifyContent: "center", backgroundColor: ARC_BAR.scopeFill }}>
+        <Text lines={1} style={[ARC_BAR.chipType, { color: ARC_BAR.scopeInk, maxWidth: SCOPE_CHIP.maxWidth }]}>
+          {scope.name}
+        </Text>
+      </View>
+    );
   return (
     <View
       style={{

@@ -40,7 +40,6 @@ import { markNewTabBar } from "../../state/omnibox/newTabMarks";
 import { PLATFORM_FEATURES } from "../../lib/platformFeatures";
 import { usePreviewSelection } from "./usePreviewSelection";
 
-
 type Variant = "panel" | "hero" | "sidebar";
 
 export function Omnibox({
@@ -370,6 +369,7 @@ export function Omnibox({
       rowsHover={rowsHover}
       pulse={pulse}
       hero={hero}
+      tabHint={tabScope?.name ?? null}
       rowHeight={fieldRowHeight}
       bottom={
         <BottomRow

@@ -11,6 +11,7 @@ import { useSteadyRows } from "./steadyRows";
 import { useHover } from "../ui";
 import { barFieldMarks } from "../../state/omnibox/barMarks";
 import type { Selection } from "./inline";
+import { useArcBarLook } from "./arcLook";
 
 export function useBarItems({
   input,
@@ -55,10 +56,12 @@ export function useBarItems({
     preventInline: suppressCompletion,
     switchToOpenTab,
   });
-  const start = useDropdownStart(dropdown && !edited && !scope, tabId, profileId);
+  const arc = useArcBarLook();
+  const starts = (dropdown || (arc && !opensTab && !!currentUrl)) && !edited && !scope;
+  const start = useDropdownStart(starts, tabId, profileId);
   const idle = opensTab && !scope && !typed.trim();
   const openTabs = useOpenTabsStart(idle, windowId, profileId);
-  const listed = { items: dropdown && !edited && !scope ? start : idle ? openTabs : suggested, completion: suggestedCompletion };
+  const listed = { items: starts ? start : idle ? openTabs : suggested, completion: suggestedCompletion };
   const rows = useSteadyRows(listed, `${scope?.kind ?? ""}:${scope?.name ?? ""}:${typed}`, overRows, suggestionKey);
   const { items, completion } = rows.value;
   useEffect(() => barFieldMarks.rows(overRows, rows.held, items.length), [overRows, rows.held]);

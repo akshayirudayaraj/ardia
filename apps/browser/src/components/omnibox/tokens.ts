@@ -114,6 +114,18 @@ export const ARC_BAR = {
   arrowRadius: 6,
   arrowGlyph: 12,
   arrowFill: { dark: "rgba(255,255,255,0.08)", light: "rgba(0,0,0,0.06)" },
+  scopeFill: "#743FC7",
+  scopeInk: "#FFFFFF",
+  chipHeight: 24,
+  chipPadX: 9,
+  chipType: { fontSize: 13, fontWeight: "600" },
+  endRight: 20,
+  endGap: 8,
+  endType: { fontSize: 13, fontWeight: "500" },
+  keyHeight: 22,
+  keyPadX: 6,
+  keyRadius: 5,
+  infoGlyph: 18,
 } as const;
 
 export const SELECTED_SUGGESTION_ALPHA = { dark: 0.56, light: 0.3 } as const;

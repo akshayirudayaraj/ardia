@@ -4,7 +4,8 @@ import { Image, Pressable, Text as NativeText, View } from "react-native";
 import { Button, Symbol, Text, useHover, useTheme, withAlpha, type Theme } from "../ui";
 import { Favicon } from "../favicon/Favicon";
 import { ARC_BAR, SELECTED_SUGGESTION_ALPHA, SUGGESTION } from "./tokens";
-import { useArcBarLook } from "./arcLook";
+import { useArcBarLook, useArcRowTint } from "./arcLook";
+import { ArcKey } from "./ArcFieldEnd";
 
 const ARROW_BOX = { width: ARC_BAR.arrowGlyph + 2, height: ARC_BAR.arrowGlyph + 2 } as const;
 const ICON_BOX = { width: SUGGESTION.iconBox, height: SUGGESTION.iconBox } as const;
@@ -91,7 +92,7 @@ export const SuggestionList = memo(function SuggestionList({
           arc={arc}
           suggestion={s}
           selected={i + from === selectedIndex}
-          trailing={i + from === 0 ? trailing : null}
+          trailing={i + from === 0 && !arc ? trailing : null}
           actions={actions}
         />
       ))}
@@ -123,7 +124,7 @@ const SuggestionRow = memo(
   }) {
     const theme = useTheme();
     const { hovered, hoverProps } = useHover();
-    if (arc) return <ArcRow suggestion={s} selected={selected} hovered={hovered} hoverProps={hoverProps} trailing={trailing} actions={actions} />;
+    if (arc) return <ArcRow suggestion={s} selected={selected} hovered={hovered} hoverProps={hoverProps} actions={actions} />;
     const [title, accessory] = labels(s);
     const hint = trailing ?? (s.kind === "action" ? s.hint : s.kind === "provider" ? s.provider : null);
     const onRemove = isRemovable(s) ? () => actions.remove(s.url) : undefined;
@@ -166,15 +167,17 @@ const SuggestionRow = memo(
   (a, b) => a.selected === b.selected && a.arc === b.arc && a.trailing === b.trailing && a.actions === b.actions && sameSuggestion(a.suggestion, b.suggestion),
 );
 
-function ArcRow({ suggestion: s, selected, hovered, hoverProps, trailing, actions }: { suggestion: Suggestion; selected: boolean; hovered: boolean; hoverProps: ReturnType<typeof useHover>["hoverProps"]; trailing: string | null; actions: RowActions }) {
+function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { suggestion: Suggestion; selected: boolean; hovered: boolean; hoverProps: ReturnType<typeof useHover>["hoverProps"]; actions: RowActions }) {
   const theme = useTheme();
+  const tint = useArcRowTint() ?? theme.powerUpColor ?? theme.accent;
   const [title, accessory] = labels(s);
   const switches = s.kind === "page" && !!s.tabId;
-  const hint = trailing ?? (switches ? accessory : s.kind === "action" ? s.hint : s.kind === "provider" ? s.provider : null);
-  const tabHint = !!trailing;
+  const keys = s.kind === "action" ? s.hint : null;
+  const hint = switches ? accessory : s.kind === "provider" ? s.provider : null;
   const ink = selected ? theme.onAccent : theme.textPrimary;
   const dim = selected ? theme.onAccent : theme.textSecondary;
-  const arrowFill = selected ? theme.onAccent : theme.dark ? ARC_BAR.arrowFill.dark : ARC_BAR.arrowFill.light;
+  const boxFill = selected ? theme.onAccent : theme.dark ? ARC_BAR.arrowFill.dark : ARC_BAR.arrowFill.light;
+  const boxInk = selected ? tint : theme.textSecondary;
   return (
     <View {...hoverProps}>
       <Pressable onPress={() => actions.choose(s)}>
@@ -187,25 +190,22 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, trailing, action
             alignItems: "center",
             paddingHorizontal: ARC_BAR.rowPadX,
             gap: ARC_BAR.rowGap,
-            backgroundColor: selected ? (theme.powerUpColor ?? theme.accent) : hovered ? theme.commandBarHover : undefined,
+            backgroundColor: selected ? tint : hovered ? theme.commandBarHover : undefined,
           }}
         >
           <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: selected && s.kind !== "search" ? theme.onAccent : undefined }}>
-            <SuggestionIcon suggestion={s} color={selected && s.kind !== "search" ? (theme.powerUpColor ?? theme.accent) : dim} />
+            <SuggestionIcon suggestion={s} color={selected && s.kind !== "search" ? tint : dim} />
           </View>
           <NativeText numberOfLines={1} style={{ ...ARC_BAR.rowType, color: ink, flexShrink: 1 }}>
             {title}
             {accessory && !switches ? <NativeText style={{ color: dim, fontWeight: ARC_BAR.hintType.fontWeight }}>{` \u2014 ${accessory}`}</NativeText> : null}
           </NativeText>
           <View style={{ flex: 1 }} />
-          {hint ? <NativeText style={{ ...ARC_BAR.hintType, color: dim, marginRight: ARC_BAR.hintGap - ARC_BAR.rowGap }}>{hint.replace(/\s*\u21e5$/, "")}</NativeText> : null}
+          {keys ? <ArcKey label={keys} fill={boxFill} color={boxInk} /> : null}
+          {hint ? <NativeText style={{ ...ARC_BAR.hintType, color: dim, marginRight: ARC_BAR.hintGap - ARC_BAR.rowGap }}>{hint}</NativeText> : null}
           {hint ? (
-            <View style={{ minWidth: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, paddingHorizontal: tabHint ? ARC_BAR.rowGap : 0, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: arrowFill }}>
-              {tabHint ? (
-                <NativeText style={{ ...ARC_BAR.hintType, color: selected ? (theme.powerUpColor ?? theme.accent) : theme.textSecondary }}>Tab</NativeText>
-              ) : (
-                <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="semibold" color={selected ? (theme.powerUpColor ?? theme.accent) : theme.textSecondary} style={ARROW_BOX} />
-              )}
+            <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: boxFill }}>
+              <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="semibold" color={boxInk} style={ARROW_BOX} />
             </View>
           ) : null}
         </View>
