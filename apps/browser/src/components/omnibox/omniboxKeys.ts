@@ -50,6 +50,7 @@ type BarKeyContext = {
   releaseRows(): void;
   forceSearch(): void;
   instantLinks: boolean;
+  arcBar: boolean;
   go(url: string, disposition?: Disposition): void;
   choose(s: Suggestion | undefined, disposition?: Disposition, byEnter?: boolean): void;
 };
@@ -67,7 +68,7 @@ export function barKeyDown(e: BarKeyEvent, k: BarKeyContext) {
   k.cancelBang();
   if (key === "Escape") {
     if (k.previewing) return select(0);
-    if (scope) return bar.dispatch({ kind: "leftScope", restore: null });
+    if (scope) return k.arcBar ? k.reset() : bar.dispatch({ kind: "leftScope", restore: null });
     if (!k.hero) return k.onDone?.("escape");
     if (k.shownCompletion) return bar.dispatch({ kind: "completionDropped" });
     return k.reset();

@@ -68,8 +68,8 @@ export function Omnibox({
   const engine = useSettings((st) => defaultSearchEngine(st));
   const instantLinks = useSettings((st) => st.instantLinks);
   const currentUrl = useTab(tabId, (t) => (opensTab ? "" : (t?.url ?? "")));
-  const hero = variant === "hero";
-  const dropdown = variant === "sidebar";
+  const [hero, dropdown] = [variant === "hero", variant === "sidebar"];
+  const arcBar = useSettings((st) => st.arcCommandBar) && variant === "panel";
   const bar = useBarText(hero, tabId, initialText);
   const { typed, edited, suppressCompletion, selected, scope, scopeFrom, pendingSelection, dispatch, selection } = bar;
   const input = useRef<TextInput>(null);
@@ -210,7 +210,7 @@ export function Omnibox({
 
   const onKeyDown = (e: BarKeyEvent) => {
     previewSelection.settle();
-    return barKeyDown(e, { bar, hero, shownCompletion, input: previewing ? value : typed, items, selectedIndex, previewing, current, tabScope, onDone, reset, forceSearch, instantLinks, go, choose, cancelBang: () => bangEnter.cancel(), removeRow: (url) => rowActions.remove(url), rowsHeld, releaseRows });
+    return barKeyDown(e, { bar, hero, shownCompletion, input: previewing ? value : typed, items, selectedIndex, previewing, current, tabScope, onDone, reset, forceSearch, instantLinks, arcBar, go, choose, cancelBang: () => bangEnter.cancel(), removeRow: (url) => rowActions.remove(url), rowsHeld, releaseRows });
   };
 
   const onContextMenu = async () => {

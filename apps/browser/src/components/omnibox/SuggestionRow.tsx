@@ -5,6 +5,7 @@ import { Button, Symbol, Text, useHover, useTheme, withAlpha, type Theme } from 
 import { Favicon } from "../favicon/Favicon";
 import { ARC_BAR, SELECTED_SUGGESTION_ALPHA, SUGGESTION } from "./tokens";
 import { useArcBarLook, useArcRowTint } from "./arcLook";
+import { useProfile, useTab, useWindowProfileId } from "../../state/browser/hooks";
 import { ArcKey } from "./ArcFieldEnd";
 
 const ARROW_BOX = { width: ARC_BAR.arrowGlyph + 2, height: ARC_BAR.arrowGlyph + 2 } as const;
@@ -173,7 +174,10 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
   const [title, accessory] = labels(s);
   const switches = s.kind === "page" && !!s.tabId;
   const keys = s.kind === "action" ? s.hint : null;
-  const hint = switches ? accessory : s.kind === "provider" ? s.provider : null;
+  const tabSpace = useTab(s.kind === "page" ? s.tabId : undefined, (t) => t?.profileId);
+  const here = useWindowProfileId();
+  const elsewhere = useProfile(tabSpace && tabSpace !== here ? tabSpace : null, (p) => p?.name ?? null);
+  const hint = switches ? (elsewhere ?? accessory) : s.kind === "provider" ? s.provider : null;
   const ink = selected ? theme.onAccent : theme.textPrimary;
   const dim = selected ? theme.onAccent : theme.textSecondary;
   const boxFill = selected ? theme.onAccent : theme.dark ? ARC_BAR.arrowFill.dark : ARC_BAR.arrowFill.light;

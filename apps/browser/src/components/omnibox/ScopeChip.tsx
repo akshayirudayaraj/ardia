@@ -10,9 +10,9 @@ export function ScopeChip({ scope, large, arc = false }: { scope: SearchScope; l
   const profileId = usePageProfileId();
   if (arc)
     return (
-      <View style={{ height: ARC_BAR.chipHeight, borderRadius: capsule(ARC_BAR.chipHeight), paddingHorizontal: ARC_BAR.chipPadX, justifyContent: "center", backgroundColor: ARC_BAR.scopeFill }}>
+      <View style={{ height: ARC_BAR.chipHeight, borderRadius: capsule(ARC_BAR.chipHeight), paddingHorizontal: ARC_BAR.chipPadX, justifyContent: "center", backgroundColor: scope.kind === "commands" ? (theme.powerUpColor ?? theme.accent) : ARC_BAR.scopeFill }}>
         <Text lines={1} style={[ARC_BAR.chipType, { color: ARC_BAR.scopeInk, maxWidth: SCOPE_CHIP.maxWidth }]}>
-          {scope.name}
+          {scope.kind === "commands" ? "Actions" : scope.name}
         </Text>
       </View>
     );

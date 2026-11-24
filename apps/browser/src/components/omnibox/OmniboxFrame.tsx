@@ -77,7 +77,7 @@ export function PanelFrame({ rootRef, onContextMenu, leadingIcon, scope, field, 
       </ContextMenuArea>
       {arc && list ? <View style={{ height: StyleSheet.hairlineWidth, marginHorizontal: ARC_BAR.dividerInset, backgroundColor: theme.divider }} /> : null}
       <View collapsable={false} {...rowsHover}>
-        <ArcRowTint.Provider value={arc && scope ? ARC_BAR.scopeFill : null}>{list}</ArcRowTint.Provider>
+        <ArcRowTint.Provider value={arc && scope && scope.kind !== "commands" ? ARC_BAR.scopeFill : null}>{list}</ArcRowTint.Provider>
         {arc ? null : bottom}
       </View>
     </View>
