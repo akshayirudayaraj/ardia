@@ -30,7 +30,8 @@ export function useProfileDotsShown() {
   const incognito = useIsIncognito();
   const count = useProfileOrder((o) => o.length);
   const enabled = useSettings((s) => s.showProfileDots);
-  return profileSwitcherShown({ showProfileDots: enabled }, count, incognito);
+  const sidebarFooterButtons = useSettings((s) => s.sidebarFooterButtons);
+  return profileSwitcherShown({ showProfileDots: enabled, sidebarFooterButtons }, count, incognito);
 }
 
 export function ProfileDots({ windowId, width, besideDownloads }: { windowId: string; width: number; besideDownloads: boolean }) {

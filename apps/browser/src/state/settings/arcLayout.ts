@@ -19,6 +19,7 @@ export const ARC_LAYOUT = {
   playingNowAcrossProfiles: true,
   sidebarFooterButtons: true,
   sidebarSpaceHeader: true,
+  sidebarTextSize: "large",
 } as const satisfies Partial<Settings>;
 
 export const ARC_SHORTCUTS: Settings["shortcuts"] = {

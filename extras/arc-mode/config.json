@@ -18,6 +18,7 @@
     "playingNowAcrossProfiles": true,
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,
+    "sidebarTextSize": "large",
     "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s" }
   }
 }

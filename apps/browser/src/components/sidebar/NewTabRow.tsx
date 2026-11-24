@@ -5,6 +5,7 @@ import { hex, layout, useTheme } from "../ui/theme";
 import { HoverSlot } from "../ui/HoverSlot";
 import { newTab } from "../../state/tabs/actions";
 import { useCleanedCount } from "../../state/sidebar/hooks";
+import { useSettings } from "../../state/browser/hooks";
 import { openNewTabInSplit } from "../../state/splits/actions";
 import { splitViewAvailable } from "../../state/splits/splits";
 import { openOverflowMenu, openSidebarMenu } from "../../state/sidebar/menus";
@@ -33,6 +34,7 @@ export const NewTabRow = memo(function NewTabRow({ windowId, shift = null, clip 
   const tokens = useSidebarTokens();
   const cleaned = useCleanedCount(windowId);
   const quiet = useQuietRows();
+  const arcFooter = useSettings((st) => st.sidebarFooterButtons);
   const { hovered, hoverProps } = useHover();
   const newTabHint = useShortcutHint("newTab");
   const squish = useSquish("row");
@@ -112,7 +114,7 @@ export const NewTabRow = memo(function NewTabRow({ windowId, shift = null, clip 
             </Text>
           }
         />
-        {quiet && !hovered ? null : <Button variant="icon"
+        {(quiet || arcFooter) && !hovered ? null : <Button variant="icon"
           icon="chevron.down"
           size="s"
           weight="semibold"

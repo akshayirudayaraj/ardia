@@ -39,6 +39,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The centered command bar can have the look of Arc (`arcCommandBar`). We measured the bar of Arc 1.x in a window of 1728 by 1084 points: 764 points wide, in the middle of the window, 34% down, rows of 46 points.
 - With the look of Arc, the field row shows "Search *site* Tab" or an info button. Site search has a purple chip and a purple selection. Command rows show their keys in a chip. ⌘L on a page shows the page and the recent pages.
 - With the look of Arc, Tab in the empty bar shows an Actions chip in the color of the space. Escape in a search scope empties the bar. A tab in a different space shows the name of that space.
+- With the footer buttons of Arc, the space switcher shows with one space, so that you can set the icon of that space. The Arc layout sets the large sidebar text. The space header has the dim color of Arc.
 - We read the menu bar of Arc with the accessibility API. The Arc layout now has the keys of Arc for New Easel (⌃⇧E), Open Library (⇧⌘L) and Save Page As (⇧⌘S). The menu bar has Library, Archive, New Easel, New Note and Capture Full Page.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
 - `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
