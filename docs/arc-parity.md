@@ -42,7 +42,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - With the footer buttons of Arc, the space switcher shows with one space, so that you can set the icon of that space. The Arc layout sets the large sidebar text. The space header has the dim color of Arc.
 - We read the menu bar of Arc with the accessibility API. The Arc layout now has the keys of Arc for New Easel (⌃⇧E), Open Library (⇧⌘L) and Save Page As (⇧⌘S). The menu bar has Library, Archive, New Easel, New Note and Capture Full Page.
 - Notes have a Read view with to-do boxes. Boosts have color buttons. The Library lists the tabs of each space with a Move button.
-- `extras/arc-mode/install.sh` installs the build as `Ardia Arc.app` with its own data folder.
+- `extras/arc-mode/install.sh` installs the build as `Arc Clone.app` with its own data folder. If Arc is installed, the script makes the icon from the icon of that Arc with a different hue. The icon is not in the repository.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
@@ -53,7 +53,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 
 We did a test of each change in a hidden instance. We also looked at window snapshots of the pages and the sidebar. We sent the ⇧⌘2 key and clicks to the Capture bar, the Library button and an Archive row, and each one did its work. We also sent drags: a drag moved an Easel card, a drag of its corner changed its size, and a drag in the Capture layer saved that part of the page. With the `appMenu` test mode we read the menus that the app made: the plus menu had its eight items and New Note made a note, Turn This Space into a Folder moved the tabs into a folder in the other space, Adjust Tab Volume set a video to 25 percent, and a click on the space name opened the profiles menu.
 
-To install the build as an app of its own, run `extras/arc-mode/install.sh`. The script makes `Ardia Arc.app` with its own data folder, so the data of an official Ardia stays as it is. We did a test of the script in a temporary folder: the app started and used its own data folder.
+To install the build as an app of its own, run `extras/arc-mode/install.sh`. The script makes `Arc Clone.app` with its own data folder, so the data of an official Ardia stays as it is. We did a test of the script in a temporary folder: the app started and used its own data folder.
 
 Known problems:
 
