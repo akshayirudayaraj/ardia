@@ -97,7 +97,7 @@ export const TabRow = memo(function TabRow({
   const struck = !!(flags & STRUCK);
   const preview = useSplitPreview(splitSide, 1);
   const [pressed, setPressed] = useState(false);
-  const fill = active ? (quiet ? tokens.quietWash : theme.tabSelected) : selected ? tokens.multiSelected : ink.clear;
+  const fill = active ? (quiet ? tokens.quietWash : (TAB_ROW.arcSelected(theme.dark) ?? theme.tabSelected)) : selected ? tokens.multiSelected : ink.clear;
   const plain = !active && !selected;
   const pressedFill = quiet ? tokens.quietPressed : theme.tabPressed;
   cell.plain = plain;
@@ -107,7 +107,7 @@ export const TabRow = memo(function TabRow({
   const surface = useRowSurfaceLayer({
     fill: selected && !active && pressed ? pressedFill : fill,
     selected: active && !quiet,
-    border: (active && !quiet) || selected ? 0.5 : 0,
+    border: ((active && !quiet) || selected) && !TAB_ROW.rimless ? 0.5 : 0,
     stroke: selected && !active ? tokens.multiSelectedStroke : undefined,
   });
   const resetting = resettable && backToPin.hovered && !renaming;

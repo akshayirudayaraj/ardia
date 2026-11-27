@@ -14,6 +14,7 @@ export const ARC_LAYOUT = {
   closedPeeksCanReopen: true,
   hoverCardPreview: true,
   instantLinks: true,
+  selectedTabGlow: "off",
   batterySaverWhen: "never",
   captureDrag: true,
   arcCommandBar: true,
@@ -21,7 +22,7 @@ export const ARC_LAYOUT = {
   playingNowAcrossProfiles: true,
   sidebarFooterButtons: true,
   sidebarSpaceHeader: true,
-  sidebarTextSize: "large",
+  sidebarTextSize: "arc",
 } as const satisfies Partial<Settings>;
 
 export const ARC_SHORTCUTS: Settings["shortcuts"] = {

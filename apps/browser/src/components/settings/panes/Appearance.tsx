@@ -54,6 +54,7 @@ const SIDEBAR_TEXT_SIZES: Option<Settings["sidebarTextSize"]>[] = [
   { value: "default", title: "Default" },
   { value: "large", title: "Large" },
   { value: "larger", title: "Larger" },
+  { value: "arc", title: "Arc" },
 ];
 
 const ADDRESS_BAR: { value: Settings["addressBar"]; title: string; caption: string }[] = [

@@ -31,10 +31,11 @@ const MEASURE_OFFSCREEN = { position: "absolute", width: 1000, height: 0, overfl
 
 export const NewTabRow = memo(function NewTabRow({ windowId, shift = null, clip = null }: { windowId: string; shift?: Animated.Value | null; clip?: ClipSource | null }) {
   const theme = useTheme();
-  const tokens = useSidebarTokens();
+  const plain = useSidebarTokens();
   const cleaned = useCleanedCount(windowId);
   const quiet = useQuietRows();
   const arcFooter = useSettings((st) => st.sidebarFooterButtons);
+  const tokens = arcFooter ? { ...plain, newTabIcon: theme.textTab, newTabLabel: theme.textTab } : plain;
   const { hovered, hoverProps } = useHover();
   const newTabHint = useShortcutHint("newTab");
   const squish = useSquish("row");

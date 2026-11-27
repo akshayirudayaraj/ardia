@@ -2,6 +2,7 @@ import { Easing } from "react-native";
 import { useTheme } from "../ui/theme";
 import { duration } from "../ui/motion";
 import { font, ink, radius, shadow, sidebarFont, sidebarIconSize, sidebarPoints, space, withAlpha, type ShadowLevel } from "../ui/tokens";
+import { arcRows } from "../ui/look";
 import type { GroupColor } from "../../state/browser/types";
 import type { Settings } from "../../state/settings/settings";
 import { GROUP_COLORS } from "../../state/groups/tokens";
@@ -172,10 +173,25 @@ export const EDGE_GLOW = {
   fade: [[0, 1], [0.15, 0.75], [0.35, 0.42], [0.6, 0.15], [1, 0]],
 } as const;
 
+const ARC_ROW = { contentLeft: 7.5, titleGap: 7.5, selectedDark: "rgba(255,255,255,0.1)" } as const;
+
 export const TAB_ROW = {
-  contentLeft: 9,
+  get contentLeft() {
+    return arcRows() ? ARC_ROW.contentLeft : 9;
+  },
   trailing: 6,
-  titleGap: 5,
+  get titleGap() {
+    return arcRows() ? ARC_ROW.titleGap : 5;
+  },
+  arcSelected(dark: boolean): string | null {
+    return arcRows() && dark ? ARC_ROW.selectedDark : null;
+  },
+  get rimless() {
+    return arcRows();
+  },
+  get titleWeight(): "medium" | undefined {
+    return arcRows() ? "medium" : undefined;
+  },
   get titleHeight() {
     return sidebarPoints(18);
   },

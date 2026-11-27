@@ -178,10 +178,12 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
   const here = useWindowProfileId();
   const elsewhere = useProfile(tabSpace && tabSpace !== here ? tabSpace : null, (p) => p?.name ?? null);
   const hint = switches ? (elsewhere ?? accessory) : s.kind === "provider" ? s.provider : null;
-  const ink = selected ? theme.onAccent : theme.textPrimary;
+  const mode = theme.dark ? "dark" : "light";
+  const ink = selected ? theme.onAccent : ARC_BAR.rowInk[mode];
   const dim = selected ? theme.onAccent : theme.textSecondary;
+  const faint = selected ? theme.onAccent : ARC_BAR.hintInk[mode];
   const boxFill = selected ? theme.onAccent : theme.dark ? ARC_BAR.arrowFill.dark : ARC_BAR.arrowFill.light;
-  const boxInk = selected ? tint : theme.textSecondary;
+  const boxInk = selected ? tint : ARC_BAR.arrowInk[mode];
   return (
     <View {...hoverProps}>
       <Pressable onPress={() => actions.choose(s)}>
@@ -192,7 +194,8 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
             borderRadius: ARC_BAR.rowRadius,
             flexDirection: "row",
             alignItems: "center",
-            paddingHorizontal: ARC_BAR.rowPadX,
+            paddingLeft: ARC_BAR.rowPadX,
+            paddingRight: ARC_BAR.rowPadEnd,
             gap: ARC_BAR.rowGap,
             backgroundColor: selected ? tint : hovered ? theme.commandBarHover : undefined,
           }}
@@ -200,16 +203,16 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
           <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: selected && s.kind !== "search" ? theme.onAccent : undefined }}>
             <SuggestionIcon suggestion={s} color={selected && s.kind !== "search" ? tint : dim} />
           </View>
-          <NativeText numberOfLines={1} style={{ ...ARC_BAR.rowType, color: ink, flexShrink: 1 }}>
+          <NativeText numberOfLines={1} style={{ ...ARC_BAR.rowType, color: ink, flexShrink: 1, marginTop: ARC_BAR.titleDrop }}>
             {title}
-            {accessory && !switches ? <NativeText style={{ color: dim, fontWeight: ARC_BAR.hintType.fontWeight }}>{` \u2014 ${accessory}`}</NativeText> : null}
+            {accessory && !switches ? <NativeText style={{ color: selected ? withAlpha(theme.onAccent, ARC_BAR.selectedDim) : dim, fontWeight: ARC_BAR.hintType.fontWeight }}>{` \u2014 ${accessory}`}</NativeText> : null}
           </NativeText>
           <View style={{ flex: 1 }} />
           {keys ? <ArcKey label={keys} fill={boxFill} color={boxInk} /> : null}
-          {hint ? <NativeText style={{ ...ARC_BAR.hintType, color: dim, marginRight: ARC_BAR.hintGap - ARC_BAR.rowGap }}>{hint}</NativeText> : null}
+          {hint ? <NativeText style={{ ...ARC_BAR.hintType, color: faint, marginRight: ARC_BAR.hintGap - ARC_BAR.rowGap, marginTop: ARC_BAR.hintDrop }}>{hint}</NativeText> : null}
           {hint ? (
             <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: boxFill }}>
-              <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="semibold" color={boxInk} style={ARROW_BOX} />
+              <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="medium" color={boxInk} style={ARROW_BOX} />
             </View>
           ) : null}
         </View>

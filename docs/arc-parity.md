@@ -47,6 +47,8 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - A drag on a page with ⇧⌘ held makes a Capture of that part (`captureDrag`). The Capture bar does not show.
 - The Arc layout sets `batterySaverWhen` to `never`. Battery saver decreased the frame rate of pages to 30 when the Mac was in Low Power Mode. The swipe between spaces now moves the same distance as the fingers, and its spring is faster.
+- We measured the command bar of Arc in window captures and set the same sizes: width 766, border 1, field 64, rows 46, title 14, hint 13, the info button and the arrow box. The position of each edge is the same to 1 point.
+- `sidebarTextSize` has the value `arc`: titles 14 medium, rows 36 with a gap of 5, icons 16, and a selected row with a light fill and no rim. The Arc layout uses it and sets `selectedTabGlow` to `off`.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

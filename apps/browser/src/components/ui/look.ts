@@ -101,9 +101,11 @@ export const sidebarPoints = (value: number): number => {
   return scale === 1 ? value : Math.round(value * scale);
 };
 
+export const arcRows = (): boolean => !!activeLook().arcRows;
+
 export const sidebarIconSize = (value: number): number => {
   const scale = activeLook().sidebarScale;
-  return scale === 1 ? value : Math.round((value * scale) / 2) * 2;
+  return scale === 1 || arcRows() ? value : Math.round((value * scale) / 2) * 2;
 };
 
 export const proseLineHeight = {

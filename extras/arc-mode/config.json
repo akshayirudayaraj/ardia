@@ -13,6 +13,7 @@
     "closedPeeksCanReopen": true,
     "hoverCardPreview": true,
     "instantLinks": true,
+    "selectedTabGlow": "off",
     "batterySaverWhen": "never",
     "captureDrag": true,
     "arcCommandBar": true,
@@ -20,7 +21,7 @@
     "playingNowAcrossProfiles": true,
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,
-    "sidebarTextSize": "large",
+    "sidebarTextSize": "arc",
     "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s" }
   }
 }

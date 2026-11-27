@@ -119,7 +119,7 @@ function panelSurface(theme: ReturnType<typeof useTheme>, radius: number) {
   };
 }
 
-const arcSurface = (theme: ReturnType<typeof useTheme>) => ({ ...panelSurface(theme, ARC_BAR.radius), ...(theme.dark ? { fill: hex(ARC_BAR.darkFill) } : {}) });
+const arcSurface = (theme: ReturnType<typeof useTheme>) => ({ ...panelSurface(theme, ARC_BAR.radius), ...(theme.dark ? { fill: hex(ARC_BAR.darkFill), borderColor: hex(ARC_BAR.darkBorder), borderWidth: ARC_BAR.borderWidth } : {}) });
 
 function centredFrame(card: Box, windowWidth: number, arc = false) {
   if (arc) {
