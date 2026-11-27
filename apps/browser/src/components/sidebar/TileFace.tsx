@@ -8,7 +8,7 @@ import { GlassFill, useGlass } from "../ui/Glass";
 import { SLIDE } from "../tabstrip/tokens";
 import { TabBadges } from "../media/TabBadges";
 import { TabIcon } from "./TabIcon";
-import { sidebarTokens, TILE_GLOW, TILE_RIM, useSidebarTokens } from "./tokens";
+import { sidebarTokens, TAB_ROW, TILE_GLOW, TILE_RIM, useSidebarTokens } from "./tokens";
 import { useSelectedTopApp } from "../../state/app/theme";
 import type { Settings } from "../../state/settings/settings";
 import { useQuietRows } from "./rowLook";
@@ -79,7 +79,7 @@ const RichTileFace = memo(function RichTileFace({ tabId, badge, ...state }: Face
   );
   if (glass)
     return (
-      <GlassTile {...state} tileTheme={tileTheme} topApp={topApp} bare={closed}>
+      <GlassTile {...state} tileTheme={tileTheme} topApp={topApp} bare={closed && !TAB_ROW.rimless}>
         {icon}
         {badge}
       </GlassTile>
@@ -144,7 +144,7 @@ const RichTileFace = memo(function RichTileFace({ tabId, badge, ...state }: Face
       </Surface>
     );
   return (
-    <RestingTile {...state} bare={closed}>
+    <RestingTile {...state} bare={closed && !TAB_ROW.rimless}>
       {icon}
       {badge}
     </RestingTile>

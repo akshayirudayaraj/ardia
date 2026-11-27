@@ -45,6 +45,12 @@ export const profileRows = {
           description: "The card of a tab that is not showing has the last picture of its page.",
           keywords: ["hover preview", "tab preview", "page preview", "thumbnail", "arc previews"],
         },
+        centredAddress: {
+          title: "Show the address in the middle of the toolbar",
+          explained: true,
+          description: "The toolbar shows a link icon and the name of the site in its middle, as Arc does.",
+          keywords: ["centered address", "centred", "arc toolbar", "url in the middle", "link icon"],
+        },
         captureDrag: {
           title: "Shift-Command-drag on a page makes a Capture",
           explained: true,

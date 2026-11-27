@@ -41,8 +41,9 @@ import { fieldButtonsShown, sidebarFieldButtons } from "./fieldButtons";
 import { useFieldExtensionsHeld } from "../../state/extensions/store";
 import { noteSiteControls } from "../../state/telemetry/usage";
 import { HistoryButton, ReloadButton } from "./NavButtons";
-import { FIELD_LOAD, TOOLBAR_MOTION } from "./tokens";
+import { CENTRED_URL, centredPad, FIELD_LOAD, TOOLBAR_MOTION } from "./tokens";
 import { useToolbarRow } from "./useToolbarRow";
+import { useCentredUrl } from "./useCentredUrl";
 import { useStableHandler } from "./useStableHandler";
 import { PAGE_IDENTITY_TAG } from "../../state/tabs/tabReveal";
 import { DeveloperToolsButtons } from "./DeveloperToolsButtons";
@@ -173,7 +174,6 @@ export const Toolbar = memo(function Toolbar({
 });
 
 const BOTTOM_LINE = { position: "absolute", left: 0, right: 0, bottom: 0 } as const;
-
 export function ToolbarBackdrop({ tabId }: { tabId: string }) {
   const url = useTab(tabId, (t) => t?.url ?? "");
   const palette = useSitePalette(tabId);
@@ -218,7 +218,7 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
   const { insecure, hovered, buttonsShown, popover, toggleSiteControls } = field;
   const openSplit = useStableHandler(() => openSplitPane(windowId, { anchorTabId: tab.id }));
   const glass = useGlass();
-
+  const [centred, lead, onButtons] = useCentredUrl(inSplit);
   return (
     <View {...field.hoverProps} style={[style, { flexDirection: "row", alignItems: "center", height: row.field, borderRadius: row.fieldRadius, backgroundColor: hovered && !glass ? palette.pill : undefined }]}>
       {glass ? (
@@ -236,17 +236,18 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
         </Pressable>
       )}
       <ContextMenuArea style={{ flex: 1 }} onContextMenu={() => void showUrlBarMenu(tab)}>
-        <Pressable onPress={field.openPanel} style={{ flex: 1, height: row.field, justifyContent: "center", paddingLeft: insecure ? LOCK.gap : urlTextLeft(false) }}>
+        <Pressable onPress={field.openPanel} style={{ flex: 1, height: row.field, justifyContent: "center", alignItems: centred ? "center" : undefined, paddingRight: centred ? centredPad(style, lead) : 0, paddingLeft: centred ? 0 : insecure ? LOCK.gap : urlTextLeft(false) }}>
           {field.developerMode ? (
             <Text numberOfLines={1} ellipsizeMode="middle" color={palette.text} ardiaCentersCapitals style={monoFace()}>
               {withoutUserInfo(field.pageBar?.url ?? tab.url)}
             </Text>
           ) : (
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <Text numberOfLines={1} ellipsizeMode="head" weight="medium" color={palette.text} ardiaCentersCapitals style={HOST_FULL}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: centred ? CENTRED_URL.gap : 0 }}>
+              {centred ? drawnSymbol({ name: "link", size: CENTRED_URL.link, weight: "medium", color: palette.secondary, style: { width: CENTRED_URL.link, height: row.field } }) : null}
+              <Text numberOfLines={1} ellipsizeMode="head" weight={centred ? CENTRED_URL.hostWeight : "medium"} color={palette.text} ardiaCentersCapitals style={HOST_FULL}>
                 {field.host}
               </Text>
-              {field.trail ? (
+              {field.trail && !centred ? (
                 <Text numberOfLines={1} color={palette.secondary} ardiaCentersCapitals style={SHRINK}>
                   {field.trail}
                 </Text>
@@ -255,6 +256,7 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
           )}
         </Pressable>
       </ContextMenuArea>
+      <View onLayout={onButtons}>
       <FieldButtons tab={tab} palette={palette} onFocus={onFocus} popover={popover} toggleSiteControls={toggleSiteControls} quiet={!buttonsShown}>
         {buttonsShown && (
           <>
@@ -273,10 +275,10 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
         )}
         {field.pageBar ? <PageBarFieldButtons windowId={windowId} tabId={tab.id} match={field.pageBar} palette={palette} onFocus={onFocus} /> : field.developerMode && <DeveloperToolsButtons tabId={tab.id} palette={palette} look="field" onFocus={onFocus} />}
       </FieldButtons>
+      </View>
     </View>
   );
 });
-
 export const SidebarUrlField = memo(function SidebarUrlField({ tab, palette, windowId, onFocus, height, accessory }: UrlFieldProps & { height: number; accessory: ReactNode }) {
   const theme = useTheme();
   const field = useUrlField(tab, windowId, onFocus);
@@ -324,9 +326,7 @@ export const SidebarUrlField = memo(function SidebarUrlField({ tab, palette, win
 
 const HOST_FULL = { flexShrink: 0, maxWidth: "100%" } as const;
 const SHRINK = { flexShrink: 1 } as const;
-
 type PageButtonProps = { tab: ToolbarTab; palette: ToolbarPalette; windowId: string };
-
 function PageButton(props: PageButtonProps) {
   return useBookmarksShown() ? <BookmarkButton {...props} /> : <CopyUrlButton {...props} />;
 }

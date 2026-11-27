@@ -1,3 +1,4 @@
+import { arcRows } from "../ui/look";
 import { curve, duration } from "../ui/motion";
 import { TOOLBAR_ROWS } from "../../lib/toolbarRow";
 
@@ -68,3 +69,10 @@ export const DEVELOPER_BAR = {
   glyph: 15,
   extensionsGlyph: 14,
 } as const;
+
+export const CENTRED_URL = { link: 13, gap: 8, shift: 11, hostWeight: "semibold" } as const;
+
+export const centredPad = (style: { left?: unknown; right?: unknown }, buttons: number) =>
+  Math.max(0, (Number(style.left) || 0) - (Number(style.right) || 0) - buttons + 2 * CENTRED_URL.shift);
+
+export const historyIcon = (direction: number) => (arcRows() ? (direction < 0 ? "arrow.left" : "arrow.right") : direction < 0 ? "chevron.left" : "chevron.right");

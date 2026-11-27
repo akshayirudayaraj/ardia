@@ -1,3 +1,5 @@
+import { activeLook } from "./activeLook";
+
 export type ToolbarRow = {
   height: number;
   center: number;
@@ -15,7 +17,9 @@ export const TOOLBAR_ROWS: Record<"regular" | "compact", ToolbarRow> = {
   compact: { height: 28, center: 14, button: 22, buttonRadius: 4, field: 22, fieldRadius: 4, fieldButton: 18, fieldButtonRadius: 2, extensionButton: 22 },
 };
 
-export const toolbarRowOf = (compact: boolean): ToolbarRow => (compact ? TOOLBAR_ROWS.compact : TOOLBAR_ROWS.regular);
+export const ARC_TOOLBAR_ROW: ToolbarRow = { height: 33, center: 16, button: 26, buttonRadius: 6, field: 24, fieldRadius: 6, fieldButton: 22, fieldButtonRadius: 5, extensionButton: 24 };
+
+export const toolbarRowOf = (compact: boolean): ToolbarRow => (compact ? TOOLBAR_ROWS.compact : activeLook().arcRows ? ARC_TOOLBAR_ROW : TOOLBAR_ROWS.regular);
 
 export const urlFieldOf = (row: ToolbarRow) => ({ top: row.center - row.field / 2, height: row.field });
 

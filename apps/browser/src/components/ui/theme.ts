@@ -11,6 +11,7 @@ import type { BasePalette } from "../../lib/themeFile";
 import { visibleLine, visibleSelection } from "../../lib/selectionContrast";
 
 export { PROFILE_COLORS } from "./tokens";
+import { activeLook } from "../../lib/activeLook";
 
 export type Theme = ColorRoles & {
   rowSelectedText: string;
@@ -247,6 +248,9 @@ export function selectedTabGlow(theme: Theme, setting: SelectedTabGlowLevel) {
 
 const SIDEBAR_INSET = CARD_INSET;
 
+const TOOLBAR_CENTERS = [21, 56, 92, 127] as const;
+const ARC_TOOLBAR = { centers: [21, 58, 95, 132], breadcrumbX: 160 } as const;
+
 export const layout = {
   sidebarWidth: DEFAULT_SIDEBAR_WIDTH,
   sidebarHeader: 46,
@@ -265,8 +269,12 @@ export const layout = {
     return radius.chrome;
   },
   toolbarButton: 30,
-  toolbarIconCenters: [21, 56, 92, 127],
-  breadcrumbX: 153,
+  get toolbarIconCenters(): readonly [number, number, number, number] {
+    return activeLook().arcRows ? ARC_TOOLBAR.centers : TOOLBAR_CENTERS;
+  },
+  get breadcrumbX() {
+    return activeLook().arcRows ? ARC_TOOLBAR.breadcrumbX : 153;
+  },
   get trafficLightsWidth() {
     return WINDOW_CHROME.leadingWidth;
   },

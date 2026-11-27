@@ -1,6 +1,10 @@
 {
   "settings": {
-    "addressBar": "sidebar",
+    "addressBar": "toolbar",
+    "addressBarButtons": "always",
+    "centredAddress": true,
+    "pageFrame": 10,
+    "sidebarWidth": 211,
     "newTabOpens": "commandBar",
     "commandBarPlacement": "centred",
     "newTabPosition": "top",

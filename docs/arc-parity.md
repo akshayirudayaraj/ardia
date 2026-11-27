@@ -49,6 +49,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Arc layout sets `batterySaverWhen` to `never`. Battery saver decreased the frame rate of pages to 30 when the Mac was in Low Power Mode. The swipe between spaces now moves the same distance as the fingers, and its spring is faster.
 - We measured the command bar of Arc in window captures and set the same sizes: width 766, border 1, field 64, rows 46, title 14, hint 13, the info button and the arrow box. The position of each edge is the same to 1 point.
 - `sidebarTextSize` has the value `arc`: titles 14 medium, rows 36 with a gap of 5, icons 16, and a selected row with a light fill and no rim. The Arc layout uses it and sets `selectedTabGlow` to `off`.
+- The Arc layout now puts the address in the toolbar (`addressBar: toolbar`). With `centredAddress`, the toolbar shows a link icon and the name of the site in its middle. In the Arc look the toolbar is 32 points high, Back and Forward are arrows, the field buttons always show, the frame around the page is 10 points and the sidebar is 211 points wide. Top Apps tiles are 47 points high and always have a fill.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

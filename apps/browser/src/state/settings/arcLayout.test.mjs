@@ -23,5 +23,5 @@ test("the patch keeps the shortcuts the user set and adds ⌘D for Move to Pinne
   const patch = arcLayoutPatch({ shortcuts: { newTab: ["t", "command", "shift"] } });
   assert.deepEqual(patch.shortcuts, { newTab: ["t", "command", "shift"], ...ARC_SHORTCUTS });
   assert.equal(usesArcLayout({ ...ARC_LAYOUT }), true);
-  assert.equal(usesArcLayout({ ...ARC_LAYOUT, addressBar: "toolbar" }), false);
+  assert.equal(usesArcLayout({ ...ARC_LAYOUT, addressBar: "sidebar" }), false);
 });

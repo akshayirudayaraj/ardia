@@ -8,7 +8,7 @@ export const RADII = { none: 0, hair: 2, control: 4, tile: 8, panel: 12, sheet: 
 export const ROW_METRICS = { rowHeight: 34, rowGap: 3, pinnedHeight: 41 } as const;
 export const MONO_FAMILY = "Menlo";
 export const SIDEBAR_TEXT_SIZES = ["default", "large", "larger", "arc"] as const;
-const ARC_ROWS = { rowHeight: 36, rowGap: 5 } as const;
+const ARC_ROWS = { rowHeight: 36, rowGap: 5, pinnedHeight: 47 } as const;
 export type SidebarTextSize = (typeof SIDEBAR_TEXT_SIZES)[number];
 const SIDEBAR_TEXT_SCALE: Record<SidebarTextSize, number> = { default: 1, large: 15 / 13, larger: 17 / 13, arc: 14 / 13 };
 

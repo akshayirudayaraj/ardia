@@ -14,7 +14,7 @@ import { closeHistoryMenu, goBack, goForward, historyItems, toggleHistoryMenu } 
 import { openModeFor, openUrl } from "../../state/bookmarks/actions";
 import type { ToolbarPalette } from "../ui/toolbarColors";
 import { withShortcut } from "../../state/commands/commandShortcuts";
-import { GLYPH, HISTORY_GLYPH, HISTORY_BUTTON_MOTION, RELOAD_BUTTON_MOTION, SYMBOL_BOX } from "./tokens";
+import { GLYPH, HISTORY_GLYPH, HISTORY_BUTTON_MOTION, historyIcon, RELOAD_BUTTON_MOTION, SYMBOL_BOX } from "./tokens";
 import { showReloadMenu } from "../../state/site/reloadMenu";
 import { useStableHandler } from "./useStableHandler";
 
@@ -191,7 +191,7 @@ export const HistoryButton = memo(function HistoryButton({
 }) {
   const handoffMotion = useRef(new Animated.Value(0)).current;
   const [handingOff, setHandingOff] = useState(false);
-  const icon = direction < 0 ? "chevron.left" : "chevron.right";
+  const icon = historyIcon(direction);
   const iconColor = disabled ? palette.iconDisabled : palette.icon;
   const handoff = useMemo(
     () => ({

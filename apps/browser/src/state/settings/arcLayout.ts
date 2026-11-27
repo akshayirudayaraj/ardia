@@ -1,7 +1,11 @@
 import type { Settings } from "./settings";
 
 export const ARC_LAYOUT = {
-  addressBar: "sidebar",
+  addressBar: "toolbar",
+  addressBarButtons: "always",
+  centredAddress: true,
+  pageFrame: 10,
+  sidebarWidth: 211,
   newTabOpens: "commandBar",
   commandBarPlacement: "centred",
   newTabPosition: "top",
