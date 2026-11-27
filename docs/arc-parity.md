@@ -45,6 +45,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - `extras/arc-mode/install.sh` installs the build as `Arc Clone.app` with its own data folder. If Arc is installed, the script makes the icon from the icon of that Arc with a different hue. The icon is not in the repository.
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
+- A drag on a page with ⇧⌘ held makes a Capture of that part (`captureDrag`). The Capture bar does not show.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -333,7 +334,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Has | Copy as Markdown on an Easel, and Copy All as Markdown on the list, put the text and the captures on the clipboard. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has notes with a search field. You write text with marks, and the Read view shows headings, bullets, to-do boxes, bold, italic, code and links. New Note Beside This Page opens a note in a split. You cannot format the text while you write, and a note has no pictures. | New Note and View Notes are in the bar. The plus menu has New Note. |
-| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to Downloads, the clipboard and the Media section. |
+| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to Downloads, the clipboard and the Media section. With `captureDrag`, a drag with ⇧⌘ held saves that part and no bar shows. |
 | Capture the full page | bin: "Capture Full Page" | Has | Capture Full Page in the bar, or Full Page in the Capture bar. The app scrolls the page, takes each screen and joins the pictures. The maximum is 40 screens. |
 | Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Partial: the Portrait switch in the Capture bar puts the picture on a background in the profile color, with round corners and a shadow. | You cannot use the desktop wallpaper as the background. |
 | Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |

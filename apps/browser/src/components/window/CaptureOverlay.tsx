@@ -2,7 +2,8 @@ import { useMemo, useRef, useState } from "react";
 import { PanResponder, StyleSheet, View } from "react-native";
 import { capturePage } from "../../state/pages/capture";
 import { captureFullPage } from "../../state/pages/captureFull";
-import { cropOf, endCaptureSelect, selectionRect } from "../../state/pages/captureSelect";
+import { quickDragBegan, quickDragEnded } from "../../state/pages/captureHold";
+import { cropOf, endCaptureSelect, selectionRect, useCaptureSelect } from "../../state/pages/captureSelect";
 import { Box, Button, Checkbox, space, Text, useTheme } from "../ui";
 
 export function CaptureOverlay({ windowId }: { windowId: string }) {
@@ -13,9 +14,14 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
   const [portrait, setPortrait] = useState(false);
   const framed = useRef(false);
   framed.current = portrait;
+  const quick = useCaptureSelect((s) => s.quick);
+  const quickly = useRef(false);
+  quickly.current = quick;
   const finish = (crop: ReturnType<typeof cropOf>) => {
-    endCaptureSelect();
-    void capturePage(windowId, crop, framed.current);
+    if (quickly.current) quickDragEnded(!!crop);
+    else endCaptureSelect();
+    if (crop || !quickly.current) void capturePage(windowId, crop, framed.current);
+    setRect(null);
   };
   const pan = useMemo(
     () =>
@@ -23,20 +29,21 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
         onStartShouldSetPanResponder: () => true,
         onPanResponderGrant: (e) => {
           from.current = { x: e.nativeEvent.locationX, y: e.nativeEvent.locationY };
+          if (quickly.current) quickDragBegan();
           setRect(null);
         },
         onPanResponderMove: (_, g) => setRect(selectionRect(from.current, { x: from.current.x + g.dx, y: from.current.y + g.dy }, size.current)),
         onPanResponderRelease: (_, g) => finish(cropOf(from.current, { x: from.current.x + g.dx, y: from.current.y + g.dy }, size.current)),
-        onPanResponderTerminate: () => setRect(null),
+        onPanResponderTerminate: () => finish(null),
       }),
     [windowId],
   );
   return (
     <View style={StyleSheet.absoluteFill} onLayout={(e) => (size.current = e.nativeEvent.layout)}>
-      <View {...pan.panHandlers} style={[StyleSheet.absoluteFill, { backgroundColor: theme.scrim }]}>
+      <View {...pan.panHandlers} style={[StyleSheet.absoluteFill, quick ? null : { backgroundColor: theme.scrim }]}>
         {rect ? <View pointerEvents="none" style={{ position: "absolute", ...rect, borderWidth: 1, borderColor: theme.accent, backgroundColor: theme.selection }} /> : null}
       </View>
-      <View style={BAR} pointerEvents="box-none">
+      {quick ? null : <View style={BAR} pointerEvents="box-none">
         <Box row gap="m" pad="m" radius="panel" fill="card" border="groupBorder" style={BAR_BOX}>
           <Text tone="textSecondary">Drag to capture a part of the page</Text>
           <Checkbox value={portrait} onChange={setPortrait} label="Portrait" />
@@ -50,7 +57,7 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
           />
           <Button title="Cancel" onPress={endCaptureSelect} />
         </Box>
-      </View>
+      </View>}
     </View>
   );
 }

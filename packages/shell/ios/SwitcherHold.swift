@@ -1,5 +1,17 @@
 import AppKit
 
+enum CaptureHold {
+  private static var held = false
+  private static let watched: NSEvent.ModifierFlags = [.command, .shift, .option, .control]
+
+  static func changed(by flags: NSEvent.ModifierFlags) -> Bool? {
+    let now = flags.intersection(watched) == [.command, .shift]
+    guard now != held else { return nil }
+    held = now
+    return now
+  }
+}
+
 enum SwitcherHold {
   private static var held: NSEvent.ModifierFlags = []
 

@@ -22,6 +22,7 @@ import { CastPicker } from "../media/CastPicker";
 import { DEVICE_CHOOSER_WIDTH, DeviceChooser } from "../site/DeviceChooser";
 import { SwipeOverlay } from "./SwipeOverlay";
 import { CaptureOverlay } from "./CaptureOverlay";
+import { startCaptureHold } from "../../state/pages/captureHold";
 import { useCaptureSelect } from "../../state/pages/captureSelect";
 import { HISTORY_MENU_WIDTH, HistoryPopover, underButton } from "./HistoryPopover";
 import { TabWebView } from "./TabWebView";
@@ -75,6 +76,7 @@ export function PageOverlays({
   const has = overlays.has;
   const capturing = useCaptureSelect((s) => s.tabId === tabId);
   useEffect(startPopoverEscape, []);
+  useEffect(startCaptureHold, []);
   return (
     <>
       {has("find") && <FindBar tabId={tabId} />}

@@ -14,6 +14,7 @@ export type AppEvent =
   | { type: "screenLocked" }
   | { type: "lockedOrAsleep" }
   | { type: "switcherReleased"; afterMenu?: boolean }
+  | { type: "captureHold"; held: boolean }
   | { type: "switcherKey"; key: "escape" | "next" | "previous" | "close" }
   | { type: "switcherMouseUp" }
   | { type: "dragEscape" }

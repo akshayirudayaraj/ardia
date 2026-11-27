@@ -45,6 +45,12 @@ export const profileRows = {
           description: "The card of a tab that is not showing has the last picture of its page.",
           keywords: ["hover preview", "tab preview", "page preview", "thumbnail", "arc previews"],
         },
+        captureDrag: {
+          title: "Shift-Command-drag on a page makes a Capture",
+          explained: true,
+          description: "Hold Shift and Command, then drag on the page. The picture goes to Downloads and the clipboard.",
+          keywords: ["screenshot", "capture", "drag", "arc capture", "quick capture"],
+        },
         instantLinks: {
           title: "Shift-Return opens the first result of a search",
           explained: true,

@@ -3,10 +3,10 @@ import { create } from "zustand";
 export type Crop = [x: number, y: number, width: number, height: number];
 type Point = { x: number; y: number };
 
-export const useCaptureSelect = create<{ tabId: string | null }>()(() => ({ tabId: null }));
+export const useCaptureSelect = create<{ tabId: string | null; quick: boolean; dragging: boolean }>()(() => ({ tabId: null, quick: false, dragging: false }));
 
-export const beginCaptureSelect = (tabId: string) => useCaptureSelect.setState({ tabId });
-export const endCaptureSelect = () => useCaptureSelect.setState({ tabId: null });
+export const beginCaptureSelect = (tabId: string, quick = false) => useCaptureSelect.setState({ tabId, quick, dragging: false });
+export const endCaptureSelect = () => useCaptureSelect.setState({ tabId: null, quick: false, dragging: false });
 
 const MIN_SIDE = 8;
 

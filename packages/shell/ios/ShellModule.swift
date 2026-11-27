@@ -224,6 +224,7 @@ public class ShellModule: Module {
     }
     flagsMonitor = NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { event in
       if SwitcherHold.released(by: event.modifierFlags) { emit("switcherReleased") }
+      if let held = CaptureHold.changed(by: event.modifierFlags) { ShellEvents.send(.app, ["type": "captureHold", "held": held]) }
       return event
     }
   }

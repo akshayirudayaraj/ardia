@@ -14,6 +14,7 @@ export const ARC_LAYOUT = {
   closedPeeksCanReopen: true,
   hoverCardPreview: true,
   instantLinks: true,
+  captureDrag: true,
   arcCommandBar: true,
   tidyPinnedTitles: true,
   playingNowAcrossProfiles: true,

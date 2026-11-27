@@ -98,6 +98,7 @@ function AllProfilesSection() {
         <SettingToggle anchor="profiles.hoverCardPreview" />
         <SettingToggle anchor="profiles.arcCommandBar" />
         <SettingToggle anchor="profiles.instantLinks" />
+        <SettingToggle anchor="profiles.captureDrag" />
         <SettingToggle anchor="profiles.tidyPinnedTitles" />
         <Row
           anchor="profiles.shareTopApps"
