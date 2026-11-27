@@ -46,6 +46,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - Library, Archive, New Note, New Easel, Capture Full Page and Focus Split View Pane 1 to 4 are commands that can have keys in Settings › Shortcuts.
 - Import Arc Captures in the command bar brings the capture pictures of Arc into the Media section.
 - A drag on a page with ⇧⌘ held makes a Capture of that part (`captureDrag`). The Capture bar does not show.
+- The Arc layout sets `batterySaverWhen` to `never`. Battery saver decreased the frame rate of pages to 30 when the Mac was in Low Power Mode. The swipe between spaces now moves the same distance as the fingers, and its spring is faster.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

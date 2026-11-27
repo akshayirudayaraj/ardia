@@ -1,11 +1,11 @@
 import AppKit
 import QuartzCore
 
-private let trackingScale = 0.5
+private let trackingScale = 1.0
 private let rubberDimension = 255.0
 private let rubberCoefficient = 0.15
 private let flickVelocity = 5.0
-private let omega = 2 * Double.pi / 0.25
+private let omega = 2 * Double.pi / 0.2
 private let restDisplacement = 0.003
 private let restSpeed = 0.1
 private let historyWindow = 0.1
