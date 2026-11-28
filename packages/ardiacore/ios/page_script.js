@@ -2004,13 +2004,18 @@
     metaMedia = queries.map((media) => matchMedia(media));
     for (const q of metaMedia) apply(listen, q, ["change", onChange]);
   };
+  let metaByScheme = false;
   const metaColor = (onMediaChange) => {
     const queries = [];
     let color = null;
+    metaByScheme = false;
     for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
       const media = m.getAttribute("media");
       if (media && !queries.includes(media)) queries.push(media);
-      if (!color && (!media || matchMedia(media).matches)) color = normalize(m.getAttribute("content") || "");
+      if (!color && (!media || matchMedia(media).matches)) {
+        color = normalize(m.getAttribute("content") || "");
+        metaByScheme = !!color && !!media && media.includes("prefers-color-scheme");
+      }
     }
     watchMetaMedia(queries, onMediaChange);
     return color;
@@ -2059,19 +2064,20 @@
   };
   let lastTheme;
   let metaCache;
-  let lightMetaOnDarkPage = false;
+  let metaOpposesPage = false;
   const cachedMetaColor = () => (metaCache === undefined ? (metaCache = metaColor(scheduleTheme)) : metaCache);
   const reportTheme = guard(() => {
     if (!document.documentElement) return;
     const meta = cachedMetaColor();
     let color = meta;
     let source = meta ? "meta" : null;
-    lightMetaOnDarkPage = false;
-    if (document.body && (!meta || clearlyLight(fromHex(meta)))) {
+    metaOpposesPage = false;
+    if (document.body && (!meta || metaByScheme || clearlyLight(fromHex(meta)))) {
       const page = pageBackground();
       const header = headerColor(page);
-      lightMetaOnDarkPage = !!meta && takesLightInk(page);
-      if (!meta || (lightMetaOnDarkPage && (!header || takesLightInk(header)))) {
+      const opposes = meta && clearlyLight(fromHex(meta)) ? takesLightInk : clearlyLight;
+      metaOpposesPage = !!meta && opposes(page);
+      if (!meta || (metaOpposesPage && opposes(header || page))) {
         color = hex(header || page);
         source = header ? "header" : "background";
       }
@@ -2148,7 +2154,7 @@
   let scrollSettle = 0;
   let scrollSettled = false;
   const sampleScroll = guard((settled) => {
-    if (!document.documentElement || (cachedMetaColor() && !lightMetaOnDarkPage)) return;
+    if (!document.documentElement || (cachedMetaColor() && !metaOpposesPage)) return;
     const past = window.scrollY > 4;
     const now = performance.now();
     if (!settled && past === scrolledPastTop && now - scrollSampledAt < 150) return;
@@ -2169,7 +2175,7 @@
     );
   };
   const scrollTheme = () => {
-    if (metaCache && !lightMetaOnDarkPage) return;
+    if (metaCache && !metaOpposesPage) return;
     apply(clearTimer, window, [scrollSettle]);
     scrollSettle = after(() => {
       scrollSettled = true;

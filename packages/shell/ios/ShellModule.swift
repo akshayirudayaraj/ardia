@@ -121,7 +121,7 @@ public class ShellModule: Module {
     AsyncFunction("saveStitchedCapture") { (tiles: [String], offsets: [Double], name: String, copy: Bool) -> String? in
       let images = tiles.compactMap { Data(base64Encoded: $0).flatMap { NSBitmapImageRep(data: $0)?.cgImage } }
       guard !images.isEmpty, images.count == tiles.count, offsets.count == tiles.count, let first = images.first,
-        let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        let folder = capturesFolder()
       else { return nil }
       let tileHeight = Double(first.height)
       let height = Int((offsets.max() ?? 0) * tileHeight) + first.height
@@ -185,7 +185,7 @@ public class ShellModule: Module {
         }
       }
       guard let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
-        let folder = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        let folder = capturesFolder()
       else { return nil }
       let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".")
       var file = folder.appendingPathComponent("\(safe).png")
@@ -232,4 +232,11 @@ public class ShellModule: Module {
   static var isDark: Bool {
     NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
   }
+}
+
+private func capturesFolder() -> URL? {
+  guard let pictures = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask).first else { return nil }
+  let folder = pictures.appendingPathComponent("Arc Captures", isDirectory: true)
+  do { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) } catch { return nil }
+  return folder
 }

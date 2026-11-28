@@ -19,7 +19,7 @@ const rgbOf = (value) => {
   return `rgb(${parseInt(h.slice(1, 3), 16)}, ${parseInt(h.slice(3, 5), 16)}, ${parseInt(h.slice(5, 7), 16)})`;
 };
 
-function page({ meta = null, body = CLEAR, html = CLEAR, top = CLEAR, topPosition = "static" } = {}) {
+function page({ meta = null, metaMedia = null, body = CLEAR, html = CLEAR, top = CLEAR, topPosition = "static" } = {}) {
   const reports = [];
   const frames = [];
   let timers = [];
@@ -39,7 +39,7 @@ function page({ meta = null, body = CLEAR, html = CLEAR, top = CLEAR, topPositio
   const bodyEl = element("BODY", htmlEl, body);
   const topEl = element("DIV", bodyEl, top, topPosition);
   htmlEl.appendChild = () => {};
-  const themeMeta = { getAttribute: (name) => (name === "content" ? meta : null) };
+  const themeMeta = { getAttribute: (name) => (name === "content" ? meta : name === "media" ? metaMedia : null) };
   class MutationObserver {
     constructor(callback) {
       this.callback = callback;
@@ -50,7 +50,7 @@ function page({ meta = null, body = CLEAR, html = CLEAR, top = CLEAR, topPositio
       this.targets.set(target, options);
     }
   }
-  const media = { matches: false, addEventListener() {}, removeEventListener() {} };
+  const media = { matches: !!metaMedia, addEventListener() {}, removeEventListener() {} };
   const context = {
     document: {
       documentElement: htmlEl,
@@ -127,6 +127,12 @@ test("a dark theme-color over a light page is kept, even under a light header", 
     color: "#1E2327",
     source: "meta",
   });
+});
+
+test("a dark theme-color chosen by the colour scheme follows a page that still draws light", () => {
+  const scheme = "(prefers-color-scheme: dark)";
+  assert.deepEqual(page({ meta: "#2e3440", metaMedia: scheme, body: "rgb(243, 248, 243)", top: "rgb(255, 255, 255)" }).last(), { color: "#FFFFFF", source: "header" });
+  assert.deepEqual(page({ meta: "#2e3440", metaMedia: scheme, body: "rgb(255, 255, 255)", top: "rgb(30, 35, 39)", topPosition: "sticky" }).last(), { color: "#2E3440", source: "meta" });
 });
 
 test("a light page with a dark hero at the top keeps its light theme-color", () => {

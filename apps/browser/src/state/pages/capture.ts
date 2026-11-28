@@ -41,7 +41,7 @@ export async function capturePage(windowId?: string | null, crop: Crop | null = 
   const now = useBrowser.getState();
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
   playEffect("capture");
-  showToast(id, "Capture Copied", "Saved to Downloads.", { icon: "camera.viewfinder", action: { title: "Show", run: () => void revealFile(path) } });
+  showToast(id, "Capture Copied", "Saved to Arc Captures in Pictures.", { icon: "camera.viewfinder", action: { title: "Show", run: () => void revealFile(path) } });
   return path;
 }
 

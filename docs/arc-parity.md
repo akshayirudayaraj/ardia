@@ -16,7 +16,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Archive page (`ardia://archive`) shows closed tabs and cleaned tabs. It has a search field, a filter, and a restore action.
 - The preset `extras/arc-mode/config.json` sets the Arc layout and makes ⌘D the shortcut for Move to Pinned.
 - The command bar has Focus Split View Pane 1 to 4, Reveal Current Tab in Sidebar, and Reset All Pinned Tabs.
-- Capture (⇧⌘2, File › Capture) lets you select a part of the page or the whole page. It saves the picture to Downloads and copies the picture.
+- Capture (⇧⌘2, File › Capture) lets you select a part of the page or the whole page. It saves the picture to `~/Pictures/Arc Captures` and copies the picture.
 - Boosts: `ardia://boosts` sets the text size, the font, CSS and JavaScript for a site.
 - The sidebar has a Library button, a plus menu and a space header. The settings are `sidebarFooterButtons` and `sidebarSpaceHeader`.
 - The Library page (`ardia://library`) has the Archive, Downloads, Media, Spaces, Boosts, Notes and Easels sections.
@@ -56,6 +56,11 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The arrow in the rows of the command bar is bold and the hint text is semibold, as in Arc.
 - New commands: Copy URL as Quote (⌃⇧⌘C) copies a link to the selected text, or the URL of the page if there is no selection. Blank Window (⌃⌘N in the Arc layout) opens a new window. It is the same as New Window: Ardia has no window without the sidebar of the space.
 - In the Arc look, the toolbar icons have a dim tint (36% of the text color) and the link icon in the middle is larger, as in Arc.
+- Arc look: the Actions chip and the site search chip in the command bar have the position, the width and the glow of the chip in Arc.
+- The sidebar does not show the space name at the top when the list shows the space name.
+- In the centered toolbar, the URL field has no fill until the pointer is on it.
+- When a page sets a `theme-color` for the dark scheme and draws a light page, the toolbar uses the color of the page.
+- A capture goes to `~/Pictures/Arc Captures`, not to Downloads.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -344,7 +349,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Share an Easel, collaborate | bin: "Share or Invite Collaborator", "Copied Easel URL" | Missing | Needs The Browser Company's servers. |
 | Export Easels | bin: "Export All Easels", "Your Easels are yours to keep" | Has | Copy as Markdown on an Easel, and Copy All as Markdown on the list, put the text and the captures on the clipboard. |
 | Notes (rich text notes in the sidebar) | bundle: `ARC_ArcRichTextEditor`, `ARC_TextEditor`; bin: "Creates a new Note beside your current page." | Partial: `ardia://notes` has notes with a search field. You write text with marks, and the Read view shows headings, bullets, to-do boxes, bold, italic, code and links. New Note Beside This Page opens a note in a split. You cannot format the text while you write, and a note has no pictures. | New Note and View Notes are in the bar. The plus menu has New Note. |
-| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to Downloads, the clipboard and the Media section. With `captureDrag`, a drag with ⇧⌘ held saves that part and no bar shows. |
+| Capture a part of the page (⇧⌘2) | bundle: `ARC_Capture`; bin: "Capture a part of the page, then save it or add it to an Easel." | Has | ⇧⌘2 shows a selection on the page. A drag saves that part. Whole Page saves all that shows. The picture goes to `~/Pictures/Arc Captures`, the clipboard and the Media section. With `captureDrag`, a drag with ⇧⌘ held saves that part and no bar shows. |
 | Capture the full page | bin: "Capture Full Page" | Has | Capture Full Page in the bar, or Full Page in the Capture bar. The app scrolls the page, takes each screen and joins the pictures. The maximum is 40 screens. |
 | Capture in Portrait Mode (with a background) | bin: "Capture in Portrait Mode", "Use Desktop Wallpaper" | Partial: the Portrait switch in the Capture bar puts the picture on a background in the profile color, with round corners and a shadow. | You cannot use the desktop wallpaper as the background. |
 | Shared Quotes: select text, copy a link to the quote | bin: "Enable Shared Quotes when highlighting text.", "Copy Current URL as Quote" | Has | Copy Quote Link, ⇧⌘C with a selection. |

@@ -1,6 +1,6 @@
 import type { SearchScope } from "@ardia/core";
 import { View } from "react-native";
-import { capsule, Symbol, Text, useTheme } from "../ui";
+import { capsule, Surface, Symbol, Text, useTheme } from "../ui";
 import { usePageProfileId } from "../../state/browser/hooks";
 import { SiteFavicon } from "../favicon/Favicon";
 import { ARC_BAR, BAR_TYPE, SCOPE_CHIP } from "./tokens";
@@ -8,14 +8,16 @@ import { ARC_BAR, BAR_TYPE, SCOPE_CHIP } from "./tokens";
 export function ScopeChip({ scope, large, arc = false }: { scope: SearchScope; large: boolean; arc?: boolean }) {
   const theme = useTheme();
   const profileId = usePageProfileId();
-  if (arc)
+  if (arc) {
+    const fill = scope.kind === "commands" ? (theme.powerUpColor ?? theme.accent) : ARC_BAR.scopeFill;
     return (
-      <View style={{ height: ARC_BAR.chipHeight, borderRadius: capsule(ARC_BAR.chipHeight), paddingHorizontal: ARC_BAR.chipPadX, justifyContent: "center", backgroundColor: scope.kind === "commands" ? (theme.powerUpColor ?? theme.accent) : ARC_BAR.scopeFill }}>
+      <Surface fill={fill} cornerRadius={capsule(ARC_BAR.chipHeight)} shadowColor={fill} shadowOpacity={ARC_BAR.chipGlow.opacity} shadowRadius={ARC_BAR.chipGlow.radius} shadowOffset={ARC_BAR.chipGlow.offset} style={{ height: ARC_BAR.chipHeight, paddingHorizontal: ARC_BAR.chipPadX, marginLeft: ARC_BAR.chipLeft, marginRight: ARC_BAR.chipRight, justifyContent: "center" }}>
         <Text lines={1} style={[ARC_BAR.chipType, { color: ARC_BAR.scopeInk, maxWidth: SCOPE_CHIP.maxWidth }]}>
           {scope.kind === "commands" ? "Actions" : scope.name}
         </Text>
-      </View>
+      </Surface>
     );
+  }
   return (
     <View
       style={{

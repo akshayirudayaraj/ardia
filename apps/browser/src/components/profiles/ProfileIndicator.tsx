@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Animated, Pressable, View } from "react-native";
 import { profileNameColor, useTheme } from "../ui/theme";
-import { useIsIncognito, useProfiles, useWindowId, useWindowProfile } from "../../state/browser/hooks";
+import { useIsIncognito, useProfiles, useSettings, useWindowId, useWindowProfile } from "../../state/browser/hooks";
 import { setMeasuredWidth, useMeasuredWidth } from "../../state/windows/measuredWidths";
 import { ContextMenuArea, radius, Symbol, Text, useHover } from "../ui";
 import { openProfileItemMenu } from "./profileMenu";
@@ -23,7 +23,8 @@ function useIndicator(room: number, profileShown: boolean) {
   const profile = useWindowProfile();
   const title = incognito ? "Incognito" : profile.name;
   const textWidth = useMeasuredWidth(`profile-name|${title}`);
-  const shown = profileShown && (incognito || profiles.length >= 2) && room >= ICON_WIDTH;
+  const namedInList = useSettings((s) => s.sidebarSpaceHeader);
+  const shown = profileShown && (incognito || (profiles.length >= 2 && !namedInList)) && room >= ICON_WIDTH;
   const nameRoom = room - 2 * PAD;
   const showName = !!textWidth && (textWidth <= nameRoom || nameRoom >= MIN_CUT_NAME);
   const width = !shown ? 0 : showName ? Math.min(room, textWidth + 2 * PAD) : ICON_WIDTH;

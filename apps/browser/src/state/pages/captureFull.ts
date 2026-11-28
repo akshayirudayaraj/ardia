@@ -90,6 +90,6 @@ export async function captureFullPage(windowId?: string | null): Promise<string 
   const now = useBrowser.getState();
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });
   playEffect("capture");
-  showToast(id, "Full Page Captured", "Saved to Downloads and copied.", { icon: "camera.viewfinder" });
+  showToast(id, "Full Page Captured", "Saved to Arc Captures in Pictures and copied.", { icon: "camera.viewfinder" });
   return path;
 }
