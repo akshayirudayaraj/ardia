@@ -233,6 +233,8 @@ type SiteToolbarRoles = {
   divider: string;
 };
 
+export const ARC_TOOLBAR_ICON = { onLight: "#0000005C", onDark: "#FFFFFF5C" } as const;
+
 export const siteToolbarRoles: { onLight: SiteToolbarRoles; onDark: SiteToolbarRoles } = {
   onLight: {
     text: "#000000E6",

@@ -55,6 +55,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - With `centredAddress`, the right side of the toolbar shows only Site Controls and Split View, in that order, 36 points apart. The Bookmark button and the Reader button do not show there.
 - The arrow in the rows of the command bar is bold and the hint text is semibold, as in Arc.
 - New commands: Copy URL as Quote (⌃⇧⌘C) copies a link to the selected text, or the URL of the page if there is no selection. Blank Window (⌃⌘N in the Arc layout) opens a new window. It is the same as New Window: Ardia has no window without the sidebar of the space.
+- In the Arc look, the toolbar icons have a dim tint (36% of the text color) and the link icon in the middle is larger, as in Arc.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

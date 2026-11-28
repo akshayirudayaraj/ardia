@@ -240,7 +240,7 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
             </Text>
           ) : (
             <View style={{ flexDirection: "row", alignItems: "center", gap: centred ? CENTRED_URL.gap : 0 }}>
-              {centred ? drawnSymbol({ name: "link", size: CENTRED_URL.link, weight: "medium", color: palette.secondary, style: { width: CENTRED_URL.link, height: row.field } }) : null}
+              {centred ? drawnSymbol({ name: "link", size: CENTRED_URL.link, weight: "semibold", color: palette.icon, style: { width: CENTRED_URL.link, height: row.field } }) : null}
               <Text numberOfLines={1} ellipsizeMode="head" weight={centred ? CENTRED_URL.hostWeight : "medium"} color={palette.text} ardiaCentersCapitals style={HOST_FULL}>
                 {field.host}
               </Text>

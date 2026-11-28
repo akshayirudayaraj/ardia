@@ -33,9 +33,8 @@ type Props = PageButtonProps & { centred: boolean; split: boolean; splitHint: st
 
 export function ToolbarPageButtons({ centred, split, splitHint, controlsOpen, onSplit, onControls, ...page }: Props) {
   const { palette } = page;
-  const tint = centred ? palette.secondary : undefined;
-  const splitButton = split && splitViewAvailable ? <Button variant="icon" toolbar palette={palette} color={tint} icon="rectangle.split.2x1" weight={centred ? "medium" : undefined} look="field" onPress={onSplit} tooltip={withShortcut("Open Split View", splitHint)} /> : null;
-  const controls = <Button variant="icon" toolbar palette={palette} color={controlsOpen ? undefined : tint} icon={centred ? CENTRED_URL.controlsIcon : "slider.horizontal.3"} glyph={centred ? CENTRED_URL.controlsGlyph : undefined} weight={centred ? "medium" : undefined} look="field" onPress={onControls} active={controlsOpen} tooltip="Site Controls" />;
+  const splitButton = split && splitViewAvailable ? <Button variant="icon" toolbar palette={palette} icon="rectangle.split.2x1" weight={centred ? "medium" : undefined} look="field" onPress={onSplit} tooltip={withShortcut("Open Split View", splitHint)} /> : null;
+  const controls = <Button variant="icon" toolbar palette={palette} icon={centred ? CENTRED_URL.controlsIcon : "slider.horizontal.3"} glyph={centred ? CENTRED_URL.controlsGlyph : undefined} weight={centred ? "medium" : undefined} look="field" onPress={onControls} active={controlsOpen} tooltip="Site Controls" />;
   if (centred) return <View style={CENTRED_ROW}>{controls}{splitButton}</View>;
   return (
     <>
