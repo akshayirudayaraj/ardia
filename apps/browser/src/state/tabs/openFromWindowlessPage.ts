@@ -5,6 +5,7 @@ import { useBrowser } from "../browser/store";
 import { isOpenRegularWindow } from "../windows/small";
 import { asAdoptId } from "./adoptIds";
 import { openFromPage } from "./openFromPage";
+import { incognitoOffered } from "../windows/incognito";
 
 type Disposition = OpenWindowRequest["disposition"];
 
@@ -28,6 +29,7 @@ export function openFromWindowlessPage(asked: OpenWindowRequest, profile: string
   }
   if (request.disposition === "incognito") {
     dropOffered(request);
+    if (!incognitoOffered(useBrowser.getState().settings)) return;
     return void openWindow({ kind: "private", url: request.url, profileId });
   }
   const behind = request.disposition === "background" && fromWindow ? { opensBehind: fromWindow } : {};

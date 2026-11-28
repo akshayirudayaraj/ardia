@@ -15,6 +15,7 @@ import { pluginActionsRevision, pluginBarActions } from "../plugins/commands";
 import { currentPlugins } from "../plugins/store";
 import { eligibleKind } from "../automation/automationWindows";
 import { isSmallWindow } from "../windows/small";
+import { incognitoOffered } from "../windows/incognito";
 
 type Context = { s: BrowserState; windowId: string; tab: Tab | undefined };
 
@@ -24,7 +25,7 @@ type ActionDef = {
   title?: (c: Context) => string;
   icon?: string | ((c: Context) => string);
   keywords?: string[];
-  needs?: "page" | "webPage" | "tab" | "profiles" | "pins";
+  needs?: "page" | "webPage" | "tab" | "profiles" | "pins" | "incognito";
 };
 
 const page = "page" as const;
@@ -35,7 +36,7 @@ const DEFS: ActionDef[] = [
   { command: "newTab", keywords: ["open tab"] },
   { command: "newWindow" },
   { command: "newBlankWindow", keywords: ["empty window"] },
-  { command: "newIncognitoWindow", keywords: ["private window", "incognito"] },
+  { command: "newIncognitoWindow", keywords: ["private window", "incognito"], needs: "incognito" },
   { command: "closeTab", needs: "tab" },
   { command: "closeAllTabs", keywords: ["clear unpinned tabs", "close unpinned tabs", "clear today"] },
   { command: "reopenClosedTab", keywords: ["undo close", "restore tab"] },
@@ -154,6 +155,7 @@ export function barActions(s: BrowserState, windowId: string): CommandAction[] {
     if (d.needs === "tab" && !tab) continue;
     if (d.needs === "profiles" && w?.kind === "private") continue;
     if (d.needs === "pins" && !canTidy(s, windowId)) continue;
+    if (d.needs === "incognito" && !incognitoOffered(s.settings)) continue;
     if (hidesBookmarkCommand(s.settings, d.command) || UNAVAILABLE_COMMANDS.has(d.command)) continue;
     if (small && LITTLE_ARDIA_HIDDEN.has(d.command)) continue;
     const id = actionId(d);

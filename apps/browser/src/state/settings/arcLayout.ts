@@ -21,6 +21,7 @@ export const ARC_LAYOUT = {
   selectedTabGlow: "off",
   batterySaverWhen: "never",
   captureDrag: true,
+  incognitoWindows: false,
   arcCommandBar: true,
   tidyPinnedTitles: true,
   playingNowAcrossProfiles: true,

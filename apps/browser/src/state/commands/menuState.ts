@@ -23,6 +23,7 @@ import { focusedWindowOf } from "../windows/ui";
 import { clearableRecentlyClosed, closedWindowTitle, newestClosed, recentlyClosedIn } from "../windows/recentlyClosedList";
 import { BOOKMARK_COMMANDS, bookmarksShown } from "../bookmarks/visibility";
 import { PLATFORM_FEATURES } from "../../lib/platformFeatures";
+import { incognitoOffered } from "../windows/incognito";
 
 function menuBookmarks(b: Bookmarks, folderId: string, depth = 0): MenuBookmark[] {
   return folderChildren(b, folderId).map((n: BookmarkNode) =>
@@ -110,6 +111,7 @@ export function menuState(s: BrowserState, liveOfTab = (id: string) => shownLive
   }
   const showBookmarks = bookmarksShown(s.settings);
   if (!showBookmarks) disabled.push(...BOOKMARK_COMMANDS);
+  if (!incognitoOffered(s.settings)) disabled.push("newIncognitoWindow");
   if (!s.closedTabs.length && !s.closedWindows.length && !s.closedGroups.length) disabled.push("reopenClosedTab");
   if (!s.closedWindows.length) disabled.push("reopenClosedWindow");
 

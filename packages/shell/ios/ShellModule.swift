@@ -184,9 +184,16 @@ public class ShellModule: Module {
           if let framed = context.makeImage() { bitmap = NSBitmapImageRep(cgImage: framed) }
         }
       }
-      guard let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty,
-        let folder = capturesFolder()
-      else { return nil }
+      guard let png = bitmap.representation(using: .png, properties: [:]), !png.isEmpty else { return nil }
+      if name.isEmpty {
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.declareTypes([.png, .tiff], owner: nil)
+        board.setData(png, forType: .png)
+        if let tiff = bitmap.tiffRepresentation { board.setData(tiff, forType: .tiff) }
+        return ""
+      }
+      guard let folder = capturesFolder() else { return nil }
       let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: ".")
       var file = folder.appendingPathComponent("\(safe).png")
       var n = 2

@@ -7,6 +7,7 @@ import { activeTabId, bookmarkProfileId, resolveWindowId, tabTitle, viewTabIds }
 import { originalProfile } from "../windows/small";
 import { isWebPageUrl } from "../../lib/url";
 import { isBookmarklet, runBookmarklet } from "./bookmarklets";
+import { incognitoOffered } from "../windows/incognito";
 
 type OpenMode = "current" | "background" | "foreground" | "window" | "incognito" | "split";
 
@@ -22,6 +23,7 @@ export function openUrl(url: string, windowId: string | null | undefined, mode: 
   const s = useBrowser.getState();
   const id = resolveWindowId(s, windowId);
   const w = id ? s.windows[id] : undefined;
+  if (mode === "incognito" && !incognitoOffered(s.settings)) return;
   if (mode === "incognito") return void openWindow({ kind: "private", url, profileId: originalProfile(s, w) });
   if (!id || mode === "window") {
     const created = openWindow(w?.kind === "private" ? { kind: "private", url, profileId: originalProfile(s, w) } : { url, profileId: w?.profileId });
@@ -60,6 +62,7 @@ export async function openLinks(given: { url: string }[], windowId: string | nul
   }
   const id = resolveWindowId(s, windowId);
   const source = id ? s.windows[id] : undefined;
+  if (mode === "incognito" && !incognitoOffered(s.settings)) return;
   if (mode !== "tabs" || !id) {
     const incognito = mode === "incognito" || source?.kind === "private";
     const created = openWindow({ url: links[0]!.url, kind: incognito ? "private" : "main", profileId: incognito ? undefined : source?.profileId });

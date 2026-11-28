@@ -54,8 +54,14 @@ export const profileRows = {
         captureDrag: {
           title: "Shift-Command-drag on a page makes a Capture",
           explained: true,
-          description: "Hold Shift and Command, then drag on the page. The picture goes to Downloads and the clipboard.",
+          description: "Hold Shift and Command, then drag on the page. The picture goes to the clipboard only.",
           keywords: ["screenshot", "capture", "drag", "arc capture", "quick capture"],
+        },
+        incognitoWindows: {
+          title: "Incognito windows",
+          explained: true,
+          description: "When this is off, the browser has no command, menu item or shortcut that opens an Incognito window.",
+          keywords: ["incognito", "private window", "private browsing", "disable incognito"],
         },
         instantLinks: {
           title: "Shift-Return opens the first result of a search",

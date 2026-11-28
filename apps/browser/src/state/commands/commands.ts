@@ -68,6 +68,7 @@ import { runLittleArdiaCommand } from "./littleArdiaCommands";
 import { closeSelectionByKey } from "../sidebar/multiTabMenu";
 import { noteSelectionClosedByKey } from "../telemetry/usage";
 import type { ByUser } from "../tabs/closeActivation";
+import { incognitoOffered } from "../windows/incognito";
 
 const newOrId = (arg: string) => (arg === "new" ? null : arg);
 
@@ -118,6 +119,7 @@ export function runCommand({ command, arg, windowId: given }: CommandEvent, { st
     case "newBlankWindow":
       return void openWindow({ profileId: arg ?? newWindowProfile(s, requested) });
     case "newIncognitoWindow":
+      if (!incognitoOffered(s.settings)) return;
       return void openWindow({ kind: "private", profileId: originalProfile(s, s.windows[requested ?? ""]) });
     case "newLittleArdia":
       return void openLittleArdia(undefined, arg ?? undefined);

@@ -7,6 +7,7 @@ import { browserLayoutMenuItem, runBrowserLayoutChoice } from "../sidebar/sideba
 import { consentToken } from "../telemetry/client";
 import { checkForUpdates } from "./appSettings";
 import { menuSections } from "./menuSections";
+import { incognitoOffered } from "../windows/incognito";
 
 type Listed = "newTab" | "newWindow" | "newIncognitoWindow" | "showHistory" | "downloads" | "findInPage" | "print" | "openSettings" | "keyboardShortcuts" | "reportProblem" | "releaseNotes";
 
@@ -30,7 +31,7 @@ const listed = (command: Listed): MenuItem => ({ id: command, title: COMMANDS[co
 
 export const appMenuItems = (s: BrowserState, windowId: string): MenuItem[] =>
   menuSections(
-    [listed("newTab"), listed("newWindow"), listed("newIncognitoWindow")],
+    [listed("newTab"), listed("newWindow"), ...(incognitoOffered(s.settings) ? [listed("newIncognitoWindow")] : [])],
     [listed("showHistory"), listed("downloads")],
     [listed("findInPage"), listed("print")],
     s.windows[windowId]?.kind === "small" ? [] : [browserLayoutMenuItem(s, windowId)],

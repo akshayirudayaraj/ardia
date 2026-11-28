@@ -14,6 +14,7 @@ import { noteBlockedPageBehind, noteLinkTabWait } from "../telemetry/usage";
 import { isBlockedPage } from "../site/contentBlocking";
 import { notePeekFromShiftWindow, notePopupOpenedAsTab } from "../telemetry/popupTabCounts";
 import { noteLinkTabLoad } from "../telemetry/barLoadFocus";
+import { incognitoOffered } from "../windows/incognito";
 
 export type { OpenWindowRequest } from "../../platform/tabs";
 
@@ -84,6 +85,7 @@ function openNow(request: OpenWindowRequest, page: PageRef, gated: boolean) {
     return;
   }
   if (disposition === "incognito") {
+    if (!incognitoOffered(s.settings)) return;
     const profileId = privateWindowProfile(s, w, profile);
     if (isAdoptKind(adoptId, "tab")) return void openWindow({ kind: "private", url, adoptId, profileId });
     return void openWindow({ kind: "private", url, profileId });

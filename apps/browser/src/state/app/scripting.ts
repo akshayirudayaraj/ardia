@@ -127,6 +127,7 @@ async function runScriptCommand(request: Exclude<ScriptCommand, { command: "read
   switch (request.command) {
     case "newWindow": {
       if (refusesUrl(request.url)) return JAVASCRIPT_FROM_APPLE_EVENTS_REFUSED;
+      if (request.incognito && !s.settings.incognitoWindows) throw new Error("Incognito windows are off in Settings.");
       const windowId = openWindow({ url: request.url, kind: request.incognito ? "private" : "main", profileId: request.profileId });
       return { windowId };
     }

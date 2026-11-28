@@ -99,6 +99,7 @@ function AllProfilesSection() {
         <SettingToggle anchor="profiles.arcCommandBar" />
         <SettingToggle anchor="profiles.instantLinks" />
         <SettingToggle anchor="profiles.captureDrag" />
+        <SettingToggle anchor="profiles.incognitoWindows" />
         <SettingToggle anchor="profiles.centredAddress" />
         <SettingToggle anchor="profiles.tidyPinnedTitles" />
         <Row

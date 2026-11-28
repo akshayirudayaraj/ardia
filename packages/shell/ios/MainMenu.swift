@@ -489,7 +489,7 @@ enum MainMenu {
       root.submenu = inProfile
       menu.addItem(root)
     }
-    let incognito = CommandItem("New Incognito Window", "newIncognitoWindow")
+    let incognito = CommandItem("New Incognito Window", "newIncognitoWindow").hiddenWhenDisabled()
     incognito.windowless = true
     menu.addItem(incognito)
     let small = CommandItem("New Little Ardia Window", "newLittleArdia")

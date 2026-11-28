@@ -20,7 +20,7 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
   const finish = (crop: ReturnType<typeof cropOf>) => {
     if (quickly.current) quickDragEnded(!!crop);
     else endCaptureSelect();
-    if (crop || !quickly.current) void capturePage(windowId, crop, framed.current);
+    if (crop || !quickly.current) void capturePage(windowId, crop, framed.current, quickly.current);
     setRect(null);
   };
   const pan = useMemo(

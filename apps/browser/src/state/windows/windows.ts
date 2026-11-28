@@ -1,4 +1,5 @@
 import type { StateCreator } from "zustand";
+import { incognitoOffered } from "./incognito";
 import type { BrowserState } from "../browser/store";
 import {
   findLast,
@@ -153,7 +154,7 @@ export const createWindowsSlice: StateCreator<BrowserState, [], [], WindowsSlice
   createWindow(o = {}) {
     const s = get();
     const id = newId("w");
-    const kind = o.kind ?? "main";
+    const kind = o.kind === "private" && !incognitoOffered(s.settings) ? "main" : (o.kind ?? "main");
     const small = kind === "small";
     const known = o.profileId && s.profiles[o.profileId] ? o.profileId : undefined;
     const original = kind === "private" ? (known ?? lastActiveProfile(s)) : undefined;

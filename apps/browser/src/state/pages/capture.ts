@@ -27,16 +27,21 @@ export function startCapture(windowId?: string | null) {
   if (tab?.url) beginCaptureSelect(tab.id);
 }
 
-export async function capturePage(windowId?: string | null, crop: Crop | null = null, portrait = false): Promise<string | null> {
+export async function capturePage(windowId?: string | null, crop: Crop | null = null, portrait = false, clipboardOnly = false): Promise<string | null> {
   const s = useBrowser.getState();
   const id = resolveWindowId(s, windowId);
   const tab = id ? activeTab(s, id) : undefined;
   if (!id || !tab?.url) return null;
   const picture = await webviews.get(tab.id)?.capturePicture(1).catch(() => null);
-  const path = picture ? await saveCapture(picture.data, captureName(tabTitle(tab), new Date()), true, crop, portrait ? portraitColor(profileAccentOf(s.profiles[tab.profileId])) : "").catch(() => null) : null;
-  if (!path) {
+  const path = picture ? await saveCapture(picture.data, clipboardOnly ? "" : captureName(tabTitle(tab), new Date()), true, crop, portrait ? portraitColor(profileAccentOf(s.profiles[tab.profileId])) : "").catch(() => null) : null;
+  if (path === null) {
     showToast(id, "Couldn't Capture This Page", "Try again when the page is showing.", { icon: "exclamationmark.triangle" });
     return null;
+  }
+  if (clipboardOnly) {
+    playEffect("capture");
+    showToast(id, "Capture Copied", undefined, { icon: "camera.viewfinder" });
+    return path;
   }
   const now = useBrowser.getState();
   now.updateSettings({ captures: withCapture(now.settings.captures, { path, title: tabTitle(tab), url: tab.url, at: Date.now() }) });

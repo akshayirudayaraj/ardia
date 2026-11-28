@@ -4,6 +4,8 @@ import type { MenuItem } from "../../platform/menus";
 import { withOptionAlternate, type MenuEntry } from "../app/menuSections";
 import { openLinks, openUrl, type OpenAllMode } from "./actions";
 import { splitViewAvailable } from "../splits/splits";
+import { useBrowser } from "../browser/store";
+import { incognitoOffered } from "../windows/incognito";
 
 export type Link = { url: string; title?: string | null };
 
@@ -19,7 +21,7 @@ export function openLinkItems({ split = true }: { split?: boolean } = {}): MenuI
       symbol: "macwindow",
       children: [
         { id: "window", title: "New Window", symbol: OPEN_SYMBOLS.window },
-        { id: "incognito", title: "Incognito Window", symbol: OPEN_SYMBOLS.incognito },
+        ...(incognitoOffered(useBrowser.getState().settings) ? [{ id: "incognito", title: "Incognito Window", symbol: OPEN_SYMBOLS.incognito }] : []),
       ],
     },
   ];
@@ -32,7 +34,7 @@ export function openAllItems(links: number, label: "All" | number = "All", { els
     ...(elsewhere
       ? [
           { id: "openAllWindow", title: `Open ${what} in New Window`, symbol: OPEN_SYMBOLS.window, enabled: links > 0 },
-          { id: "openAllIncognito", title: `Open ${what} in Incognito Window`, symbol: OPEN_SYMBOLS.incognito, enabled: links > 0 },
+          ...(incognitoOffered(useBrowser.getState().settings) ? [{ id: "openAllIncognito", title: `Open ${what} in Incognito Window`, symbol: OPEN_SYMBOLS.incognito, enabled: links > 0 }] : []),
         ]
       : []),
   ];
