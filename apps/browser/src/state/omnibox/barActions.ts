@@ -34,6 +34,7 @@ const layoutSwitchesTo = ({ s, windowId }: Context) => (tabLayoutOf(s, windowId)
 const DEFS: ActionDef[] = [
   { command: "newTab", keywords: ["open tab"] },
   { command: "newWindow" },
+  { command: "newBlankWindow", keywords: ["empty window"] },
   { command: "newIncognitoWindow", keywords: ["private window", "incognito"] },
   { command: "closeTab", needs: "tab" },
   { command: "closeAllTabs", keywords: ["clear unpinned tabs", "close unpinned tabs", "clear today"] },
@@ -71,6 +72,7 @@ const DEFS: ActionDef[] = [
   },
   { command: "copyUrl", keywords: ["copy link"], needs: page },
   { command: "copyUrlAsMarkdown", keywords: ["markdown link"], needs: page },
+  { command: "copyUrlAsQuote", keywords: ["quote link", "link to text"], needs: page },
   { command: "findInPage", needs: page },
   {
     command: "bookmarkPage",

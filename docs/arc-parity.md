@@ -50,6 +50,11 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - We measured the command bar of Arc in window captures and set the same sizes: width 766, border 1, field 64, rows 46, title 14, hint 13, the info button and the arrow box. The position of each edge is the same to 1 point.
 - `sidebarTextSize` has the value `arc`: titles 14 medium, rows 36 with a gap of 5, icons 16, and a selected row with a light fill and no rim. The Arc layout uses it and sets `selectedTabGlow` to `off`.
 - The Arc layout now puts the address in the toolbar (`addressBar: toolbar`). With `centredAddress`, the toolbar shows a link icon and the name of the site in its middle. In the Arc look the toolbar is 32 points high, Back and Forward are arrows, the field buttons always show, the frame around the page is 10 points and the sidebar is 211 points wide. Top Apps tiles are 47 points high and always have a fill.
+- In the Arc look, a pinned row shows the host of the page below its title when Tidy Pinned Titles removed the site name from the title. The host text is 12 points, medium. We saw this in Arc only for Google Docs pages. We do not know the full rule of Arc.
+- In the Arc look, the line below the pinned rows is solid and its band is 30 points high. The gap between the Top Apps tiles is 8 points. The tiles start 44 points below the top of the sidebar.
+- With `centredAddress`, the right side of the toolbar shows only Site Controls and Split View, in that order, 36 points apart. The Bookmark button and the Reader button do not show there.
+- The arrow in the rows of the command bar is bold and the hint text is semibold, as in Arc.
+- New commands: Copy URL as Quote (⌃⇧⌘C) copies a link to the selected text, or the URL of the page if there is no selection. Blank Window (⌃⌘N in the Arc layout) opens a new window. It is the same as New Window: Ardia has no window without the sidebar of the space.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -484,6 +489,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Close Split View Pane / Separate from Split View | bin: "Remove Tab from Split View" | Remove from Split View, Exit Split View | Has |
 | Copy URL | bin: "Copied Current URL" | Copy URL | Has |
 | Copy URL as Markdown | bin: "Copy URL as Markdown" | Copy URL as Markdown | Has |
+| Copy URL as Quote | menu of Arc | Copy URL as Quote | Has |
 | Copy Current URL as Quote | bin: same string | Copy Current URL as Quote | Has: it copies a link to the text that you selected. |
 | Share | bin: "Share the URL of the current page." | Share | Has |
 | Refresh / Force Refresh | bin: "Refreshes the page and clears any local caching." | Reload Page / Force Reload Page | Has |
@@ -526,6 +532,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | New Tab (command bar) | ⌘T | ⌘T | Has |
 | Open the command bar on the URL | ⌘L | ⌘L | Has |
 | New Window | ⌘N | ⌘N | Has |
+| Blank Window | ⌃⌘N | ⌃⌘N in the Arc layout | Partial: it opens a usual window. |
 | New Incognito Window | ⇧⌘N | ⇧⌘N | Has |
 | New Little Arc Window | ⌥⌘N | ⌥⌘N | Has |
 | Open Little Arc page in a space | ⌘O | ⌘O | Has |
@@ -538,6 +545,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Pin / Unpin Tab | ⌘D | ⌘D in the Arc layout | Has |
 | Copy URL | ⇧⌘C | ⇧⌘C | Has |
 | Copy URL as Markdown | ⌥⇧⌘C | ⌥⇧⌘C | Has |
+| Copy URL as Quote | ⌃⇧⌘C | ⌃⇧⌘C | Has |
 | Clear unpinned tabs (archive) | ⇧⌘K | ⇧⌘K | Has |
 | View Archive | not recovered | none | Missing |
 | Tab switcher (recent tabs) | ⌃Tab / ⌃⇧Tab | Next / Previous Tab | Has behind a setting: Switching tabs |

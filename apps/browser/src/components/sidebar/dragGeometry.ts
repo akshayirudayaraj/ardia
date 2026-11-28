@@ -2,7 +2,7 @@ import type { ScrollView, View } from "react-native";
 import { layout } from "../ui/theme";
 import { currentSettings } from "../../state/browser/current";
 import { createDragMarks, dragMarksOf, markDrag, type SplitHalfMark } from "../../state/sidebar/dragMarks";
-import { overPins, pinGrid, pinSlot, TILE_GAP } from "./pinZone";
+import { overPins, pinGrid, pinSlot, tileGap } from "./pinZone";
 import { SCROLL_EDGE } from "./ScrollEdge";
 import { apart, SPLIT_HOLD_MS, pinSlotPitch, type Drop, type Frame, type Ghost, type Item, type Pointed, tailKey } from "./dragModel";
 import { NO_DROP } from "../../state/drag/drops";
@@ -121,7 +121,7 @@ export class DragGeometry {
     const list = this.at(this.drag.regionFrames.get("list") ?? null);
     const pinnedArea = this.at(this.drag.regionFrames.get("pinnedGroups") ?? null);
     const rows = live.filter((i) => i.kind !== "tail" && (i.section === "pinnedRows" || i.section === "pinnedGroups")).map((i) => this.at(i.frame)!.y);
-    const top = Math.min(list?.y ?? tiles.y + tiles.h + TILE_GAP, pinnedArea?.y ?? Infinity, ...rows);
+    const top = Math.min(list?.y ?? tiles.y + tiles.h + tileGap(), pinnedArea?.y ?? Infinity, ...rows);
     return this.tilesFixed ? Math.max(top, tiles.y + tiles.h + this.drag.gridGrowth + SCROLL_EDGE.gap + SCROLL_EDGE.line) : top;
   }
 
@@ -188,10 +188,10 @@ export class DragGeometry {
     const cell = index >= 0 ? cells[index] : undefined;
     if (!cell) return { cell: null, index: gap, gap, part: "gap" };
     const { columns, width } = pinGrid(total, tiles.w, balanced);
-    const mid = tiles.x + (slot % columns) * (width + TILE_GAP) + width / 2;
+    const mid = tiles.x + (slot % columns) * (width + tileGap()) + width / 2;
     const top = tiles.y + Math.floor(slot / columns) * pinSlotPitch();
     const reach = this.drag.hold.ready === cell.key ? 0.45 : 0.3;
-    const centre = folders && Math.abs(x - mid) < width * reach && Math.abs(y - (top + layout.pinnedHeight / 2)) <= (layout.pinnedHeight + TILE_GAP) / 2;
+    const centre = folders && Math.abs(x - mid) < width * reach && Math.abs(y - (top + layout.pinnedHeight / 2)) <= (layout.pinnedHeight + tileGap()) / 2;
     return { cell, index, gap, part: centre ? "centre" : x < mid ? "before" : "after" };
   }
 }

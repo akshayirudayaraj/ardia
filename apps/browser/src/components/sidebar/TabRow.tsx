@@ -3,7 +3,7 @@ import { Animated, Pressable, TextInput, View, type GestureResponderEvent, type 
 import { toggleMute } from "../../state/browser/actions";
 import { hex, layout, useTheme } from "../ui/theme";
 import { useIsActiveTab, usePageProfileId, useSettings, useTab, useWindow, useWindowId } from "../../state/browser/hooks";
-import { tidyTitle } from "../../state/sidebar/tidyTitle";
+import { tidiedSite, tidyTitle } from "../../state/sidebar/tidyTitle";
 import { returnToPinnedUrl } from "../../state/pins/actions";
 import { useSplitRowPanes, useTabBadged } from "../../state/sidebar/hooks";
 import { muteTitle } from "../../state/tabs/mute";
@@ -36,6 +36,7 @@ import { ROW_GLYPH, SIDEBAR_TYPE, SLEEPING_TITLE_OPACITY, TAB_ROW, useSidebarTok
 import { useSidebarRowLook } from "./rowLook";
 import { rowSurfaceFrame, rowTitleFrame, SidebarRowLabel, SidebarRowSurface, useRowSurfaceLayer } from "./SidebarRow";
 import { AwayTitleLabel } from "./AwayTitle";
+import { SiteTitleLabel } from "./SiteTitle";
 import { withShortcut } from "../../state/commands/commandShortcuts";
 import { TabPressArea, tabPressView } from "./TabPressArea";
 import type { TabPress } from "../../state/sidebar/heldTabPress";
@@ -152,6 +153,7 @@ export const TabRow = memo(function TabRow({
   const shownTitle = tidyPinned && tab.pin ? tidyTitle(tabTitle(tab), tab.url) : tabTitle(tab);
   const title = resetting ? "Back to Pinned URL" : tab.customTitle ? tabTitle(tab) : titleWithoutUnread(shownTitle, unread);
   const away = resettable && !resetting ? rowAwayTitle(tab) : null;
+  const site = TAB_ROW.rimless && tidyPinned && isPinnedRow(tab) && !tab.customTitle && !resetting && !quiet ? tidiedSite(tabTitle(tab), tab.url) : null;
   const hoverFill = quiet ? tokens.quietHover : theme.tabHover;
   const titleColor = quiet ? hex(withAlpha(theme.textTab, active ? tokens.quietActiveText : tokens.quietText)) : active ? theme.rowSelectedText : theme.textTab;
 
@@ -184,6 +186,8 @@ export const TabRow = memo(function TabRow({
               />
             ) : away ? (
               <AwayTitleLabel away={away} color={titleColor} fontSize={quiet ? SIDEBAR_TYPE.compact : SIDEBAR_TYPE.title} height={TAB_ROW.titleHeight} struck={struck} style={AWAY_FRAME} />
+            ) : site ? (
+              <SiteTitleLabel title={title} site={site} color={titleColor} struck={struck} />
             ) : (
               <SidebarRowLabel text={title} color={titleColor} compact={quiet} struck={struck && !resetting} />
             )}

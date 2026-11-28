@@ -26,6 +26,6 @@
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,
     "sidebarTextSize": "arc",
-    "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s" }
+    "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s", "newBlankWindow": "ctrl+cmd+n" }
   }
 }

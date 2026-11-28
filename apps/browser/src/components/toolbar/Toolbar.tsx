@@ -9,18 +9,14 @@ import { ToolbarRowContext } from "../ui/toolbarRowContext";
 import { activate } from "../../state/tabs/actions";
 import { toggleSidebar } from "../../state/windows/actions";
 import { openBarFromAddress } from "../../state/omnibox/barState";
-import { useIsBookmarked, useSettings, useTab, useTabLive, useTabsPlace, useTabsShown } from "../../state/browser/hooks";
+import { useSettings, useTab, useTabLive, useTabsPlace, useTabsShown } from "../../state/browser/hooks";
 import type { Tab } from "../../state/browser/types";
 import { Button, ContextMenuArea, Divider, FadeLabel, ink, monoFace, sidebarFont, sidebarPoints, drawnSymbol, space, Text, useHover, WindowDragRegion } from "../ui";
 import { type ToolbarGeometry } from "../window/geometry";
 import { usePage, usePages, type PageState } from "../../state/tabs/pageState";
 import { togglePopover } from "../../state/tabs/popoverDismiss";
 import { useHistoryAvailability } from "../../state/tabs/navigation";
-import { toggleBookmarkOfTab } from "../../state/bookmarks/actions";
-import { useBookmarksShown } from "../../state/bookmarks/hooks";
-import { copyPageUrl } from "../../state/site/selection";
 import { openSplitPane, pressClosePane, showSplitMenu } from "../../state/splits/actions";
-import { splitViewAvailable } from "../../state/splits/splits";
 import { useEasedColor, type ToolbarPalette } from "../ui/toolbarColors";
 import { useSitePalette } from "./useSitePalette";
 import { setToolbarExtensionsWidth } from "../../state/windows/layout";
@@ -41,6 +37,7 @@ import { fieldButtonsShown, sidebarFieldButtons } from "./fieldButtons";
 import { useFieldExtensionsHeld } from "../../state/extensions/store";
 import { noteSiteControls } from "../../state/telemetry/usage";
 import { HistoryButton, ReloadButton } from "./NavButtons";
+import { PageButton, ToolbarPageButtons } from "./PageFieldButtons";
 import { CENTRED_URL, centredPad, FIELD_LOAD, TOOLBAR_MOTION } from "./tokens";
 import { useToolbarRow } from "./useToolbarRow";
 import { useCentredUrl } from "./useCentredUrl";
@@ -257,21 +254,9 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
         </Pressable>
       </ContextMenuArea>
       <View onLayout={onButtons}>
-      <FieldButtons tab={tab} palette={palette} onFocus={onFocus} popover={popover} toggleSiteControls={toggleSiteControls} quiet={!buttonsShown}>
+      <FieldButtons tab={tab} palette={palette} onFocus={onFocus} popover={popover} toggleSiteControls={toggleSiteControls} quiet={!buttonsShown || centred}>
         {buttonsShown && (
-          <>
-            <PageButton tab={tab} palette={palette} windowId={windowId} />
-            {!inSplit && splitViewAvailable && (
-              <Button variant="icon" toolbar
-                palette={palette}
-                icon="rectangle.split.2x1"
-                look="field"
-                onPress={openSplit}
-                tooltip={withShortcut("Open Split View", splitHint)}
-              />
-            )}
-            <Button variant="icon" toolbar palette={palette} icon="slider.horizontal.3" look="field" onPress={toggleSiteControls} active={popover === "siteControls"} tooltip="Site Controls" />
-          </>
+          <ToolbarPageButtons tab={tab} palette={palette} windowId={windowId} centred={centred} split={!inSplit} splitHint={splitHint} controlsOpen={popover === "siteControls"} onSplit={openSplit} onControls={toggleSiteControls} />
         )}
         {field.pageBar ? <PageBarFieldButtons windowId={windowId} tabId={tab.id} match={field.pageBar} palette={palette} onFocus={onFocus} /> : field.developerMode && <DeveloperToolsButtons tabId={tab.id} palette={palette} look="field" onFocus={onFocus} />}
       </FieldButtons>
@@ -326,24 +311,6 @@ export const SidebarUrlField = memo(function SidebarUrlField({ tab, palette, win
 
 const HOST_FULL = { flexShrink: 0, maxWidth: "100%" } as const;
 const SHRINK = { flexShrink: 1 } as const;
-type PageButtonProps = { tab: ToolbarTab; palette: ToolbarPalette; windowId: string };
-function PageButton(props: PageButtonProps) {
-  return useBookmarksShown() ? <BookmarkButton {...props} /> : <CopyUrlButton {...props} />;
-}
-
-function CopyUrlButton({ tab, palette }: PageButtonProps) {
-  const copyHint = useShortcutHint("copyUrl");
-  return <Button variant="icon" toolbar palette={palette} icon="link" look="field" onPress={() => void copyPageUrl(tab.id)} tooltip={withShortcut("Copy URL", copyHint)} />;
-}
-
-function BookmarkButton({ tab, palette, windowId }: PageButtonProps) {
-  const bookmarkHint = useShortcutHint("bookmarkPage");
-  const bookmarked = useIsBookmarked(tab.url);
-  return (
-    <Button variant="icon" toolbar palette={palette} icon={bookmarked ? "bookmark.fill" : "bookmark"} look="field" onPress={() => toggleBookmarkOfTab(windowId, tab.id)} tooltip={bookmarked ? "Remove Bookmark" : withShortcut("Bookmark This Page", bookmarkHint)} />
-  );
-}
-
 function FieldButtons({
   tab,
   palette,

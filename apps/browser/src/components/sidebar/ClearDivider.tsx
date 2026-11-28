@@ -3,6 +3,7 @@ import { Animated, Pressable, View } from "react-native";
 import { useTheme } from "../ui/theme";
 import { ContextMenuArea, Divider, drawnSymbol, sidebarLineHeight, space, Text, tintedImage, useHover } from "../ui";
 import { TAB_ROW } from "./tokens";
+import { ARC_DIVIDER } from "./arcTokens";
 import { HoverSlot } from "../ui/HoverSlot";
 import { closeAllTabs } from "../../state/sidebar/clearTabs";
 import { tidy as tidyTabs } from "../../state/sidebar/tidyUi";
@@ -14,7 +15,7 @@ const BROOM = require("../../../assets/tidy-broom.png");
 
 const LABEL_CLEARANCE = space.xs;
 function bandHeight() {
-  return sidebarLineHeight.tiny + 2 * LABEL_CLEARANCE;
+  return TAB_ROW.rimless ? ARC_DIVIDER.band : sidebarLineHeight.tiny + 2 * LABEL_CLEARANCE;
 }
 const PADDING = TAB_ROW.contentLeft;
 const DASH_BOX_HEIGHT = 8;
@@ -47,7 +48,7 @@ export const ClearDivider = memo(function ClearDivider({ windowId, profileId, li
         {pinned ? <HoverSlot hovered={foldShown} width="content" reserve="hover" align="start" hover={<FoldButton pinned={pinned} onPress={() => togglePinnedFold(profileId)} />} /> : null}
         <View style={{ flex: 1, height: 1, overflow: "hidden" }}>
           {lineWidth ? (
-            <View style={{ position: "absolute", left: 0, bottom: 0, width: lineWidth, height: DASH_BOX_HEIGHT, borderBottomWidth: 1, borderStyle: "dashed", borderColor: theme.pinnedDivider }} />
+            <View style={{ position: "absolute", left: 0, bottom: 0, width: lineWidth, height: DASH_BOX_HEIGHT, borderBottomWidth: 1, borderStyle: TAB_ROW.rimless ? "solid" : "dashed", borderColor: theme.pinnedDivider }} />
           ) : null}
         </View>
         {actions ? (

@@ -250,12 +250,17 @@ const SIDEBAR_INSET = CARD_INSET;
 
 const TOOLBAR_CENTERS = [21, 56, 92, 127] as const;
 const ARC_TOOLBAR = { centers: [21, 58, 95, 132], breadcrumbX: 160 } as const;
+const SIDEBAR_TOP = { plain: { header: 46, pinned: 54 }, arc: { header: 36, pinned: 44 } } as const;
 
 export const layout = {
   sidebarWidth: DEFAULT_SIDEBAR_WIDTH,
-  sidebarHeader: 46,
+  get sidebarHeader() {
+    return SIDEBAR_TOP[activeLook().arcRows ? "arc" : "plain"].header;
+  },
   sidebarInset: SIDEBAR_INSET,
-  pinnedTop: 54,
+  get pinnedTop() {
+    return SIDEBAR_TOP[activeLook().arcRows ? "arc" : "plain"].pinned;
+  },
   get pinnedHeight() {
     return SIDEBAR_ROW.pinnedHeight;
   },

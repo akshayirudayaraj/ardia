@@ -70,7 +70,7 @@ export const DEVELOPER_BAR = {
   extensionsGlyph: 14,
 } as const;
 
-export const CENTRED_URL = { link: 13, gap: 8, shift: 11, hostWeight: "semibold" } as const;
+export const CENTRED_URL = { link: 13, gap: 8, shift: 11, hostWeight: "semibold", buttonGap: 14, buttonShift: 2, controlsIcon: "slider.horizontal.2.square", controlsGlyph: 16 } as const;
 
 export const centredPad = (style: { left?: unknown; right?: unknown }, buttons: number) =>
   Math.max(0, (Number(style.left) || 0) - (Number(style.right) || 0) - buttons + 2 * CENTRED_URL.shift);

@@ -7,6 +7,8 @@ import { SwitcherMark } from "../profiles/ProfileIcons";
 import { ContextMenuArea, radius, space, Text, useHover } from "../ui";
 import { layout, useTheme } from "../ui/theme";
 import { sidebarLineHeight } from "../ui/tokens";
+import { arcRows } from "../ui/look";
+import { ARC_SPACE_HEADER } from "./arcTokens";
 
 const ICON_SCALE = 0.8;
 
@@ -17,7 +19,7 @@ export function SpaceHeader({ windowId, profileId }: { windowId: string; profile
   const row = useRef<View>(null);
   if (!profile) return null;
   return (
-    <View {...hoverProps} ref={row} style={{ paddingHorizontal: layout.sidebarInset, paddingTop: space.m, paddingBottom: space.xs }} tooltip="Switch between spaces">
+    <View {...hoverProps} ref={row} style={{ paddingHorizontal: layout.sidebarInset, paddingTop: space.m + (arcRows() ? ARC_SPACE_HEADER.above : 0), paddingBottom: space.xs + (arcRows() ? ARC_SPACE_HEADER.below : 0) }} tooltip="Switch between spaces">
       <ContextMenuArea onContextMenu={() => void openProfileItemMenu(profileId, "sidebar", windowId, row.current)}>
         <Pressable onPress={() => void openProfileMenu(windowId)}>
           <View style={{ borderRadius: radius.chrome, paddingHorizontal: space.m, paddingVertical: space.xs, flexDirection: "row", alignItems: "center", gap: space.xs, backgroundColor: hovered ? theme.tabHover : undefined }}>

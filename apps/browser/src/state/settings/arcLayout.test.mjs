@@ -16,7 +16,7 @@ test("the Arc layout is the same as the preset file in extras/arc-mode", () => {
   const preset = JSON.parse(readFileSync(new URL("../../../../../extras/arc-mode/config.json", import.meta.url), "utf8")).settings;
   const { shortcuts, ...rest } = preset;
   assert.deepEqual(rest, ARC_LAYOUT);
-  assert.deepEqual(shortcuts, { togglePinnedRow: "cmd+d", toggleAddressBar: "cmd+shift+d", newEasel: "ctrl+shift+e", openLibrary: "cmd+shift+l", savePage: "cmd+shift+s" });
+  assert.deepEqual(shortcuts, { togglePinnedRow: "cmd+d", toggleAddressBar: "cmd+shift+d", newEasel: "ctrl+shift+e", openLibrary: "cmd+shift+l", savePage: "cmd+shift+s", newBlankWindow: "ctrl+cmd+n" });
 });
 
 test("the patch keeps the shortcuts the user set and adds ⌘D for Move to Pinned; the layout check reads the settings", () => {

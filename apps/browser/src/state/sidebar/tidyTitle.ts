@@ -19,3 +19,12 @@ export function tidyTitle(title: string, url: string): string {
   const kept = parts.filter((part) => !named(part));
   return kept[0] ?? parts[0]!;
 }
+
+export function tidiedSite(title: string, url: string): string | null {
+  if (tidyTitle(title, url) === title) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}

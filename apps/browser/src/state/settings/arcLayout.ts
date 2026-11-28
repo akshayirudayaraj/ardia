@@ -35,6 +35,7 @@ export const ARC_SHORTCUTS: Settings["shortcuts"] = {
   newEasel: ["e", "control", "shift"],
   openLibrary: ["l", "command", "shift"],
   savePage: ["s", "command", "shift"],
+  newBlankWindow: ["n", "control", "command"],
 };
 
 export function arcLayoutPatch(settings: Pick<Settings, "shortcuts">): Partial<Settings> {

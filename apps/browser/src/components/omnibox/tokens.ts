@@ -115,7 +115,7 @@ export const ARC_BAR = {
   rowPadEnd: 14,
   rowType: { fontSize: 14, fontWeight: "500" },
   rowInk: { dark: "#D1D1D1", light: "#2E2E2E" },
-  hintType: { fontSize: 13, fontWeight: "500" },
+  hintType: { fontSize: 13, fontWeight: "600" },
   selectedDim: 0.62,
   hintInk: { dark: "#646464", light: "#9B9B9B" },
   hintGap: 8,

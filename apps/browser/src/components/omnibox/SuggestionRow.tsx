@@ -212,7 +212,7 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
           {hint ? <NativeText style={{ ...ARC_BAR.hintType, color: faint, marginRight: ARC_BAR.hintGap - ARC_BAR.rowGap, marginTop: ARC_BAR.hintDrop }}>{hint}</NativeText> : null}
           {hint ? (
             <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: boxFill }}>
-              <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="medium" color={boxInk} style={ARROW_BOX} />
+              <Symbol name="arrow.right" size={ARC_BAR.arrowGlyph} weight="bold" color={boxInk} style={ARROW_BOX} />
             </View>
           ) : null}
         </View>

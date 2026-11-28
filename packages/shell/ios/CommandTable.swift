@@ -4,6 +4,7 @@ enum CommandTable {
   enum Command: String {
     case newTab
     case newWindow
+    case newBlankWindow
     case newIncognitoWindow
     case newLittleArdia
     case toggleOpenLinksInLittleArdia
@@ -17,6 +18,7 @@ enum CommandTable {
     case print
     case copyUrl
     case copyUrlAsMarkdown
+    case copyUrlAsQuote
     case findInPage
     case findNext
     case findPrevious
@@ -135,6 +137,7 @@ enum CommandTable {
   static let titles: [String: String] = [
     "newTab": "New Tab",
     "newWindow": "New Window",
+    "newBlankWindow": "Blank Window",
     "newIncognitoWindow": "New Incognito Window",
     "newLittleArdia": "New Little Ardia Window",
     "toggleOpenLinksInLittleArdia": "Open Links from Other Apps in Main Window",
@@ -147,6 +150,7 @@ enum CommandTable {
     "print": "Print…",
     "copyUrl": "Copy URL",
     "copyUrlAsMarkdown": "Copy URL as Markdown",
+    "copyUrlAsQuote": "Copy URL as Quote",
     "findInPage": "Find…",
     "findNext": "Find Next",
     "findPrevious": "Find Previous",
@@ -283,6 +287,7 @@ enum CommandTable {
     "print": [("p", [.command])],
     "copyUrl": [("c", [.shift, .command])],
     "copyUrlAsMarkdown": [("c", [.option, .shift, .command])],
+    "copyUrlAsQuote": [("c", [.control, .shift, .command])],
     "findInPage": [("f", [.command])],
     "findNext": [("g", [.command])],
     "findPrevious": [("g", [.shift, .command])],

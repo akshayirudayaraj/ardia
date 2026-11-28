@@ -15,7 +15,7 @@ import { pinSlotPitch, cellKey, tailKey } from "./dragModel";
 import { useDragController, useDragging, useDragItem, useDropPins, useFolderTarget, usePinnedCount, usePinSlots } from "./DragProvider";
 import { FolderTile } from "./FolderTile";
 import { useRowHover } from "./hoverController";
-import { pinGrid, pinGridHeight, TILE_GAP } from "./pinZone";
+import { pinGrid, pinGridHeight, tileGap } from "./pinZone";
 import { registerRow } from "../../state/sidebar/sidebarUi";
 import { FolderDropRing, TileFace, useSlotPosition } from "./TileFace";
 import { folderIdOfCell } from "../../state/pins/tileFolders";
@@ -43,7 +43,7 @@ export const PinnedGrid = memo(function PinnedGrid({ tabs, innerWidth, flush = f
     >
       <GlassGroup style={{ height: pinGridHeight(count, innerWidth, layout.pinnedHeight, balanced) }}>
         {tabs.map((cell, i) => {
-          const x = (slots[i]! % columns) * (width + TILE_GAP);
+          const x = (slots[i]! % columns) * (width + tileGap());
           const y = Math.floor(slots[i]! / columns) * pinSlotPitch();
           const folderId = folderIdOfCell(cell);
           return folderId ? (

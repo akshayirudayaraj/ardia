@@ -91,10 +91,10 @@ async function linkToSelection(tabId: string): Promise<CleanedUrl | null> {
   return fragment ? cleanUrl(withTextFragment(url, fragment)) : null;
 }
 
-export async function copyLinkToSelection(tabId: string) {
+export async function copyLinkToSelection(tabId: string, orPage = false) {
   const link = await linkToSelection(tabId);
   const windowId = store().tabs[tabId]?.windowId;
-  if (!link || !windowId) return;
+  if (!link || !windowId) return orPage ? copyPageUrl(tabId) : undefined;
   copyAddress(link);
   showToast(windowId, "Copied Quote Link", "Links directly to the selected text.", { icon: "quote.bubble.fill" });
 }
