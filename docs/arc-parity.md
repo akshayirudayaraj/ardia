@@ -63,6 +63,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - A capture goes to `~/Pictures/Arc Captures`, not to Downloads.
 - A capture from a drag with ⇧⌘ held goes to the clipboard only. The browser does not save a file and does not add the capture to the Media section.
 - The setting `incognitoWindows` removes Incognito windows when it is off. The Arc layout sets it to off. The command, the menu items, the shortcut and AppleScript then open no Incognito window.
+- The Arc layout gives ⌃Tab and ⌃⇧Tab to the tab switcher. The setting `shortTabSwitcher` shows the five tabs that you used last. The Arc layout sets it to on.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -224,7 +225,7 @@ Ardia has no object with the name "space". An Ardia profile is an Arc space. Pro
 | Archive Other Tabs, Archive Tabs Above, Archive Tabs Below | bin: "Archive Tabs Below", "Archive Other Tabs" | Has | Close Other Tabs, Above, Below. They go to Recently Closed. |
 | Auto-archive tabs after 12 hours, 24 hours, 7 days or 30 days | bin: "Archive tabs after", "Auto archived %d tabs" | Has behind a setting: `cleanUpInactiveTabsAfterMinutes` | Arc default: 12 hours. Ardia default: off. |
 | Tabs that play media are not archived | from memory | Has | parity §2. |
-| Tab switcher on ⌃Tab (recent tabs, with pictures) | bin: "Opens the tab switcher, where you can cycle through recent tabs " | Has behind a setting: Settings › Appearance › Switching tabs | Default is Next Tab. |
+| Tab switcher on ⌃Tab (recent tabs, with pictures) | bin: "Opens the tab switcher, where you can cycle through recent tabs " | Has | The Arc layout gives ⌃Tab to the switcher. The setting `shortTabSwitcher` shows the five tabs that you used last. Without the Arc layout, the default is Next Tab. |
 | Next and previous tab (⌥⌘↓ / ⌥⌘↑) | bin: "Jumps to the next tab in your Sidebar." | Has | |
 | Go to sidebar item 1–9 (⌘1–⌘9) | bin: "Go to Sidebar Item 9" | Has | |
 | Setting: include Favorites in ⌘1–⌘9 | bin: "Include Favorites in ordering." | Has | The setting `numberKeysSkipTopApps` leaves the Top Apps out. Settings › Profiles has the switch. |
@@ -556,7 +557,7 @@ The Arc binary has the description of each shortcut but not the default key. The
 | Copy URL as Quote | ⌃⇧⌘C | ⌃⇧⌘C | Has |
 | Clear unpinned tabs (archive) | ⇧⌘K | ⇧⌘K | Has |
 | View Archive | not recovered | none | Missing |
-| Tab switcher (recent tabs) | ⌃Tab / ⌃⇧Tab | Next / Previous Tab | Has behind a setting: Switching tabs |
+| Tab switcher (recent tabs) | ⌃Tab / ⌃⇧Tab | Next / Previous Tab | Has: the Arc layout binds the switcher |
 | Next / Previous Tab | ⌥⌘↓ / ⌥⌘↑ | ⌥⌘↓ / ⌥⌘↑ (also ⇧⌘] / ⇧⌘[) | Has |
 | Next / Previous Space | ⌥⌘→ / ⌥⌘← | ⌥⌘→ / ⌥⌘← | Has |
 | Go to Space 1–9 | ⌃1–⌃9 | ⌃1–⌃9 | Has |

@@ -63,6 +63,12 @@ export const profileRows = {
           description: "When this is off, the browser has no command, menu item or shortcut that opens an Incognito window.",
           keywords: ["incognito", "private window", "private browsing", "disable incognito"],
         },
+        shortTabSwitcher: {
+          title: "Five pictures at most in the switcher",
+          explained: true,
+          description: "The picture row for the tabs that you used last stops at five tabs, as Arc does.",
+          keywords: ["five tabs", "short row"],
+        },
         instantLinks: {
           title: "Shift-Return opens the first result of a search",
           explained: true,

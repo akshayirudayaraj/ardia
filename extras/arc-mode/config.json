@@ -21,12 +21,13 @@
     "batterySaverWhen": "never",
     "captureDrag": true,
     "incognitoWindows": false,
+    "shortTabSwitcher": true,
     "arcCommandBar": true,
     "tidyPinnedTitles": true,
     "playingNowAcrossProfiles": true,
     "sidebarFooterButtons": true,
     "sidebarSpaceHeader": true,
     "sidebarTextSize": "arc",
-    "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s", "newBlankWindow": "ctrl+cmd+n" }
+    "shortcuts": { "togglePinnedRow": "cmd+d", "toggleAddressBar": "cmd+shift+d", "newEasel": "ctrl+shift+e", "openLibrary": "cmd+shift+l", "savePage": "cmd+shift+s", "newBlankWindow": "ctrl+cmd+n", "tabSwitcher:forward": "ctrl+tab", "tabSwitcher:backward": "ctrl+shift+tab" }
   }
 }

@@ -22,6 +22,7 @@ export const ARC_LAYOUT = {
   batterySaverWhen: "never",
   captureDrag: true,
   incognitoWindows: false,
+  shortTabSwitcher: true,
   arcCommandBar: true,
   tidyPinnedTitles: true,
   playingNowAcrossProfiles: true,
@@ -37,6 +38,8 @@ export const ARC_SHORTCUTS: Settings["shortcuts"] = {
   openLibrary: ["l", "command", "shift"],
   savePage: ["s", "command", "shift"],
   newBlankWindow: ["n", "control", "command"],
+  "tabSwitcher:forward": ["\t", "control"],
+  "tabSwitcher:backward": ["\t", "control", "shift"],
 };
 
 export function arcLayoutPatch(settings: Pick<Settings, "shortcuts">): Partial<Settings> {

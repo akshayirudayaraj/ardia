@@ -11,7 +11,7 @@ export const CONFIG_SETTING_KEYS: readonly SettingKey[] = [
   "glassTintAmount", "fadeUnloadedTabs", "strikeSleepingTabs", "warnBeforeClosingTabGroup", "batterySaverWhen", "memorySaver",
   "memorySaverMode", "busyTabWarnings", "loadProfilesWhenOpened", "unloadProfilesAfter", "keepActiveSites", "extensionSidePanelWidth", "showFullUrl", "showBookmarks", "bookmarksBar",
   "bookmarksImportDismissed", "appearance", "addressBar", "compactToolbar", "addressBarButtons", "borderlessMode", "tabCornerRadius", "minimalismMode", "pageFrame", "pageFrameZeroInFullScreen", "pageFrameZeroWhenTabsHidden", "commandBarPlacement", "spacesFollowAppearance", "adaptTextToColor",
-  "showProfileDots", "sidebarFooterButtons", "captureDrag", "incognitoWindows", "centredAddress", "sidebarSpaceHeader", "pageThemeColors", "archiveLittleWindowsAfterMinutes", "numberKeysSkipTopApps", "closedPeeksCanReopen", "hoverCardPreview", "instantLinks", "arcCommandBar", "tidyPinnedTitles", "soundEffects", "compactCliPill", "shortcuts", "mouseShortcuts", "openLinksInLittleArdia", "littleArdiaOpensNewTabLinks", "littleArdiaShortcutFromAnyApp", "littleArdiaSize",
+  "showProfileDots", "sidebarFooterButtons", "captureDrag", "incognitoWindows", "shortTabSwitcher", "centredAddress", "sidebarSpaceHeader", "pageThemeColors", "archiveLittleWindowsAfterMinutes", "numberKeysSkipTopApps", "closedPeeksCanReopen", "hoverCardPreview", "instantLinks", "arcCommandBar", "tidyPinnedTitles", "soundEffects", "compactCliPill", "shortcuts", "mouseShortcuts", "openLinksInLittleArdia", "littleArdiaOpensNewTabLinks", "littleArdiaShortcutFromAnyApp", "littleArdiaSize",
   "omniboxProviders", "launchActions", "commandBarStart", "pressMotion", "folderStyle", "liveFolderIcon", "readerTextSize", "readerFont",
 ];
 
