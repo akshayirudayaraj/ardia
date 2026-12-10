@@ -1,19 +1,21 @@
+import { useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useTab, useWindowProfile } from "../../state/browser/hooks";
 import { plural } from "../../state/browser/model";
 import { runCommand } from "../../state/commands/commands";
 import { moveTabsWithNotice } from "../../state/profiles/movedNotice";
 import { openInternalPage } from "../../state/pages/urls";
-import { useSpaceSummaries } from "../../state/profiles/hooks";
+import { useSpaceSummaries, type SpaceSummary } from "../../state/profiles/hooks";
+import { spacesMatching } from "../../state/profiles/spaceSearch";
 import { openSettings } from "../../state/settings/settingsWindows";
-import { Box, Button, Group, Row, Segmented, space, Text, type SegmentOption } from "../ui";
+import { Box, Button, EmptyState, Group, Row, Segmented, space, Text, type SegmentOption } from "../ui";
 import { ArchivePage } from "./ArchivePage";
 import { BoostsPage } from "./BoostsPage";
 import { DownloadsPage } from "./DownloadsPage";
 import { EaselsPage } from "./EaselsPage";
 import { NotesPage } from "./NotesPage";
 import { MediaSection } from "./MediaSection";
-import { PAGE_WIDTH, PageToolbar } from "./PageLayout";
+import { matchesQuery, PAGE_WIDTH, PageHeader, PageToolbar } from "./PageLayout";
 import { pageList } from "./tokens";
 
 export type LibrarySection = "archive" | "downloads" | "media" | "spaces" | "boosts" | "notes" | "easels";
@@ -54,39 +56,47 @@ export function LibraryPage({ tabId, profileId, section }: { tabId: string; prof
 function Spaces({ windowId }: { windowId: string }) {
   const spaces = useSpaceSummaries();
   const current = useWindowProfile().id;
+  const [query, setQuery] = useState("");
+  const found = spacesMatching(spaces, query, matchesQuery);
   return (
-    <ScrollView contentContainerStyle={LIST}>
-      <View style={COLUMN}>
-        {spaces.map((s) => (
-          <Group key={s.id}>
-            <Row title={s.name} description={`${plural(s.pinned, "pinned tab")} · ${plural(s.tabs, "tab")}`}>
-              {s.id === current ? (
-                <Text tone="textSecondary">Current</Text>
-              ) : (
-                <Button title="Switch" onPress={() => runCommand({ command: "switchProfile", arg: s.id, windowId })} />
-              )}
-            </Row>
-            {s.pages.slice(0, MAX_SPACE_ROWS).map((page) => (
-              <Row key={page.id} title={page.title} description={page.pinned ? "Pinned" : undefined}>
-                <Box row gap="s">
-                  {spaces
-                    .filter((other) => other.id !== s.id)
-                    .slice(0, MAX_MOVE_TARGETS)
-                    .map((other) => (
-                      <Button key={other.id} title={`Move to ${other.name}`} onPress={() => void moveTabsWithNotice(windowId, [page.id], other.id)} />
-                    ))}
-                </Box>
-              </Row>
+    <View style={FILL}>
+      <PageHeader title="Spaces" query={query} onQuery={setQuery} />
+      {found.length === 0 ? (
+        <EmptyState symbol="square.stack" title="No search results found" />
+      ) : (
+        <ScrollView contentContainerStyle={LIST}>
+          <View style={COLUMN}>
+            {found.map((s) => (
+              <SpaceGroup key={s.id} s={s} others={spaces.filter((other) => other.id !== s.id).slice(0, MAX_MOVE_TARGETS)} current={s.id === current} windowId={windowId} />
             ))}
-            {s.pages.length > MAX_SPACE_ROWS ? <Row title={`${s.pages.length - MAX_SPACE_ROWS} more`} /> : null}
-          </Group>
-        ))}
-        <Box row gap="m">
-          <Button title="New Space…" onPress={() => runCommand({ command: "newProfile", arg: null, windowId })} />
-          <Button title="Manage Spaces…" onPress={() => openSettings("profiles")} />
-        </Box>
-      </View>
-    </ScrollView>
+            <Box row gap="m">
+              <Button title="New Space…" onPress={() => runCommand({ command: "newProfile", arg: null, windowId })} />
+              <Button title="Manage Spaces…" onPress={() => openSettings("profiles")} />
+            </Box>
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  );
+}
+
+function SpaceGroup({ s, others, current, windowId }: { s: SpaceSummary; others: SpaceSummary[]; current: boolean; windowId: string }) {
+  return (
+    <Group>
+      <Row title={s.name} description={`${plural(s.pinned, "pinned tab")} · ${plural(s.tabs, "tab")}`}>
+        {current ? <Text tone="textSecondary">Current</Text> : <Button title="Switch" onPress={() => runCommand({ command: "switchProfile", arg: s.id, windowId })} />}
+      </Row>
+      {s.pages.slice(0, MAX_SPACE_ROWS).map((page) => (
+        <Row key={page.id} title={page.title} description={page.pinned ? "Pinned" : undefined}>
+          <Box row gap="s">
+            {others.map((other) => (
+              <Button key={other.id} title={`Move to ${other.name}`} onPress={() => void moveTabsWithNotice(windowId, [page.id], other.id)} />
+            ))}
+          </Box>
+        </Row>
+      ))}
+      {s.pages.length > MAX_SPACE_ROWS ? <Row title={`${s.pages.length - MAX_SPACE_ROWS} more`} /> : null}
+    </Group>
   );
 }
 
