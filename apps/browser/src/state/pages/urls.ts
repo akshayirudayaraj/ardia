@@ -9,15 +9,20 @@ import { pluginPageOf } from "../plugins/pageNames";
 
 export { pluginPageOf };
 
-export const INTERNAL_PAGES: Record<AppPageHost, { title: string }> = {
-  history: { title: "History" },
-  bookmarks: { title: "Bookmarks" },
-  downloads: { title: "Downloads" },
-  archive: { title: "Archive" },
-  boosts: { title: "Boosts" },
-  library: { title: "Library" },
-  notes: { title: "Notes" },
-  easels: { title: "Easels" },
+export const INTERNAL_PAGES: Record<AppPageHost, { title: string; symbol: string }> = {
+  history: { title: "History", symbol: "clock.arrow.circlepath" },
+  bookmarks: { title: "Bookmarks", symbol: "bookmark" },
+  downloads: { title: "Downloads", symbol: "arrow.down.circle" },
+  archive: { title: "Archive", symbol: "archivebox" },
+  boosts: { title: "Boosts", symbol: "paintbrush" },
+  library: { title: "Library", symbol: "books.vertical" },
+  notes: { title: "Notes", symbol: "note.text" },
+  easels: { title: "Easels", symbol: "rectangle.on.rectangle" },
+};
+
+export const internalPageSymbol = (url: string | null | undefined): string | null => {
+  const page = internalPageOf(url);
+  return page ? INTERNAL_PAGES[page].symbol : null;
 };
 
 const internalUrl = (page: AppPageHost, query?: string) => `ardia://${page}${query ? `?q=${encodeURIComponent(query)}` : ""}`;

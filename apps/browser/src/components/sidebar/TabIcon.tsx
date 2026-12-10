@@ -8,6 +8,7 @@ import { useTab } from "../../state/browser/hooks";
 import { ENGINE_NAMES, ENGINE_SYMBOLS, type PageEngine } from "../../state/engines/engines";
 import { FADED, markedEngine, useIconMarks } from "../../state/sidebar/rowState";
 import { iconSymbol } from "../../lib/customIcon";
+import { internalPageSymbol } from "../../state/pages/urls";
 import { drawnIcon } from "../../state/pins/rowIcons";
 import { Favicon } from "../favicon/Favicon";
 
@@ -162,7 +163,7 @@ function Icon({
 }) {
   const theme = useTheme();
   icon = drawnIcon(icon);
-  const symbol = iconSymbol(icon);
+  const symbol = iconSymbol(icon) ?? (icon ? null : internalPageSymbol(url));
   if (symbol) return <Symbol name={symbol} size={size - 3} weight="medium" color={color ?? theme.icon} style={{ width: size, height: size, opacity }} />;
   if (icon) {
     return (

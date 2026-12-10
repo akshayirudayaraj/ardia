@@ -64,6 +64,9 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - A capture from a drag with ⇧⌘ held goes to the clipboard only. The browser does not save a file and does not add the capture to the Media section.
 - The setting `incognitoWindows` removes Incognito windows when it is off. The Arc layout sets it to off. The command, the menu items, the shortcut and AppleScript then open no Incognito window.
 - The Arc layout gives ⌃Tab and ⌃⇧Tab to the tab switcher. The setting `shortTabSwitcher` shows the five tabs that you used last. The Arc layout sets it to on.
+- The Spaces section of the Library has a search field. It finds a space by its name and a tab by its title.
+- A built-in page (Library, Archive, Downloads and the others) shows its name in the toolbar of Arc, not its `ardia://` address. Its tab and its row in the command bar show a symbol for the page.
+- The command bar of Arc does not show a page a second time when a Switch to Tab row has the same address. In the dark theme, the selected row shows the site icon without the white tile.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -468,7 +471,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | New Little Arc Window | bin: "Open Little Arc window for quick searches." | New Little Ardia Window | Has |
 | New Space | bin: "Creates a new Space " | New Profile | Has |
 | Go to space "name" | bin: "Title for an action that goes to a target space" | Switch to "profile" | Has |
-| Search Spaces | bin: "Search Spaces" | Manage Spaces | Partial: the words "search spaces" find Manage Spaces. The Library has no search field for spaces. |
+| Search Spaces | bin: "Search Spaces" | Manage Spaces | Has: the Spaces section of the Library has a search field for spaces and their tabs. |
 | Manage Spaces | bin: "Manage Spaces" | Manage Spaces | Has: it opens the Spaces section of the Library. |
 | Edit Theme Color | bin: "Edit Theme Color" | Edit Theme Color | Has: it opens Settings › Profiles, which has the theme color. |
 | Create New Folder | bin: "Create New Folder" | New Group with Tab | Has |

@@ -1,4 +1,5 @@
 import { displayHost, displayUrl, hostOf, type Suggestion } from "@ardia/core";
+import { internalPageSymbol } from "../../state/pages/urls";
 import { memo } from "react";
 import { Image, Pressable, Text as NativeText, View } from "react-native";
 import { Button, Symbol, Text, useHover, useTheme, withAlpha, type Theme } from "../ui";
@@ -18,8 +19,10 @@ export function SuggestionIcon({ suggestion: s, color }: { suggestion: Suggestio
   const theme = useTheme();
   const tint = color ?? theme.textSecondary;
   switch (s.kind) {
-    case "page":
-      return <Favicon url={s.url} favicon={s.favicon} />;
+    case "page": {
+      const symbol = internalPageSymbol(s.url);
+      return symbol ? <Symbol name={symbol} size={SUGGESTION.icon} color={tint} style={ICON_BOX} /> : <Favicon url={s.url} favicon={s.favicon} />;
+    }
     case "create":
       return <Favicon url={`https://${s.site}`} />;
     case "search":
@@ -168,6 +171,8 @@ const SuggestionRow = memo(
   (a, b) => a.selected === b.selected && a.arc === b.arc && a.trailing === b.trailing && a.actions === b.actions && sameSuggestion(a.suggestion, b.suggestion),
 );
 
+const PICTURE_KINDS: ReadonlySet<Suggestion["kind"]> = new Set(["page", "create", "provider", "extension"]);
+
 function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { suggestion: Suggestion; selected: boolean; hovered: boolean; hoverProps: ReturnType<typeof useHover>["hoverProps"]; actions: RowActions }) {
   const theme = useTheme();
   const tint = useArcRowTint() ?? theme.powerUpColor ?? theme.accent;
@@ -182,6 +187,7 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
   const ink = selected ? theme.onAccent : ARC_BAR.rowInk[mode];
   const dim = selected ? theme.onAccent : theme.textSecondary;
   const faint = selected ? theme.onAccent : ARC_BAR.hintInk[mode];
+  const tiled = selected && s.kind !== "search" && !(theme.dark && PICTURE_KINDS.has(s.kind));
   const boxFill = selected ? theme.onAccent : theme.dark ? ARC_BAR.arrowFill.dark : ARC_BAR.arrowFill.light;
   const boxInk = selected ? tint : ARC_BAR.arrowInk[mode];
   return (
@@ -200,8 +206,8 @@ function ArcRow({ suggestion: s, selected, hovered, hoverProps, actions }: { sug
             backgroundColor: selected ? tint : hovered ? theme.commandBarHover : undefined,
           }}
         >
-          <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: selected && s.kind !== "search" ? theme.onAccent : undefined }}>
-            <SuggestionIcon suggestion={s} color={selected && s.kind !== "search" ? tint : dim} />
+          <View style={{ width: ARC_BAR.arrowBox, height: ARC_BAR.arrowBox, borderRadius: ARC_BAR.arrowRadius, alignItems: "center", justifyContent: "center", backgroundColor: tiled ? theme.onAccent : undefined }}>
+            <SuggestionIcon suggestion={s} color={tiled ? tint : dim} />
           </View>
           <NativeText numberOfLines={1} style={{ ...ARC_BAR.rowType, color: ink, flexShrink: 1, marginTop: ARC_BAR.titleDrop }}>
             {title}

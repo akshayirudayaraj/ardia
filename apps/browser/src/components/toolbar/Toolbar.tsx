@@ -39,6 +39,7 @@ import { noteSiteControls } from "../../state/telemetry/usage";
 import { HistoryButton, ReloadButton } from "./NavButtons";
 import { PageButton, ToolbarPageButtons } from "./PageFieldButtons";
 import { CENTRED_URL, centredPad, FIELD_LOAD, TOOLBAR_MOTION } from "./tokens";
+import { INTERNAL_PAGES, internalPageOf } from "../../state/pages/urls";
 import { useToolbarRow } from "./useToolbarRow";
 import { useCentredUrl } from "./useCentredUrl";
 import { useStableHandler } from "./useStableHandler";
@@ -216,6 +217,7 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
   const openSplit = useStableHandler(() => openSplitPane(windowId, { anchorTabId: tab.id }));
   const [centred, lead, onButtons] = useCentredUrl(inSplit);
   const glass = useGlass() && !centred;
+  const appPage = centred ? internalPageOf(tab.url) : null;
   return (
     <View {...field.hoverProps} style={[style, { flexDirection: "row", alignItems: "center", height: row.field, borderRadius: row.fieldRadius, backgroundColor: hovered && !glass ? palette.pill : undefined }]}>
       {glass ? (
@@ -240,9 +242,9 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
             </Text>
           ) : (
             <View style={{ flexDirection: "row", alignItems: "center", gap: centred ? CENTRED_URL.gap : 0 }}>
-              {centred ? drawnSymbol({ name: "link", size: CENTRED_URL.link, weight: "semibold", color: palette.icon, style: { width: CENTRED_URL.link, height: row.field } }) : null}
+              {centred && !appPage ? drawnSymbol({ name: "link", size: CENTRED_URL.link, weight: "semibold", color: palette.icon, style: { width: CENTRED_URL.link, height: row.field } }) : null}
               <Text numberOfLines={1} ellipsizeMode="head" weight={centred ? CENTRED_URL.hostWeight : "medium"} color={palette.text} ardiaCentersCapitals style={HOST_FULL}>
-                {field.host}
+                {appPage ? INTERNAL_PAGES[appPage].title : field.host}
               </Text>
               {field.trail && !centred ? (
                 <Text numberOfLines={1} color={palette.secondary} ardiaCentersCapitals style={SHRINK}>
