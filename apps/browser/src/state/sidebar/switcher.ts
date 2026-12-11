@@ -31,7 +31,7 @@ export function switcherStep(windowId: string, backward: boolean) {
   if (current && current.windowId === windowId) return moveSwitcher(backward ? -1 : 1);
   const s = useBrowser.getState();
   const recent = sessionTabIds(s, windowId, SESSION_START);
-  const ids = s.settings.shortTabSwitcher ? recent.slice(0, SHORT_SWITCHER_TABS) : recent;
+  const ids = s.settings.shortTabSwitcher ? recent.filter((id, i) => i === 0 || !!s.tabs[id]!.url).slice(0, SHORT_SWITCHER_TABS) : recent;
   if (ids.length < 2) return;
   noteTabSwitcherOpened(viewTabIds(s, windowId).filter((id) => isAsleep(s.tabs[id])).length, ids.slice(0, 2).filter((id) => s.tabs[id]!.unseen).length);
   const from = activeTabId(s, windowId);

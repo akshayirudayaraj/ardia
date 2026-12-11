@@ -67,6 +67,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - The Spaces section of the Library has a search field. It finds a space by its name and a tab by its title.
 - A built-in page (Library, Archive, Downloads and the others) shows its name in the toolbar of Arc, not its `ardia://` address. Its tab and its row in the command bar show a symbol for the page.
 - The command bar of Arc does not show a page a second time when a Switch to Tab row has the same address. In the dark theme, the selected row shows the site icon without the white tile.
+- With the footer buttons of Arc, the Downloads list opens above the footer, and the Archive command opens the Archive section of the Library. The tab switcher of Arc does not show an empty tab. The hover card of a built-in page shows no address line.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.
@@ -480,7 +481,7 @@ The left column is Arc's command list as far as we can recover it. Arc's command
 | Pin Tab / Unpin Tab | bin: "Move to Pinned in " | Move to Pinned in "profile" / Unpin Tab | Has |
 | Move to Top Apps / Remove from Top Apps | bin: both strings | Move to Top Apps / Unpin from Top Apps | Has |
 | Move to Today in "space" | bin: "Move to Today in " | Move Tab to "profile" | Has |
-| Replace Pin with Current Page | bin: same string | — | Missing in the bar. It is in the tab menu. |
+| Replace Pin with Current Page | bin: same string | Replace Pin with Current Page | Has |
 | Reset tab to the pinned URL | bin: "Reset tab to original URL." | Back to Pinned URL | Has |
 | Rename Current Tab | bin: same string | Rename Tab | Has |
 | Duplicate Current Tab | bin: same string | Duplicate Tab | Has |

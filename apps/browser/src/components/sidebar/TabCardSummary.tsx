@@ -1,4 +1,5 @@
 import { View } from "react-native";
+import { internalPageOf } from "../../state/pages/urls";
 import { useSettings } from "../../state/browser/hooks";
 import type { Tab } from "../../state/browser/types";
 import { tabTitle } from "../../state/browser/model";
@@ -18,7 +19,7 @@ export function TabCardSummary({ tab }: { tab: Tab }) {
   const sleeping = useIsSleeping(tab.id);
   const away = awayTitle(tab);
   const fullUrl = useSettings((s) => s.showFullUrlInTabHoverMenu);
-  const shownAddress = tabCardAddress(tab.url, fullUrl);
+  const shownAddress = internalPageOf(tab.url) ? "" : tabCardAddress(tab.url, fullUrl);
   return (
     <>
       <View style={{ flexDirection: "row", alignItems: "center", gap: TAB_ROW.titleGap, height: HOVER_CARD_HEADER }}>

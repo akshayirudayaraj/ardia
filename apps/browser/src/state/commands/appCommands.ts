@@ -28,7 +28,7 @@ export const APP_COMMAND_HANDLERS: Readonly<Record<AppCommand, (windowId: string
   capturePage: (windowId) => startCapture(windowId),
   askChatGPT: (windowId) => askChatGPT(windowId),
   openLibrary: (windowId) => openInternalPage("library", windowId),
-  viewArchive: (windowId) => openInternalPage("archive", windowId),
+  viewArchive: (windowId) => (useBrowser.getState().settings.sidebarFooterButtons ? openInternalPage("library", windowId, { query: "archive" }) : openInternalPage("archive", windowId)),
   newNote: (windowId) => openInternalPage("notes", windowId, { query: newNote().id }),
   newEasel: (windowId) => openInternalPage("easels", windowId, { query: newEasel().id }),
   captureFullPage: (windowId) => void captureFullPage(windowId),

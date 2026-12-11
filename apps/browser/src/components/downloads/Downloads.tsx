@@ -29,7 +29,7 @@ import { downloadMenu } from "../../state/downloads/downloadMenu";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Image, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useShallow } from "zustand/react/shallow";
-import { useDownloads, useSidebarOpen, useSidebarSide, useWindowId, useWindowUi } from "../../state/browser/hooks";
+import { useDownloads, useSettings, useSidebarOpen, useSidebarSide, useWindowId, useWindowUi } from "../../state/browser/hooks";
 import { clearDownloads, dismissDownloadsByPress, setDownloadsOpen } from "../../state/windows/actions";
 import { watchNewDownloads } from "../../state/windows/downloadWatch";
 import { useDownload } from "../../state/downloads/hooks";
@@ -87,7 +87,8 @@ function DownloadsPanel({ windowId, closing, onClosed }: { windowId: string; clo
   if (!closing) shownList.current = { ids: liveIds, clearable: liveClearable };
   const { ids, clearable } = shownList.current;
   const topStrip = useTabLayout() === "top";
-  const addressBar = useDownloadsInSidebarFooter();
+  const arcFooter = useSettings((st) => st.sidebarFooterButtons);
+  const addressBar = useDownloadsInSidebarFooter() || (arcFooter && !topStrip);
   const sidebarRight = useSidebarSide(windowId) === "right";
   const setOpen = (value: boolean) => setDownloadsOpen(windowId, value);
   const { root, placement: p, onLayout } = useDownloadsPlacement(windowId, closing, { topStrip, footer: addressBar, footerBottom: PROFILE_DOTS_HEIGHT + 2, sidebarRight });
