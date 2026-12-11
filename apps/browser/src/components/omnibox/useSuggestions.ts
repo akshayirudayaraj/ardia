@@ -19,7 +19,7 @@ import { useBookmarkEngine, useBookmarks, useBookmarksShown } from "../../state/
 import { useSuggestionHistory } from "../../state/history/hooks";
 import { useTabs } from "../../state/tabs/hooks";
 import { defaultSearchEngine, searchEngines } from "../../state/settings/settings";
-import { withoutOpenTabRepeats } from "../../state/omnibox/openTabRepeats";
+import { withoutRepeatedPages } from "../../state/omnibox/repeatedPages";
 import type { Bookmarks } from "../../state/browser/types";
 import { currentBarActions } from "../../state/omnibox/barActions";
 import { useBangs } from "../../state/omnibox/bangs";
@@ -181,7 +181,7 @@ export function useSuggestions({
   const arc = useSettings((st) => st.arcCommandBar);
   const shown = useMemo(() => {
     if (!arc) return result;
-    const items = withoutOpenTabRepeats(result.items);
+    const items = withoutRepeatedPages(result.items);
     return items === result.items ? result : { ...result, items };
   }, [arc, result]);
   const siteListed = !scope && remoteSites.some((site) => result.items.some((i) => i.kind === "page" && i.url === site.url && !i.tabId));

@@ -1,9 +1,9 @@
 import type { Suggestion } from "@ardia/core";
 
-const place = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "").toLowerCase();
+const place = (url: string) => url.replace(/^https?:\/\/(www\.)?([^/?#]*)/i, (_, _www, host: string) => host.toLowerCase()).replace(/\/$/, "");
 const sameAddress = (a: string, b: string) => place(a) === place(b);
 
-export function withoutOpenTabRepeats(items: readonly Suggestion[]): Suggestion[] {
+export function withoutRepeatedPages(items: readonly Suggestion[]): Suggestion[] {
   const shown = items.flatMap((s) => (s.kind === "page" && s.tabId ? [s.url] : []));
   const kept = items.filter((s, i) => {
     if (s.kind !== "page" || s.tabId) return true;

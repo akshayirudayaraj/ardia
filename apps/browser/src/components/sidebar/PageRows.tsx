@@ -78,7 +78,8 @@ export function PageRows({ windowId, profileId, current, rows, lazy, offScreen, 
   const tidy = useOffersTidyTabs(windowId, profileId, offScreen || !tidyTabs);
   const pinned = usePinnedSequence(windowId, profileId, offScreen);
   const pinnedSection = pinned.length > 0;
-  const divided = clearable || tidy || pinnedSection;
+  const spaceHeader = useSettings((st) => st.sidebarSpaceHeader);
+  const divided = clearable || tidy || pinnedSection || (spaceHeader && !isIncognitoProfile(profileId));
   const collapsed = usePinnedCollapsed(profileId);
   const pinnedFold = useFold(collapsed);
   const kept = usePinnedKept(windowId, profileId, pinned);

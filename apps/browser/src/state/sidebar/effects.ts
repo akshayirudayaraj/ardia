@@ -5,6 +5,8 @@ import { startLive } from "../live";
 import { startAutoCleanUp } from "../pins/autoCleanUp";
 import { useBrowser } from "../browser/store";
 import { changedIds } from "../browser/changes";
+import { leftLibraryTabs } from "../pages/leftLibrary";
+import { splitOf } from "../splits/splits";
 import { isSilenced } from "../tabs/mute";
 import { dismissHover } from "./hover";
 import { sidebarUi } from "./sidebarUi";
@@ -21,6 +23,8 @@ export function startSidebarEffects() {
 
   useBrowser.subscribe((s, prev) => {
     chromeCtrlTabStoreChanged(s, prev);
+    const left = leftLibraryTabs(s, prev);
+    if (left.length) queueMicrotask(() => useBrowser.getState().closeTabs(left.filter((id) => !!useBrowser.getState().tabs[id] && !splitOf(useBrowser.getState(), id)), { unrecorded: true }));
     const switcher = sidebarUi().switcher;
     if (switcher && s.windows !== prev.windows && !s.windows[switcher.windowId]) cancelSwitcher();
     const sitesChanged = s.settings.mutedSites !== prev.settings.mutedSites || s.privateSiteMutes !== prev.privateSiteMutes;
