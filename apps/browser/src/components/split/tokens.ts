@@ -44,3 +44,4 @@ export const SPLIT_MOTION = {
 
 export const TOAST_MS = 2600;
 export const TOAST_ACTION_MS = 4000;
+export const SPLIT_PAGE_SYMBOL = { size: 13, box: { width: 16, height: 16 } } as const;

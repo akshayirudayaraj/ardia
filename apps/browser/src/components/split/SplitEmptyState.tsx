@@ -9,8 +9,9 @@ import { useSplitSuggestions } from "../../state/splits/hooks";
 import { tabLabel } from "../../state/browser/model";
 import { noteSplit } from "../../state/telemetry/usage";
 import { Panel, SearchField, shadow, space, Symbol, Text, useHover } from "../ui";
-import { EMPTY_STATE_WIDTH, emptyStateRadius, SPLIT_ROW_HEIGHT, splitColors, splitRowRadius } from "./tokens";
+import { EMPTY_STATE_WIDTH, emptyStateRadius, SPLIT_PAGE_SYMBOL, SPLIT_ROW_HEIGHT, splitColors, splitRowRadius } from "./tokens";
 import { Favicon } from "../favicon/Favicon";
+import { INTERNAL_PAGES, internalPageOf } from "../../state/pages/urls";
 
 export function SplitEmptyState({ tabId, focused }: { tabId: string; focused: boolean }) {
   const theme = useTheme();
@@ -89,7 +90,10 @@ export function SplitEmptyState({ tabId, focused }: { tabId: string; focused: bo
 
 function Suggestion({ tabId, selected, onHover, onPress }: { tabId: string; selected: boolean; onHover: () => void; onPress: () => void }) {
   const tab = useTab(tabId);
+  const theme = useTheme();
   if (!tab) return null;
+  const page = internalPageOf(tab.url);
+  if (page) return <Row icon={<Symbol name={INTERNAL_PAGES[page].symbol} size={SPLIT_PAGE_SYMBOL.size} color={theme.icon} style={SPLIT_PAGE_SYMBOL.box} />} label={INTERNAL_PAGES[page].title} detail="" selected={selected} onHover={onHover} onPress={onPress} />;
   return <Row icon={<Favicon url={tab.url} favicon={tab.favicon} profileId={tab.profileId} />} label={tabLabel(tab)} detail={tab.title} selected={selected} onHover={onHover} onPress={onPress} />;
 }
 

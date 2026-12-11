@@ -72,6 +72,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - With the footer buttons of Arc, the Library tab closes when you go to a different tab, as the Library of Arc does. The Archive does not record it. A Library tab that is pinned or in a split view stays.
 - With the space name in the sidebar, an empty space shows the divider line below its name.
 - The File menu does not show New Incognito Window when `incognitoWindows` is off. The Capture bar closes when the command bar opens. Search Tabs shows no address for a built-in page.
+- In a split view, the toolbar and the tab list of an empty pane show the name of a built-in page. The buttons in the header of a page do not go across the search field in a narrow pane.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

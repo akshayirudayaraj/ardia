@@ -217,7 +217,8 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
   const openSplit = useStableHandler(() => openSplitPane(windowId, { anchorTabId: tab.id }));
   const [centred, lead, onButtons] = useCentredUrl(inSplit);
   const glass = useGlass() && !centred;
-  const appPage = centred ? internalPageOf(tab.url) : null;
+  const namesPages = useSettings((st) => st.centredAddress);
+  const appPage = namesPages ? internalPageOf(tab.url) : null;
   return (
     <View {...field.hoverProps} style={[style, { flexDirection: "row", alignItems: "center", height: row.field, borderRadius: row.fieldRadius, backgroundColor: hovered && !glass ? palette.pill : undefined }]}>
       {glass ? (
@@ -246,7 +247,7 @@ export const ToolbarUrlField = memo(function ToolbarUrlField({ tab, palette, win
               <Text numberOfLines={1} ellipsizeMode="head" weight={centred ? CENTRED_URL.hostWeight : "medium"} color={palette.text} ardiaCentersCapitals style={HOST_FULL}>
                 {appPage ? INTERNAL_PAGES[appPage].title : field.host}
               </Text>
-              {field.trail && !centred ? (
+              {field.trail && !centred && !appPage ? (
                 <Text numberOfLines={1} color={palette.secondary} ardiaCentersCapitals style={SHRINK}>
                   {field.trail}
                 </Text>

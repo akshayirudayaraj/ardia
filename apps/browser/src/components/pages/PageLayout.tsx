@@ -52,7 +52,7 @@ export function PageHeader({ title, query, onQuery, actions, searchRef, onArrow 
 const HEADER_TITLE = perLook(() => ({ width: pageHeader.sideWidth, ...display.title }) as const);
 const HEADER_SEARCH = { flex: 1, alignItems: "center" } as const;
 const SEARCH_WIDTH = { width: "100%", maxWidth: pageHeader.searchMaxWidth } as const;
-const HEADER_ACTIONS = { width: pageHeader.sideWidth, justifyContent: "flex-end", alignItems: "center" } as const;
+const HEADER_ACTIONS = { minWidth: pageHeader.sideWidth, flexShrink: 0, justifyContent: "flex-end", alignItems: "center" } as const;
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
