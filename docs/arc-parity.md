@@ -68,6 +68,7 @@ We made these changes after the first list. The base is upstream `main` of 2026-
 - A built-in page (Library, Archive, Downloads and the others) shows its name in the toolbar of Arc, not its `ardia://` address. Its tab and its row in the command bar show a symbol for the page.
 - The command bar of Arc does not show a page a second time when a Switch to Tab row has the same address. In the dark theme, the selected row shows the site icon without the white tile.
 - With the footer buttons of Arc, the Downloads list opens above the footer, and the Archive command opens the Archive section of the Library. The tab switcher of Arc does not show an empty tab. The hover card of a built-in page shows no address line.
+- The Media section of the Library has a title and a search field. The command bar of Arc does not show the same site a second time.
 - Separate from Pinned Tab is a command in the bar. The Archive has an All Spaces switch.
 - Adjust Tab Volume in the command bar sets how loud a page plays.
 - Notes: `ardia://notes` keeps plain text notes.

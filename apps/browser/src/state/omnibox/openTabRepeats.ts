@@ -1,8 +1,15 @@
-import { sameAddress, type Suggestion } from "@ardia/core";
+import type { Suggestion } from "@ardia/core";
+
+const place = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "").toLowerCase();
+const sameAddress = (a: string, b: string) => place(a) === place(b);
 
 export function withoutOpenTabRepeats(items: readonly Suggestion[]): Suggestion[] {
-  const open = items.flatMap((s) => (s.kind === "page" && s.tabId ? [s.url] : []));
-  if (!open.length) return items as Suggestion[];
-  const kept = items.filter((s, i) => i === 0 || s.kind !== "page" || !!s.tabId || !open.some((url) => sameAddress(url, s.url)));
+  const shown = items.flatMap((s) => (s.kind === "page" && s.tabId ? [s.url] : []));
+  const kept = items.filter((s, i) => {
+    if (s.kind !== "page" || s.tabId) return true;
+    const repeat = i > 0 && shown.some((url) => sameAddress(url, s.url));
+    if (!repeat) shown.push(s.url);
+    return !repeat;
+  });
   return kept.length === items.length ? (items as Suggestion[]) : kept;
 }

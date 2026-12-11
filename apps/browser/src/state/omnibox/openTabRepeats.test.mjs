@@ -17,3 +17,8 @@ test("the first row stays, and a list with no repeat is the same list", () => {
   const plain = [search("git"), page("https://gitlab.com/")];
   assert.equal(withoutOpenTabRepeats(plain), plain);
 });
+
+test("a page row that repeats an earlier page row goes away", () => {
+  const items = [page("https://example.com"), search("example.com"), page("http://www.example.com/"), page("https://example.org/")];
+  assert.deepEqual(withoutOpenTabRepeats(items).map((s) => s.url), [items[0].url, items[1].url, items[3].url]);
+});

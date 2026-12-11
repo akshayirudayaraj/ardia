@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { FlatList, Image, Pressable, View } from "react-native";
 import { useSettings } from "../../state/browser/hooks";
 import { updateSettings } from "../../state/settings/actions";
@@ -5,13 +6,23 @@ import { revealFile } from "../../state/app/system";
 import { openDownload } from "../../state/downloads/openDownload";
 import { withoutCapture, type SavedCapture } from "../../state/pages/captures";
 import { Box, Button, EmptyState, radius, space, Text, useHover } from "../ui";
-import { dayLabel, dayStart, hostLabel, PAGE_WIDTH, timeLabel } from "./PageLayout";
+import { dayLabel, dayStart, hostLabel, matchesQuery, PAGE_WIDTH, PageHeader, timeLabel } from "./PageLayout";
 import { pageList } from "./tokens";
 
 export function MediaSection() {
   const captures = useSettings((s) => s.captures);
-  if (!captures.length) return <EmptyState symbol="photo.on.rectangle" title="Captures you take appear here" subtitle="Press ⇧⌘2 on a page to capture it." />;
-  return <FlatList data={captures} keyExtractor={(c) => c.path} contentContainerStyle={LIST} renderItem={({ item }) => <CaptureRow capture={item} onForget={() => updateSettings({ captures: withoutCapture(captures, item.path) })} />} />;
+  const [query, setQuery] = useState("");
+  const shown = captures.filter((c) => matchesQuery(query, c.title, c.url));
+  return (
+    <View style={FILL}>
+      <PageHeader title="Media" query={query} onQuery={setQuery} />
+      {shown.length === 0 ? (
+        <EmptyState symbol="photo.on.rectangle" title={query ? "No search results found" : "Captures you take appear here"} subtitle={query ? undefined : "Press ⇧⌘2 on a page to capture it."} />
+      ) : (
+        <FlatList data={shown} keyExtractor={(c) => c.path} contentContainerStyle={LIST} renderItem={({ item }) => <CaptureRow capture={item} onForget={() => updateSettings({ captures: withoutCapture(captures, item.path) })} />} />
+      )}
+    </View>
+  );
 }
 
 function CaptureRow({ capture, onForget }: { capture: SavedCapture; onForget: () => void }) {
@@ -43,3 +54,4 @@ const LIST = { alignItems: "center", paddingTop: space.m, paddingBottom: pageLis
 const ROW_WIDTH = { width: PAGE_WIDTH - 2 * space.xl, maxWidth: "100%" } as const;
 const ROW = { alignItems: "center" } as const;
 const ROW_TEXT = { flex: 1 } as const;
+const FILL = { flex: 1 } as const;
