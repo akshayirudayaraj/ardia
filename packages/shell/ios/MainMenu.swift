@@ -98,7 +98,7 @@ enum MainMenu {
       cmd(.newTabInGroup),
       cmd(.newWindow),
       cmd(.newBlankWindow),
-      cmd(.newIncognitoWindow),
+      cmd(.newIncognitoWindow).hiddenWhenDisabled(),
       cmd(.newLittleArdia),
       littleArdiaInProfileItem,
       hidden(.toggleOpenLinksInLittleArdia),

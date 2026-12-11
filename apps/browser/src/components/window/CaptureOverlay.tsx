@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PanResponder, StyleSheet, View } from "react-native";
+import { useWindowUi } from "../../state/browser/hooks";
 import { capturePage } from "../../state/pages/capture";
 import { captureFullPage } from "../../state/pages/captureFull";
 import { quickDragBegan, quickDragEnded } from "../../state/pages/captureHold";
@@ -14,6 +15,10 @@ export function CaptureOverlay({ windowId }: { windowId: string }) {
   const [portrait, setPortrait] = useState(false);
   const framed = useRef(false);
   framed.current = portrait;
+  const barOpen = useWindowUi().panel.open;
+  useEffect(() => {
+    if (barOpen) endCaptureSelect();
+  }, [barOpen]);
   const quick = useCaptureSelect((s) => s.quick);
   const quickly = useRef(false);
   quickly.current = quick;

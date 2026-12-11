@@ -1,4 +1,5 @@
 import { displayUrl, fuzzyScore, hostOf } from "@ardia/core";
+import { internalPageOf } from "../../state/pages/urls";
 import { useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View, type TextInput } from "react-native";
 import { switchToTab } from "../../state/browser/actions";
@@ -129,7 +130,7 @@ function ResultRow({ row, selected, onHover, onPress }: { row: Row; selected: bo
         {row.kind === "closed" && row.group ? <FolderOrIcon icon={row.icon} open={false} color={row.group.color} /> : <TabIcon url={row.url} favicon={row.favicon} icon={row.icon} />}
         <View style={{ flex: 1, flexDirection: "row", alignItems: "center", minWidth: 0 }}>
           <FadeLabel text={row.title} fontSize={font.title.fontSize} color={theme.textPrimary} style={{ flex: 3, height: 19 }} />
-          {row.url ? <FadeLabel text={`— ${displayUrl(row.url)}`} fontSize={font.title.fontSize} color={theme.textSecondary} style={{ flex: 2, height: 19, marginLeft: URL_LABEL_GAP }} /> : null}
+          {row.url && !internalPageOf(row.url) ? <FadeLabel text={`— ${displayUrl(row.url)}`} fontSize={font.title.fontSize} color={theme.textSecondary} style={{ flex: 2, height: 19, marginLeft: URL_LABEL_GAP }} /> : null}
         </View>
         {detail ? (
           <Text size="small" tone="textTertiary">
